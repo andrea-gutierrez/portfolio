@@ -43,6 +43,9 @@ describe('App', () => {
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
     expect(document.title).toBe('Maribel Andrea Gutierrez | Ingeniera frontend sénior');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
+      'Maribel Andrea Gutierrez, ingeniera frontend sénior especializada en Angular, TypeScript, arquitectura frontend y aplicaciones empresariales.',
+    );
 
     english.click();
     await fixture.whenStable();
@@ -50,6 +53,9 @@ describe('App', () => {
     expect(english.getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Maribel Andrea Gutierrez | Senior Frontend Engineer');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
+      'Maribel Andrea Gutierrez, Senior Frontend Engineer specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
+    );
   });
 });
 
