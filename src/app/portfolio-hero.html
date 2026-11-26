@@ -1,0 +1,45 @@
+<main class="hero" aria-labelledby="hero-title">
+  <div class="hero-frame">
+    <div class="hero-tools">
+      <div class="language-picker" role="group" [attr.aria-label]="content().language">
+        <button
+          type="button"
+          lang="en"
+          aria-label="English"
+          [attr.aria-pressed]="language() === 'en'"
+          (click)="setLanguage('en')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          lang="es"
+          aria-label="Español"
+          [attr.aria-pressed]="language() === 'es'"
+          (click)="setLanguage('es')"
+        >
+          ES
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <h1 id="hero-title">
+        <span class="introduction">{{ content().introduction }}</span>
+        {{ name }}.
+      </h1>
+      <p class="role">{{ content().role }}.</p>
+
+      <div class="hero-details">
+        <div class="summary">
+          <p class="tagline">{{ content().tagline }}</p>
+          <p class="bio">{{ content().bio }}</p>
+        </div>
+
+        <a class="linkedin" href="https://www.linkedin.com/in/maribel-gutierrez/">
+          {{ content().linkedin }}
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
