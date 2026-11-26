@@ -1,0 +1,11 @@
+<section class="highlights" aria-labelledby="highlights-title">
+  <h2 id="highlights-title">{{ content().title }}</h2>
+  <ul class="highlights-list">
+    @for (highlight of content().highlights; track $index) {
+      <li>
+        <h3>{{ highlight.title }}</h3>
+        <p>{{ highlight.detail }}</p>
+      </li>
+    }
+  </ul>
+</section>

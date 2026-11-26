@@ -1,4 +1,5 @@
-<main class="hero" aria-labelledby="hero-title">
+<main>
+  <section class="hero" aria-labelledby="hero-title">
   <div class="hero-frame">
     <div class="hero-tools">
       <div class="language-picker" role="group" [attr.aria-label]="content().language">
@@ -40,4 +41,7 @@
       </div>
     </div>
   </div>
+  </section>
+
+  <app-professional-highlights [language]="language()" />
 </main>

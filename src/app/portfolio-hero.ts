@@ -1,6 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
+import { Language } from './language';
+import { PAGE_DESCRIPTIONS } from './page-metadata.translations';
+import { ProfessionalHighlights } from './professional-highlights';
 
 const copy = {
   en: {
@@ -21,16 +24,16 @@ const copy = {
   },
 } as const;
 
-type Language = keyof typeof copy;
-
 @Component({
   selector: 'app-portfolio-hero',
+  imports: [ProfessionalHighlights],
   templateUrl: './portfolio-hero.html',
   styleUrl: './portfolio-hero.css',
 })
 export class PortfolioHero {
   private readonly document = inject(DOCUMENT);
   private readonly title = inject(Title);
+  private readonly meta = inject(Meta);
 
   protected readonly name = 'Maribel Andrea Gutierrez';
   protected readonly language = signal<Language>('en');
@@ -44,5 +47,6 @@ export class PortfolioHero {
     this.language.set(language);
     this.document.documentElement.lang = language;
     this.title.setTitle(`${this.name} | ${copy[language].role}`);
+    this.meta.updateTag({ name: 'description', content: PAGE_DESCRIPTIONS[language] });
   }
 }

@@ -1,14 +1,13 @@
 :host {
   display: block;
-}
-
-.hero {
   --ink: #101c2a;
   --ivory: #f4f0e7;
   --muted: #c1cdd7;
   --accent: #b3e0c8;
   --rule: #425768;
+}
 
+.hero {
   min-block-size: 100svh;
   padding-inline: clamp(1.25rem, 6vw, 6rem);
   background: radial-gradient(ellipse at 88% 0%, #223b47 0%, transparent 61%), var(--ink);
