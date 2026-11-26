@@ -1,0 +1,160 @@
+---
+name: Maribel Andrea Gutierrez Portfolio
+description: A technical, assured portfolio system grounded in ink navy and botanical mint.
+colors:
+  ink-navy: "#101c2a"
+  warm-ivory: "#f4f0e7"
+  muted-blue-gray: "#c1cdd7"
+  botanical-mint: "#b3e0c8"
+  mint-hover: "#c9eedb"
+  slate-divider: "#425768"
+  deep-teal-glow: "#223b47"
+typography:
+  display:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 7vw, 6rem)"
+    fontWeight: 750
+    lineHeight: 1.03
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.45rem, 3.2vw, 2.8rem)"
+    fontWeight: 580
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 2vw, 1.375rem)"
+    fontWeight: 650
+  body:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.7
+  label:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+  action:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 750
+rounded:
+  sm: "0.25rem"
+components:
+  primary-link:
+    backgroundColor: "{colors.botanical-mint}"
+    textColor: "{colors.ink-navy}"
+    typography: "{typography.action}"
+    rounded: "{rounded.sm}"
+    padding: "0.65rem 1.125rem"
+  language-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted-blue-gray}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "0.25rem 0.65rem"
+---
+
+# Design System: Maribel Andrea Gutierrez Portfolio
+
+## Overview
+
+**Creative North Star: "The Engineer's Field Notes"**
+
+The system pairs a technical, assured voice with a compact, practical visual vocabulary. Ink navy provides a stable field for the content; warm ivory and blue-gray carry the reading hierarchy, while botanical mint marks the active language and the main LinkedIn action.
+
+The page uses generous open space and a single broad content frame. Manrope's variable weight range supports a clear progression from the oversized introduction to the supporting biography. The overall effect is restrained and clear, with confidence expressed through scale, contrast, and a tactile primary action.
+
+**Key Characteristics:**
+- Dark ink-navy canvas with a subtle teal-navy glow.
+- Warm, high-contrast text with muted blue-gray supporting copy.
+- Botanical mint reserved for active and actionable elements.
+- Spacious, single-frame composition that stacks cleanly on narrow screens.
+
+## Colors
+
+The palette is ink navy and botanical mint, balanced by warm ivory and cool blue-gray neutrals.
+
+### Primary
+- **Botanical Mint** (#b3e0c8): The selected language and primary LinkedIn action; its lighter hover value (#c9eedb) signals interaction.
+
+### Neutral
+- **Ink Navy** (#101c2a): The global canvas and primary text color on the mint action.
+- **Warm Ivory** (#f4f0e7): Primary text on the dark canvas.
+- **Muted Blue-Gray** (#c1cdd7): Introductory and supporting text, including the biography and inactive language labels.
+- **Slate Divider** (#425768): Fine separators and the selected language outline.
+- **Deep Teal Glow** (#223b47): The subtle upper-right gradient within the hero background.
+
+**The Mint Is Signal Rule.** Keep mint attached to active or actionable elements; the selected language and primary link are its current uses.
+
+## Typography
+
+**Display Font:** Manrope (with system-ui, sans-serif fallback)  
+**Body Font:** Manrope (with system-ui, sans-serif fallback)  
+**Label/Mono Font:** Manrope; no separate monospace face is used.
+
+**Character:** Manrope's variable weight range creates a technical, assured hierarchy without introducing a second type family. Large, tightly tracked display text is balanced by readable body copy with open leading.
+
+### Hierarchy
+- **Display** (750, clamp(2.5rem, 7vw, 6rem), line-height 1.03, letter-spacing -0.04em): The owner's name is the main visual anchor.
+- **Introduction** (550, clamp(1.2rem, 2.2vw, 1.7rem), line-height 1.35): The greeting sits above the name in a quieter blue-gray voice.
+- **Headline** (580, clamp(1.45rem, 3.2vw, 2.8rem), line-height 1.2, letter-spacing -0.025em): The professional role follows the name.
+- **Title** (650, clamp(1.125rem, 2vw, 1.375rem)): The short tagline leads the supporting details.
+- **Body** (400, 1rem, line-height 1.7, max-width 64ch): The biography remains a readable measure beside the primary action.
+- **Label** (700, 0.875rem): Language abbreviations are compact and clearly interactive.
+
+**The Headline-First Rule.** Keep the name as the strongest typographic element; supporting copy must remain visibly subordinate.
+
+## Layout
+
+The hero fills at least the viewport height (`100svh`) and uses a centered frame capped at `75rem`. Horizontal page padding scales from `1.25rem` to `6rem` (`clamp(1.25rem, 6vw, 6rem)`). On wider screens, the language control aligns to the right and the content centers vertically. The details row places biography on the left and the LinkedIn action alongside it, aligned to the bottom. At `40rem` and below, the language control moves to the left, content starts higher in the viewport, and details become a single column.
+
+Spacing is fluid at the page and section level. Use the existing `clamp()` ranges for outer padding, hero content, and section gaps rather than imposing a fixed spacing grid.
+
+## Elevation & Depth
+
+The system is flat, with tonal contrast. It uses no box shadows. Depth comes from the radial teal-navy background glow, text contrast, and a thin slate divider between the main introduction and supporting details.
+
+**The Flat Canvas Rule.** Preserve the flat surface treatment; use the existing background gradient and divider to distinguish regions.
+
+## Shapes
+
+Interactive elements use a restrained `0.25rem` corner radius. The selected language has a thin rectangular outline; the LinkedIn action is a solid mint rectangle. The page's content is separated by a one-pixel rule rather than card borders. No pill shapes or clipped geometry appear in the current system.
+
+## Components
+
+### Primary Link
+- **Character:** Restrained and clear, with a confident, tactile action surface.
+- **Shape:** Compact corners (`0.25rem`).
+- **Color:** Botanical mint background with ink-navy text.
+- **Size:** At least `3rem` high, with `0.65rem 1.125rem` padding.
+- **Hover / Focus:** Hover shifts to the lighter mint and underlines the label. Keyboard focus uses a `2px` mint outline with a `4px` offset.
+
+### Language Switcher
+- **Character:** Quiet utility control with a clear selected state.
+- **Shape:** Two compact buttons with `2.75rem` minimum inline and block sizes.
+- **Color:** Inactive labels use muted blue-gray; the selected label uses botanical mint and a slate outline.
+- **Hover / Focus:** Hover raises label contrast to warm ivory. Keyboard focus uses the shared `2px` mint outline with a `4px` offset.
+- **Behavior:** The selected language is exposed with `aria-pressed`; the group label follows the active language.
+
+### Hero Frame
+- **Character:** Open and content-led rather than card-based.
+- **Structure:** A bounded single frame with a top utility row and vertically centered content.
+- **Responsive behavior:** The details row changes from two columns to one at `40rem`.
+
+**The Clear Action Rule.** Keep the primary link visually distinct from the language utility; mint fill belongs to the main action and the active language state.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use Manrope with the documented system sans-serif fallback.
+- **Do** keep primary text warm ivory and supporting text muted blue-gray on the ink-navy canvas.
+- **Do** reserve botanical mint for active or actionable states.
+- **Do** preserve the `40rem` single-column transition and the `75rem` content-frame maximum.
+- **Do** retain visible keyboard focus outlines on buttons and links.
+
+### Don't:
+- **Don't** add shadows to the flat system.
+- **Don't** replace the rectangular `0.25rem` corners with pill shapes.
+- **Don't** use mint as a broad background wash; it currently serves as a focused accent.

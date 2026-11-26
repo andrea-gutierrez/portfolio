@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T17:40:33Z",
+  "title": "Design System: Maribel Andrea Gutierrez Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#101c2a",
+        "tonalRamp": ["oklch(15% 0.018 250)", "oklch(25% 0.025 250)", "oklch(35% 0.03 250)", "oklch(45% 0.035 250)", "oklch(58% 0.035 250)", "oklch(70% 0.028 250)", "oklch(82% 0.018 250)", "oklch(95% 0.008 250)"]
+      },
+      "warm-ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "canonical": "#f4f0e7",
+        "tonalRamp": ["oklch(15% 0.012 85)", "oklch(25% 0.018 85)", "oklch(35% 0.022 85)", "oklch(45% 0.025 85)", "oklch(58% 0.025 85)", "oklch(70% 0.022 85)", "oklch(82% 0.018 85)", "oklch(95% 0.012 85)"]
+      },
+      "muted-blue-gray": {
+        "role": "neutral",
+        "displayName": "Muted Blue-Gray",
+        "canonical": "#c1cdd7",
+        "tonalRamp": ["oklch(15% 0.015 245)", "oklch(25% 0.022 245)", "oklch(35% 0.028 245)", "oklch(45% 0.032 245)", "oklch(58% 0.032 245)", "oklch(70% 0.027 245)", "oklch(82% 0.02 245)", "oklch(95% 0.01 245)"]
+      },
+      "botanical-mint": {
+        "role": "primary",
+        "displayName": "Botanical Mint",
+        "canonical": "#b3e0c8",
+        "tonalRamp": ["oklch(15% 0.018 160)", "oklch(25% 0.03 160)", "oklch(35% 0.042 160)", "oklch(45% 0.052 160)", "oklch(58% 0.062 160)", "oklch(70% 0.062 160)", "oklch(82% 0.05 160)", "oklch(95% 0.015 160)"]
+      },
+      "mint-hover": {
+        "role": "primary",
+        "displayName": "Mint Hover",
+        "canonical": "#c9eedb",
+        "tonalRamp": ["oklch(15% 0.018 158)", "oklch(25% 0.03 158)", "oklch(35% 0.042 158)", "oklch(45% 0.052 158)", "oklch(58% 0.062 158)", "oklch(70% 0.062 158)", "oklch(82% 0.05 158)", "oklch(95% 0.015 158)"]
+      },
+      "slate-divider": {
+        "role": "neutral",
+        "displayName": "Slate Divider",
+        "canonical": "#425768",
+        "tonalRamp": ["oklch(15% 0.012 240)", "oklch(25% 0.02 240)", "oklch(35% 0.028 240)", "oklch(45% 0.034 240)", "oklch(58% 0.035 240)", "oklch(70% 0.028 240)", "oklch(82% 0.02 240)", "oklch(95% 0.01 240)"]
+      },
+      "deep-teal-glow": {
+        "role": "neutral",
+        "displayName": "Deep Teal Glow",
+        "canonical": "#223b47",
+        "tonalRamp": ["oklch(15% 0.015 230)", "oklch(25% 0.022 230)", "oklch(35% 0.03 230)", "oklch(45% 0.035 230)", "oklch(58% 0.035 230)", "oklch(70% 0.028 230)", "oklch(82% 0.02 230)", "oklch(95% 0.01 230)"]
+      }
+    },
+    "breakpoints": [
+      { "name": "mobile-stack", "value": "40rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary LinkedIn Link",
+      "kind": "button",
+      "refersTo": "primary-link",
+      "description": "The main external profile action, styled as a confident, tactile link.",
+      "html": "<a class=\"ds-primary-link\" href=\"https://www.linkedin.com/in/maribel-gutierrez/\">View LinkedIn profile</a>",
+      "css": ".ds-primary-link { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.65rem 1.125rem; border-radius: 0.25rem; background: #b3e0c8; color: #101c2a; font: 750 1rem Manrope, system-ui, sans-serif; text-decoration: none; } .ds-primary-link:hover { background: #c9eedb; text-decoration: underline; text-underline-offset: 0.2em; } .ds-primary-link:focus-visible { outline: 2px solid #b3e0c8; outline-offset: 4px; }"
+    },
+    {
+      "name": "Language Switcher",
+      "kind": "custom",
+      "description": "A compact English and Spanish toggle with a bordered selected state.",
+      "html": "<div class=\"ds-language-switcher\" role=\"group\" aria-label=\"Page language\"><button class=\"ds-language-button\" type=\"button\" aria-pressed=\"true\">EN</button><button class=\"ds-language-button\" type=\"button\" aria-pressed=\"false\">ES</button></div>",
+      "css": ".ds-language-switcher { display: flex; gap: 0.25rem; font-family: Manrope, system-ui, sans-serif; } .ds-language-button { min-width: 2.75rem; min-height: 2.75rem; padding: 0.25rem 0.65rem; border: 1px solid transparent; border-radius: 0.25rem; background: transparent; color: #c1cdd7; font: 700 0.875rem Manrope, system-ui, sans-serif; cursor: pointer; } .ds-language-button:hover { color: #f4f0e7; } .ds-language-button[aria-pressed=\"true\"] { border-color: #425768; color: #b3e0c8; } .ds-language-button:focus-visible { outline: 2px solid #b3e0c8; outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer's Field Notes",
+    "overview": "The system pairs a technical, assured voice with a compact, practical visual vocabulary. Ink navy provides a stable field for the content; warm ivory and blue-gray carry the reading hierarchy, while botanical mint marks the active language and the main LinkedIn action.\n\nThe page uses generous open space and a single broad content frame. Manrope's variable weight range supports a clear progression from the oversized introduction to the supporting biography. The overall effect is restrained and clear, with confidence expressed through scale, contrast, and a tactile primary action.",
+    "keyCharacteristics": [
+      "Dark ink-navy canvas with a subtle teal-navy glow.",
+      "Warm, high-contrast text with muted blue-gray supporting copy.",
+      "Botanical mint reserved for active and actionable elements.",
+      "Spacious, single-frame composition that stacks cleanly on narrow screens."
+    ],
+    "rules": [
+      { "name": "The Mint Is Signal Rule", "body": "Keep mint attached to active or actionable elements; the selected language and primary link are its current uses.", "section": "colors" },
+      { "name": "The Headline-First Rule", "body": "Keep the name as the strongest typographic element; supporting copy must remain visibly subordinate.", "section": "typography" },
+      { "name": "The Flat Canvas Rule", "body": "Preserve the flat surface treatment; use the existing background gradient and divider to distinguish regions.", "section": "elevation" },
+      { "name": "The Clear Action Rule", "body": "Keep the primary link visually distinct from the language utility; mint fill belongs to the main action and the active language state.", "section": "components" }
+    ],
+    "dos": [
+      "Do use Manrope with the documented system sans-serif fallback.",
+      "Do keep primary text warm ivory and supporting text muted blue-gray on the ink-navy canvas.",
+      "Do reserve botanical mint for active or actionable states.",
+      "Do preserve the 40rem single-column transition and the 75rem content-frame maximum.",
+      "Do retain visible keyboard focus outlines on buttons and links."
+    ],
+    "donts": [
+      "Don't add shadows to the flat system.",
+      "Don't replace the rectangular 0.25rem corners with pill shapes.",
+      "Don't turn the single hero into a set of card containers.",
+      "Don't use mint as a broad background wash; it currently serves as a focused accent."
+    ]
+  }
+}

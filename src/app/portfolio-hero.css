@@ -104,13 +104,14 @@ h1 {
 }
 
 .tagline {
-  margin-block-end: 0.5rem;
+  grid-column: 1;
   color: var(--ivory);
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   font-weight: 650;
 }
 
 .bio {
+  grid-column: 1;
   max-inline-size: 64ch;
   color: var(--muted);
   font-size: 1rem;
@@ -118,6 +119,8 @@ h1 {
 }
 
 .linkedin {
+  grid-column: 2;
+  grid-row: 1 / 3;
   display: inline-flex;
   align-items: center;
   justify-self: start;
@@ -158,5 +161,10 @@ a:focus-visible {
 
   .hero-details {
     grid-template-columns: 1fr;
+  }
+
+  .linkedin {
+    grid-column: 1;
+    grid-row: auto;
   }
 }

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+﻿import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -18,7 +18,7 @@ describe('App', () => {
     await fixture.whenStable();
     const page: HTMLElement = fixture.nativeElement;
 
-    expect(page.querySelector('h1')?.textContent?.trim()).toMatch(/Hi, I'm\s+Andrea Gutierrez\./);
+    expect(page.querySelector('h1')?.textContent?.trim()).toMatch(/Hi, I'm\s+Maribel Andrea Gutierrez\./);
     expect(page.querySelector('a')?.textContent?.trim()).toBe('View LinkedIn profile');
     expect(page.querySelector('a')?.getAttribute('href')).toBe(
       'https://www.linkedin.com/in/maribel-gutierrez/',
@@ -42,13 +42,14 @@ describe('App', () => {
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
-    expect(document.title).toBe('Andrea Gutierrez | Ingeniera frontend sénior');
+    expect(document.title).toBe('Maribel Andrea Gutierrez | Ingeniera frontend sénior');
 
     english.click();
     await fixture.whenStable();
     expect(page.querySelector('h1')?.textContent).toContain("Hi, I'm");
     expect(english.getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Andrea Gutierrez | Senior Frontend Engineer');
+    expect(document.title).toBe('Maribel Andrea Gutierrez | Senior Frontend Engineer');
   });
 });
+

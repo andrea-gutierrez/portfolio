@@ -6,7 +6,7 @@ const copy = {
   en: {
     introduction: "Hi, I'm",
     role: 'Senior Frontend Engineer',
-    tagline: 'Building scalable digital experiences.',
+    tagline: 'Frontend engineering for enterprise applications.',
     bio: 'Electronic Engineer with 6+ years of experience building software solutions, specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
     linkedin: 'View LinkedIn profile',
     language: 'Page language',
@@ -14,7 +14,7 @@ const copy = {
   es: {
     introduction: 'Hola, soy',
     role: 'Ingeniera frontend sénior',
-    tagline: 'Creo experiencias digitales escalables.',
+    tagline: 'Ingeniería frontend para aplicaciones empresariales.',
     bio: 'Ingeniera electrónica con más de 6 años de experiencia desarrollando soluciones de software, especializada en Angular, TypeScript, arquitectura frontend y aplicaciones empresariales.',
     linkedin: 'Ver perfil de LinkedIn',
     language: 'Idioma de la página',
@@ -32,7 +32,7 @@ export class PortfolioHero {
   private readonly document = inject(DOCUMENT);
   private readonly title = inject(Title);
 
-  protected readonly name = 'Andrea Gutierrez';
+  protected readonly name = 'Maribel Andrea Gutierrez';
   protected readonly language = signal<Language>('en');
   protected readonly content = computed(() => copy[this.language()]);
 
