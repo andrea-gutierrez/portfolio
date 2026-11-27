@@ -16,6 +16,11 @@ typography:
     fontWeight: 750
     lineHeight: 1.03
     letterSpacing: "-0.04em"
+  introduction:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.2rem, 2.2vw, 1.7rem)"
+    fontWeight: 550
+    lineHeight: 1.35
   headline:
     fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "clamp(1.45rem, 3.2vw, 2.8rem)"
@@ -39,6 +44,12 @@ typography:
     fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 750
+  recovery-heading:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 5vw, 3.5rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
 rounded:
   sm: "0.25rem"
 components:
@@ -76,6 +87,8 @@ The page uses generous open space and a single broad content frame. Manrope's va
 
 The palette is ink navy and botanical mint, balanced by warm ivory and cool blue-gray neutrals.
 
+`src/styles.css` defines the shared CSS custom properties for colors, repeated typography, layout measures, and interaction states. Update this guide and the Impeccable examples when those values change. The standalone `public/favicon.svg` uses ink navy and botanical mint directly.
+
 ### Primary
 - **Botanical Mint** (#b3e0c8): The selected language and primary LinkedIn action; its lighter hover value (#c9eedb) signals interaction.
 
@@ -83,7 +96,7 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 - **Ink Navy** (#101c2a): The global canvas and primary text color on the mint action.
 - **Warm Ivory** (#f4f0e7): Primary text on the dark canvas.
 - **Muted Blue-Gray** (#c1cdd7): Introductory and supporting text, including the biography and inactive language labels.
-- **Slate Divider** (#425768): Fine separators and the selected language outline.
+- **Slate Divider** (#425768): Decorative dividers between content groups.
 - **Deep Teal Glow** (#223b47): The subtle upper-right gradient within the hero background.
 
 **The Mint Is Signal Rule.** Keep mint attached to active or actionable elements; the selected language and primary link are its current uses.
@@ -99,16 +112,17 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 ### Hierarchy
 - **Display** (750, clamp(2.5rem, 7vw, 6rem), line-height 1.03, letter-spacing -0.04em): The owner's name is the main visual anchor.
 - **Introduction** (550, clamp(1.2rem, 2.2vw, 1.7rem), line-height 1.35): The greeting sits above the name in a quieter blue-gray voice.
-- **Headline** (580, clamp(1.45rem, 3.2vw, 2.8rem), line-height 1.2, letter-spacing -0.025em): The professional role follows the name.
-- **Title** (650, clamp(1.125rem, 2vw, 1.375rem)): The short tagline leads the supporting details.
+- **Headline** (580, clamp(1.45rem, 3.2vw, 2.8rem), line-height 1.2, letter-spacing -0.025em): The professional role and the highlights heading share this scale.
+- **Title** (650, clamp(1.125rem, 2vw, 1.375rem)): The hero tagline and each highlight title use this scale.
 - **Body** (400, 1rem, line-height 1.7, max-width 64ch): The biography remains a readable measure beside the primary action.
 - **Label** (700, 0.875rem): Language abbreviations are compact and clearly interactive.
+- **Recovery heading** (700, clamp(1.75rem, 5vw, 3.5rem), line-height 1.12): The 404 uses a separate heading scale suited to its narrow frame.
 
 **The Headline-First Rule.** Keep the name as the strongest typographic element; supporting copy must remain visibly subordinate.
 
 ## Layout
 
-The hero fills at least the viewport height (`100svh`) and uses a centered frame capped at `75rem`. Horizontal page padding scales from `1.25rem` to `6rem` (`clamp(1.25rem, 6vw, 6rem)`). On wider screens, the language control aligns to the right and the content centers vertically. The details row places biography on the left and the LinkedIn action alongside it, aligned to the bottom. At `40rem` and below, the language control moves to the left, content starts higher in the viewport, and details become a single column.
+The hero and highlights share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. Above `40rem`, the hero frame has a minimum height of `min(78svh, 48rem)`. The language control aligns to the right, the content centers vertically, and LinkedIn sits alongside the biography. At `40rem` and below, the hero follows the content height, the language control aligns to the left, and both sections use a single content column.
 
 Spacing is fluid at the page and section level. Use the existing `clamp()` ranges for outer padding, hero content, and section gaps rather than imposing a fixed spacing grid.
 
@@ -134,16 +148,24 @@ Interactive elements use a restrained `0.25rem` corner radius. The selected lang
 ### Language Switcher
 - **Character:** Quiet utility control with a clear selected state.
 - **Shape:** Two compact buttons with `2.75rem` minimum inline and block sizes.
-- **Color:** Inactive labels use muted blue-gray; the selected label uses botanical mint and a slate outline.
+- **Color:** Inactive labels use muted blue-gray. The selected label and its border use botanical mint.
 - **Hover / Focus:** Hover raises label contrast to warm ivory. Keyboard focus uses the shared `2px` mint outline with a `4px` offset.
-- **Behavior:** The selected language is exposed with `aria-pressed`; the group label follows the active language.
+- **Behavior:** The selected language is exposed with `aria-pressed`. The group label follows the active language, and forced-colors mode underlines the selected label.
 
 ### Hero Frame
 - **Character:** Open and content-led rather than card-based.
 - **Structure:** A bounded single frame with a top utility row and vertically centered content.
 - **Responsive behavior:** The details row changes from two columns to one at `40rem`.
 
-**The Clear Action Rule.** Keep the primary link visually distinct from the language utility; mint fill belongs to the main action and the active language state.
+### Professional Highlights
+
+The highlights use a plain list with a slate divider above each item. The list uses two columns above `40rem` and one column at narrower widths. Descriptions use the same line height as the hero biography.
+
+### 404 Recovery
+
+The recovery page uses a `58rem` frame with a localized heading and a mint underlined link at least `2.75rem` high. Opening the 404 focuses its heading. Activating the return link focuses the main heading of the matching language version of the portfolio.
+
+**The Clear Action Rule.** Use mint fill for the primary link and a mint outline for the selected language.
 
 ## Do's and Don'ts
 

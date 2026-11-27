@@ -63,9 +63,9 @@
     {
       "name": "Language Switcher",
       "kind": "custom",
-      "description": "A compact English and Spanish toggle with a bordered selected state.",
+      "description": "A compact English and Spanish toggle with a mint outline for the selected language.",
       "html": "<div class=\"ds-language-switcher\" role=\"group\" aria-label=\"Page language\"><button class=\"ds-language-button\" type=\"button\" aria-pressed=\"true\">EN</button><button class=\"ds-language-button\" type=\"button\" aria-pressed=\"false\">ES</button></div>",
-      "css": ".ds-language-switcher { display: flex; gap: 0.25rem; font-family: Manrope, system-ui, sans-serif; } .ds-language-button { min-width: 2.75rem; min-height: 2.75rem; padding: 0.25rem 0.65rem; border: 1px solid transparent; border-radius: 0.25rem; background: transparent; color: #c1cdd7; font: 700 0.875rem Manrope, system-ui, sans-serif; cursor: pointer; } .ds-language-button:hover { color: #f4f0e7; } .ds-language-button[aria-pressed=\"true\"] { border-color: #425768; color: #b3e0c8; } .ds-language-button:focus-visible { outline: 2px solid #b3e0c8; outline-offset: 4px; }"
+      "css": ".ds-language-switcher { display: flex; gap: 0.25rem; font-family: Manrope, system-ui, sans-serif; } .ds-language-button { min-width: 2.75rem; min-height: 2.75rem; padding: 0.25rem 0.65rem; border: 1px solid transparent; border-radius: 0.25rem; background: transparent; color: #c1cdd7; font: 700 0.875rem Manrope, system-ui, sans-serif; cursor: pointer; } .ds-language-button:hover { color: #f4f0e7; } .ds-language-button[aria-pressed=\"true\"] { border-color: #b3e0c8; color: #b3e0c8; } .ds-language-button:focus-visible { outline: 2px solid #b3e0c8; outline-offset: 4px; } @media (forced-colors: active) { .ds-language-button[aria-pressed=\"true\"] { text-decoration: underline; } }"
     }
   ],
   "narrative": {
@@ -81,7 +81,7 @@
       { "name": "The Mint Is Signal Rule", "body": "Keep mint attached to active or actionable elements; the selected language and primary link are its current uses.", "section": "colors" },
       { "name": "The Headline-First Rule", "body": "Keep the name as the strongest typographic element; supporting copy must remain visibly subordinate.", "section": "typography" },
       { "name": "The Flat Canvas Rule", "body": "Preserve the flat surface treatment; use the existing background gradient and divider to distinguish regions.", "section": "elevation" },
-      { "name": "The Clear Action Rule", "body": "Keep the primary link visually distinct from the language utility; mint fill belongs to the main action and the active language state.", "section": "components" }
+      { "name": "The Clear Action Rule", "body": "Use mint fill for the primary link and a mint outline for the selected language.", "section": "components" }
     ],
     "dos": [
       "Do use Manrope with the documented system sans-serif fallback.",

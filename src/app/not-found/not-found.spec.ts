@@ -27,5 +27,6 @@ describe('Portfolio 404 page', () => {
     await harness.fixture.whenStable();
     expect(router.url).toBe(home);
     expect(harness.routeNativeElement?.querySelector('.hero')).toBeTruthy();
+    expect(document.activeElement).toBe(harness.routeNativeElement?.querySelector('h1'));
   });
 });

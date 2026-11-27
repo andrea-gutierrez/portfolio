@@ -2,7 +2,7 @@ main {
   max-inline-size: 58rem;
   margin-inline: auto;
   padding: clamp(3rem, 12vw, 9rem) clamp(1rem, 5vw, 3rem);
-  color: #f4f0e7;
+  color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
@@ -15,19 +15,21 @@ h1 {
 
 p {
   margin-block: 1rem 1.5rem;
-  color: #c1cdd7;
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
 a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-touch-target);
   padding-block: 0.5rem;
-  color: #b3e0c8;
+  color: var(--color-accent);
   font-weight: 700;
-  text-underline-offset: 0.2em;
+  text-underline-offset: var(--underline-offset);
 }
 
-:is(h1, a):focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+h1:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }

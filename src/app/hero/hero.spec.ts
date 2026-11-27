@@ -91,6 +91,7 @@ describe('Hero', () => {
     expect(spanish?.textContent?.trim()).toBe('ES');
     expect(spanish?.getAttribute('aria-label')).toBe('Español');
 
+    spanish?.focus();
     spanish?.click();
     await fixture.whenStable();
 
@@ -100,5 +101,6 @@ describe('Hero', () => {
     );
     expect(english?.getAttribute('aria-pressed')).toBe('false');
     expect(spanish?.getAttribute('aria-pressed')).toBe('true');
+    expect(document.activeElement).toBe(spanish);
   });
 });

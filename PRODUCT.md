@@ -24,20 +24,20 @@ No distinct product positioning has been established. The current page claims ex
 
 ## Operating Context
 
-The current application has one route and presents a single-page profile. Visitors can switch between English and Spanish; the page updates its document language and title with the selected language.
+The English profile is available at `/` and the Spanish profile at `/es`. Both include professional highlights. Visitors can switch languages, which updates the document language, title, and description. Unknown paths show a localized 404 with a link to the corresponding profile.
 
 ## Capabilities and Constraints
 
 - The existing implementation uses Angular and TypeScript.
 - The page has an English/Spanish language toggle and a LinkedIn profile link.
-- The owner's confirmed full name is Maribel Andrea Gutierrez. The current page displays "Andrea Gutierrez"; update identity copy to the confirmed full name when working on it.
-- Role and experience copy currently describes a Senior Frontend Engineer, an Electronic Engineer with 6+ years of experience, and specialization in Angular, TypeScript, frontend architecture, and enterprise applications. These details are present in the implementation but have not been independently confirmed.
+- The profile displays the owner's full name, Maribel Andrea Gutierrez.
+- `CV.md` is the source of truth for work history, skills, dates, and projects.
 - The primary audience is recruiters and hiring managers. The intended visitor outcome and any additional portfolio capabilities are undecided.
 
 ## Evidence on Hand
 
-- Existing English and Spanish profile copy and language behavior: `app/hero/portfolio-hero.ts` and `app/hero/portfolio-hero.html`.
-- The current LinkedIn destination is `https://www.linkedin.com/in/maribel-gutierrez/` in `app/hero/portfolio-hero.html`.
+- The profile and its language controls are in `src/app/hero`. The highlights and recovery page are in `src/app/professional-highlights` and `src/app/not-found`.
+- The LinkedIn destination is defined in `src/app/hero/hero.html`.
 - Project setup and Angular dependencies: `package.json` and `angular.json`.
 - No case studies, testimonials, project gallery, resume, or other supporting evidence were found in the inspected public assets or current page. Do not fabricate these.
 
