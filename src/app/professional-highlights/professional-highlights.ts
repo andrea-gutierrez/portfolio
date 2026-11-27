@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { Language } from './language';
+import { Language } from '../language';
 import { PROFESSIONAL_HIGHLIGHTS_TRANSLATIONS } from './professional-highlights.translations';
 
 @Component({

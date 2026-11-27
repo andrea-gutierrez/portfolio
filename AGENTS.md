@@ -1,5 +1,8 @@
 # AGENTS.md
 
+## Ground Truth Rules
+- Always use `CV.md` as the single source of truth for work history, skills, dates, and projects.
+
 ## 1. Policy Enforcement
 
 - All agents MUST comply with the policies defined in this document.
@@ -132,6 +135,23 @@
 - Empty directories, placeholder files, and unused abstractions MUST NOT be introduced.
 - Existing files and directories MUST NOT be moved, renamed, or reorganized outside the approved task scope.
 - Changes to the established architectural structure MUST require explicit approval before implementation.
+- Equivalent components and features MUST follow the same file organization and responsibility placement conventions.
+- Agents MUST inspect existing equivalent implementations before creating or modifying a component or feature.
+- Agents MUST identify and follow the established structural pattern for each type of resource.
+- Each type of responsibility MUST have a consistent and predictable location throughout the codebase.
+- Translations, types, interfaces, constants, configuration, mock data, styles, and tests MUST follow their respective established placement conventions.
+- Agents MUST NOT introduce alternative file organization patterns for equivalent responsibilities.
+- Agents MUST NOT place a responsibility inside a component when the established convention requires a dedicated file.
+- Agents MUST NOT extract a responsibility into a dedicated file when the established convention requires colocation within the component.
+- File organization MUST NOT depend on individual agent preferences.
+- New components MUST NOT introduce structural patterns that differ from equivalent existing components.
+- Optional files MUST only be created when their corresponding responsibility is required.
+- Agents MUST NOT create empty files or unnecessary abstractions solely to replicate a directory structure.
+- When multiple conflicting organizational patterns exist, agents MUST report the inconsistency and request clarification before selecting or introducing a pattern.
+- Agents MUST NOT establish new organizational conventions without explicit approval.
+- Approved organizational conventions MUST be documented and applied consistently in subsequent implementations.
+- Existing structural inconsistencies MUST NOT be corrected outside the authorized task scope.
+- Structural standardization across existing components MUST require explicit approval.
 
 ## 6. Reusability and Duplication Prevention
 

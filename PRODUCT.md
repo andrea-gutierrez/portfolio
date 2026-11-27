@@ -36,8 +36,8 @@ The current application has one route and presents a single-page profile. Visito
 
 ## Evidence on Hand
 
-- Existing English and Spanish profile copy and language behavior: `src/app/portfolio-hero.ts` and `src/app/portfolio-hero.html`.
-- The current LinkedIn destination is `https://www.linkedin.com/in/maribel-gutierrez/` in `src/app/portfolio-hero.html`.
+- Existing English and Spanish profile copy and language behavior: `app/hero/portfolio-hero.ts` and `app/hero/portfolio-hero.html`.
+- The current LinkedIn destination is `https://www.linkedin.com/in/maribel-gutierrez/` in `app/hero/portfolio-hero.html`.
 - Project setup and Angular dependencies: `package.json` and `angular.json`.
 - No case studies, testimonials, project gallery, resume, or other supporting evidence were found in the inspected public assets or current page. Do not fabricate these.
 

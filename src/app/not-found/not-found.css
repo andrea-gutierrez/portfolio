@@ -1,0 +1,33 @@
+main {
+  max-inline-size: 58rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 12vw, 9rem) clamp(1rem, 5vw, 3rem);
+  color: #f4f0e7;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin-block: 1rem 1.5rem;
+  color: #c1cdd7;
+  line-height: 1.6;
+}
+
+a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: #b3e0c8;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+:is(h1, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
