@@ -11,6 +11,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Language } from '../language';
 import { ProfessionalHighlights } from '../professional-highlights/professional-highlights';
 import { HERO_LANGUAGE_LABELS, HERO_TRANSLATIONS } from './hero.translations';
@@ -18,7 +19,7 @@ import { HERO_LANGUAGE_LABELS, HERO_TRANSLATIONS } from './hero.translations';
 @Component({
   selector: 'app-hero',
   host: { style: 'display: block' },
-  imports: [ProfessionalHighlights],
+  imports: [ProfessionalHighlights, FeaturedProjects],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })

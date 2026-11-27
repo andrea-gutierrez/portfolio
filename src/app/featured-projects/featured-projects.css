@@ -1,0 +1,108 @@
+h2,
+article {
+  margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin-block: 0 var(--space-section-heading);
+  font-size: var(--font-headline-size);
+  font-weight: var(--font-headline-weight);
+  line-height: var(--font-headline-leading);
+  letter-spacing: var(--font-headline-tracking);
+  text-wrap: balance;
+}
+
+article {
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(3.5rem, 8vw, 6rem);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.project-header {
+  display: grid;
+  gap: 0.5rem 2rem;
+}
+
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.375rem);
+  font-weight: var(--font-title-weight);
+  line-height: 1.2;
+  letter-spacing: var(--font-headline-tracking);
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: var(--font-title-weight);
+  line-height: 1.4;
+}
+
+p {
+  max-inline-size: 65ch;
+  color: var(--color-text-muted);
+  line-height: var(--font-body-leading);
+}
+
+.project-status {
+  font-size: 0.875rem;
+  font-weight: var(--font-title-weight);
+}
+
+.project-attribution strong {
+  color: var(--color-text);
+  font-weight: var(--font-title-weight);
+}
+
+.project-overview {
+  margin-block-start: 1rem;
+  color: var(--color-text);
+  font-size: var(--font-title-size);
+}
+
+.project-details {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  margin-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.project-details p {
+  margin-block-start: 0.4rem;
+}
+
+footer {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.technologies-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  line-height: var(--font-body-leading);
+}
+
+@media (width > 40rem) {
+  .project-header {
+    grid-template-columns: minmax(0, 1fr) fit-content(35%);
+    align-items: baseline;
+  }
+
+  .project-status {
+    text-align: end;
+  }
+
+  .project-details {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}

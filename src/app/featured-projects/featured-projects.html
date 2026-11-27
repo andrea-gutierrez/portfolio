@@ -1,0 +1,33 @@
+<h2 id="featured-projects-title">{{ content().title }}</h2>
+
+<article aria-labelledby="featured-project-title">
+  <header class="project-header">
+    <h3 id="featured-project-title">{{ project.name }}</h3>
+    <p class="project-status">{{ content().status }}</p>
+    <p class="project-attribution">
+      <strong>{{ project.team }}</strong> · {{ content().role }}
+    </p>
+  </header>
+
+  <p class="project-overview">{{ content().overview }}</p>
+
+  <div class="project-details">
+    <section>
+      <h4>{{ content().contributionTitle }}</h4>
+      <p>{{ content().contribution }}</p>
+    </section>
+    <section>
+      <h4>{{ content().workflowTitle }}</h4>
+      <p>{{ content().workflow }}</p>
+    </section>
+  </div>
+
+  <footer>
+    <h4>{{ content().technologiesTitle }}</h4>
+    <ul class="technologies-list" role="list">
+      @for (technology of project.technologies; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+  </footer>
+</article>
