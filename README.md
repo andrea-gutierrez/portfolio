@@ -54,6 +54,10 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Internationalization
+
+Each feature keeps its English and Spanish copy in a colocated `<feature>.translations.ts` file. Localized page metadata belongs in the translation file of the feature that owns the page.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

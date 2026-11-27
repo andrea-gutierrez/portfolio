@@ -5,7 +5,7 @@ import { filter, firstValueFrom } from 'rxjs';
 import { App } from '../app';
 import { routes } from '../app.routes';
 
-describe('PortfolioHero', () => {
+describe('Hero', () => {
   async function openHero(url = '/') {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const fixture = TestBed.createComponent(App);

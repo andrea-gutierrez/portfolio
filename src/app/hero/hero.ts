@@ -4,37 +4,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Language } from '../language';
-import { PAGE_DESCRIPTIONS } from '../page-metadata.translations';
 import { ProfessionalHighlights } from '../professional-highlights/professional-highlights';
-
-const HERO_TRANSLATIONS = {
-  en: {
-    introduction: "Hi, I'm",
-    role: 'Senior Frontend Engineer',
-    tagline: 'Enterprise dashboards with Angular and TypeScript.',
-    bio: 'I have 6+ years of experience building software. I’ve implemented reactive state management with RxJS and NgRx and led frontend development for a React platform from the ground up.',
-    linkedin: 'View LinkedIn profile',
-    language: 'Page language',
-    skipToContent: 'Skip to content',
-  },
-  es: {
-    introduction: 'Hola, soy',
-    role: 'Ingeniera frontend sénior',
-    tagline: 'Dashboards empresariales con Angular y TypeScript.',
-    bio: 'Tengo más de 6 años de experiencia desarrollando software. He implementado gestión reactiva del estado con RxJS y NgRx y lideré el desarrollo frontend de una plataforma en React desde cero.',
-    linkedin: 'Ver perfil de LinkedIn',
-    language: 'Idioma de la página',
-    skipToContent: 'Saltar al contenido',
-  },
-} as const;
-
-const HERO_LANGUAGE_LABELS = {
-  en: { short: 'EN', name: 'English' },
-  es: { short: 'ES', name: 'Español' },
-} as const;
+import { HERO_LANGUAGE_LABELS, HERO_TRANSLATIONS } from './hero.translations';
 
 @Component({
-  selector: 'app-portfolio-hero',
+  selector: 'app-hero',
   host: {
     style:
       'display: block; --ink: #101c2a; --ivory: #f4f0e7; --muted: #c1cdd7; --accent: #b3e0c8; --rule: #425768;',
@@ -62,7 +36,10 @@ export class Hero {
       const language = this.language();
       this.document.documentElement.lang = language;
       this.title.setTitle(`${this.name} | ${HERO_TRANSLATIONS[language].role}`);
-      this.meta.updateTag({ name: 'description', content: PAGE_DESCRIPTIONS[language] });
+      this.meta.updateTag({
+        name: 'description',
+        content: HERO_TRANSLATIONS[language].description,
+      });
     });
   }
 
