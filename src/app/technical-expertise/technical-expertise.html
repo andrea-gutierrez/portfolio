@@ -2,7 +2,11 @@
 
 <div class="specialization">
   <h3>{{ content().specialization }}</h3>
-  <p>{{ angularTechnologies }}</p>
+  <ul class="specialization-technologies" role="list">
+    @for (technology of angularTechnologies; track $index) {
+      <li>{{ technology }}</li>
+    }
+  </ul>
 </div>
 
 <ul class="expertise-categories" role="list">

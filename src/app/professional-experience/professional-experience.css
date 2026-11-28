@@ -109,7 +109,7 @@ h3 {
 .timeline-entry .role {
   margin-block-start: 0.25rem;
   color: var(--color-text);
-  font-weight: var(--font-title-weight);
+  font-weight: 750;
 }
 
 .timeline-entry .summary {
@@ -149,9 +149,11 @@ h3 {
 
 .contact a:hover {
   background: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
 }
 
-@media (width > 40rem) {
+@media (width > 64rem) {
   .timeline {
     --date-column: 11rem;
     --timeline-indent: 3rem;

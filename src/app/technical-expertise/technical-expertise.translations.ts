@@ -9,7 +9,14 @@ interface TechnicalExpertiseTranslation {
   }[];
 }
 
-export const ANGULAR_TECHNOLOGIES = 'Angular · TypeScript · RxJS · Signals · NgRx · Nx';
+export const ANGULAR_TECHNOLOGIES = [
+  'Angular',
+  'TypeScript',
+  'RxJS',
+  'Signals',
+  'NgRx',
+  'Nx',
+] as const;
 
 const FRONTEND_TECHNOLOGIES = 'React, Next.js, HTML, CSS, Tailwind CSS, Angular Material, PrimeNG';
 const TOOLING_TECHNOLOGIES = 'Git, GitHub Actions, Docker, Azure, AWS';

@@ -49,9 +49,11 @@ describe('TechnicalExpertise', () => {
       const headings = section?.querySelectorAll('h3');
       expect(headings).toHaveLength(7);
       expect(headings?.[0].textContent?.trim()).toBe(specialization);
-      expect(headings?.[0].nextElementSibling?.textContent?.trim()).toBe(
-        'Angular · TypeScript · RxJS · Signals · NgRx · Nx',
-      );
+      const technologies = headings?.[0].nextElementSibling;
+      expect(technologies?.matches('ul[role="list"]')).toBe(true);
+      expect(
+        Array.from(technologies?.querySelectorAll('li') ?? [], (item) => item.textContent?.trim()),
+      ).toEqual(['Angular', 'TypeScript', 'RxJS', 'Signals', 'NgRx', 'Nx']);
       expect(headings?.[1].textContent?.trim()).toBe(category);
       expect(scrollToAnchor).toHaveBeenCalledWith('technical-expertise');
 

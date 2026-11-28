@@ -122,7 +122,7 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 
 ## Layout
 
-The header, hero, and highlights share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. The header stays in normal page flow. Above `40rem`, the hero frame has a minimum height of `min(78svh, 48rem)`, the content centers vertically, and LinkedIn sits alongside the biography. At `40rem` and below, the hero follows the content height and both sections use a single content column.
+The header, hero, and highlights share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. The header stays in normal page flow. The hero follows its content height. LinkedIn sits below the biography through `64rem` and alongside it on wider screens.
 
 Spacing is fluid at the page and section level. Use the existing `clamp()` ranges for outer padding, hero content, and section gaps rather than imposing a fixed spacing grid.
 
@@ -158,12 +158,20 @@ Above `40rem`, section links sit alongside the language switcher. At `40rem` or 
 
 ### Hero Frame
 - **Character:** Open and content-led rather than card-based.
-- **Structure:** A bounded single frame with vertically centered content on wider screens.
-- **Responsive behavior:** The details row changes from two columns to one at `40rem`.
+- **Structure:** A bounded single frame with fluid vertical padding.
+- **Responsive behavior:** The details use one column through `64rem` and place the action alongside the biography above that width.
 
 ### Professional Highlights
 
-The highlights use a plain list with a slate divider above each item. The list uses two columns above `40rem` and one column at narrower widths. Descriptions use the same line height as the hero biography.
+The highlights use a plain list with a slate divider above each item. The years of experience heading uses a heavier weight. The list uses two columns above `40rem` and one column at narrower widths. Descriptions use the same line height as the hero biography.
+
+### Professional Experience
+
+Dates sit under each company through `64rem` and in a separate column on wider screens. Role names use a heavier weight, and the LinkedIn link shares the hero link's hover treatment.
+
+### Technical Expertise
+
+The Angular specialization uses the title scale and a wrapping list of technologies inside the existing divider lines.
 
 ### 404 Recovery
 
@@ -177,7 +185,7 @@ The recovery page uses a `58rem` frame with a localized heading and a mint under
 - **Do** use Manrope with the documented system sans-serif fallback.
 - **Do** keep primary text warm ivory and supporting text muted blue-gray on the ink-navy canvas.
 - **Do** reserve botanical mint for active or actionable states.
-- **Do** preserve the `40rem` single-column transition and the `75rem` content-frame maximum.
+- **Do** preserve the `75rem` content-frame maximum and give side-by-side content enough room to remain readable.
 - **Do** retain visible keyboard focus outlines on buttons and links.
 
 ### Don't:
