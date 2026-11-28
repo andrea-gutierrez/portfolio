@@ -1,4 +1,5 @@
 ﻿import { TestBed } from '@angular/core/testing';
+import { ViewportScroller } from '@angular/common';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -57,5 +58,36 @@ describe('App', () => {
       'Maribel Andrea Gutierrez, Senior Frontend Engineer specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
     );
   });
-});
 
+  it.each(['hero', 'professional-highlights', 'featured-projects'])(
+    'keeps all three sections in the layout when opening /es/%s',
+    async (section) => {
+      const scrollToAnchor = vi
+        .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+        .mockImplementation(() => {});
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const router = TestBed.inject(Router);
+      await router.navigateByUrl(`/es/${section}?source=direct#${section}`);
+      await fixture.whenStable();
+      const page: HTMLElement = fixture.nativeElement;
+      const sections = Array.from(page.querySelectorAll('app-portfolio-layout main > *'));
+
+      expect(sections.map((element) => element.id)).toEqual([
+        'hero',
+        'professional-highlights',
+        'featured-projects',
+      ]);
+      expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
+      expect(scrollToAnchor).toHaveBeenCalledWith(section);
+
+      page.querySelector<HTMLButtonElement>('button[lang="en"]')?.click();
+      await fixture.whenStable();
+
+      expect(router.url).toBe(`/${section}?source=direct#${section}`);
+      expect(page.querySelector('h1')?.textContent).toContain("Hi, I'm");
+      expect(Array.from(page.querySelectorAll('app-portfolio-layout main > *'))).toEqual(sections);
+      expect(scrollToAnchor).toHaveBeenCalledTimes(1);
+    },
+  );
+});

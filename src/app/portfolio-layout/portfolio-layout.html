@@ -1,0 +1,15 @@
+<main>
+  <app-hero
+    #portfolioSection
+    id="hero"
+    [language]="language()"
+    [focusHeading]="focusHeroHeading"
+    (languageChange)="setLanguage($event)"
+  />
+  <app-professional-highlights
+    #portfolioSection
+    id="professional-highlights"
+    [language]="language()"
+  />
+  <app-featured-projects #portfolioSection id="featured-projects" [language]="language()" />
+</main>
