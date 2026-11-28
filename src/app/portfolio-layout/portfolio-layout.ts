@@ -8,11 +8,14 @@ import {
   ElementRef,
   ErrorHandler,
   inject,
+  Injector,
   viewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { Navbar } from '../core/navbar/navbar';
+import { PORTFOLIO_SECTIONS, PortfolioSection } from '../core/navbar/navbar.translations';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
@@ -20,19 +23,8 @@ import { ProfessionalExperience } from '../professional-experience/professional-
 import { ProfessionalHighlights } from '../professional-highlights/professional-highlights';
 import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
 
-type PortfolioSection =
-  | 'hero'
-  | 'professional-highlights'
-  | 'professional-experience'
-  | 'featured-projects'
-  | 'technical-expertise';
-
-export interface PortfolioRouteData {
-  language: Language;
-  section: PortfolioSection | null;
-}
-
 const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
+const FOCUS_SECTION = Symbol('focus portfolio section');
 
 @Component({
   selector: 'app-portfolio-layout',
@@ -42,6 +34,7 @@ const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
     ProfessionalHighlights,
     ProfessionalExperience,
     FeaturedProjects,
+    Navbar,
     TechnicalExpertise,
   ],
   templateUrl: './portfolio-layout.html',
@@ -52,6 +45,7 @@ export class PortfolioLayout {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly errorHandler = inject(ErrorHandler);
+  private readonly injector = inject(Injector);
   private readonly viewportScroller = inject(ViewportScroller);
   private readonly sections = viewChildren<unknown, ElementRef<HTMLElement>>('portfolioSection', {
     read: ElementRef,
@@ -60,21 +54,28 @@ export class PortfolioLayout {
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       map(() => ({
-        data: this.routeData,
-        preserveScroll: this.router.lastSuccessfulNavigation()?.extras.info === PRESERVE_SCROLL,
+        section: this.routeSection(),
+        info: this.router.lastSuccessfulNavigation()?.extras.info,
       })),
     ),
   );
   private lastScrollPosition = 0;
 
-  protected readonly language = computed(
-    () => this.navigation()?.data.language ?? this.routeData.language,
+  private readonly segments = toSignal(this.route.url, { requireSync: true });
+  protected readonly language = computed(() => (this.segments()[0]?.path === 'es' ? 'es' : 'en'));
+  private readonly routeSection = computed(() => {
+    const path = this.segments()[this.language() === 'es' ? 1 : 0]?.path;
+    return PORTFOLIO_SECTIONS.find((section) => section === path) ?? null;
+  });
+  protected readonly activeSection = computed(() => this.routeSection() ?? 'hero');
+  protected readonly sectionLinks = computed(() =>
+    PORTFOLIO_SECTIONS.map((section) => ({
+      section,
+      commands: this.sectionLink(section === 'hero' ? null : section),
+    })),
   );
+  protected readonly focusSectionInfo = FOCUS_SECTION;
   protected readonly focusHeroHeading: boolean;
-
-  private get routeData(): PortfolioRouteData {
-    return this.route.snapshot.data as PortfolioRouteData;
-  }
 
   constructor() {
     const info = this.router.currentNavigation()?.extras.info;
@@ -87,15 +88,9 @@ export class PortfolioLayout {
     afterRenderEffect({
       mixedReadWrite: () => {
         const navigation = this.navigation();
-        if (!navigation || navigation.preserveScroll) return;
+        if (!navigation || navigation.info === PRESERVE_SCROLL) return;
 
-        const viewport = this.document.defaultView;
-        if (navigation.data.section) {
-          this.viewportScroller.scrollToAnchor(navigation.data.section);
-        } else if (viewport?.scrollY) {
-          this.viewportScroller.scrollToPosition([0, 0]);
-        }
-        this.lastScrollPosition = viewport?.scrollY ?? 0;
+        this.showSection(navigation.section ?? 'hero', navigation.info === FOCUS_SECTION);
       },
     });
 
@@ -103,7 +98,42 @@ export class PortfolioLayout {
   }
 
   protected setLanguage(language: Language): Promise<boolean> {
-    return this.navigate(language, this.routeData.section);
+    return this.navigate(language, this.routeSection());
+  }
+
+  private sectionLink(section: PortfolioSection | null, language = this.language()): string[] {
+    const prefix = language === 'es' ? '/es' : '/';
+    return section ? [prefix, section] : [prefix];
+  }
+
+  protected revisitSection(section: PortfolioSection): void {
+    afterNextRender(
+      { mixedReadWrite: () => this.showSection(section, true) },
+      { injector: this.injector },
+    );
+  }
+
+  protected skipToContent(): void {
+    this.focusSection(this.activeSection(), false);
+  }
+
+  private showSection(section: PortfolioSection, moveFocus: boolean): void {
+    const viewport = this.document.defaultView;
+    if (section !== 'hero') {
+      this.viewportScroller.scrollToAnchor(section);
+    } else if (viewport?.scrollY) {
+      this.viewportScroller.scrollToPosition([0, 0]);
+    }
+    if (moveFocus) this.focusSection(section, true);
+    this.lastScrollPosition = viewport?.scrollY ?? 0;
+  }
+
+  private focusSection(section: PortfolioSection, preventScroll: boolean): void {
+    const heading = this.document
+      .getElementById(section)
+      ?.querySelector<HTMLHeadingElement>('h1, h2');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll });
   }
 
   private observeScroll(): void {
@@ -120,7 +150,7 @@ export class PortfolioLayout {
 
         this.lastScrollPosition = viewport.scrollY;
         const section = this.visibleSection(viewport);
-        if (section === (this.routeData.section ?? 'hero')) return;
+        if (section === this.activeSection()) return;
 
         this.navigate(this.language(), section === 'hero' ? null : section, true).catch(
           (error: unknown) => this.errorHandler.handleError(error),
@@ -153,9 +183,7 @@ export class PortfolioLayout {
     section: PortfolioSection | null,
     replaceUrl = false,
   ): Promise<boolean> {
-    const prefix = language === 'es' ? '/es' : '/';
-
-    return this.router.navigate(section ? [prefix, section] : [prefix], {
+    return this.router.navigate(this.sectionLink(section, language), {
       queryParamsHandling: 'preserve',
       preserveFragment: true,
       replaceUrl,

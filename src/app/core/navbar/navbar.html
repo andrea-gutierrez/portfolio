@@ -1,0 +1,55 @@
+<button class="skip-to-content" type="button" (click)="skipContent.emit()">
+  {{ content().skipToContent }}
+</button>
+
+<button
+  #menuToggle
+  class="menu-toggle"
+  type="button"
+  aria-controls="portfolio-section-navigation"
+  [attr.aria-label]="content().menu"
+  [attr.aria-expanded]="isMenuOpen()"
+  (click)="toggleMenu()"
+>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      [attr.d]="isMenuOpen() ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+  </svg>
+</button>
+
+<nav
+  id="portfolio-section-navigation"
+  class="section-navigation"
+  [class.is-expanded]="isMenuOpen()"
+  [attr.aria-label]="content().label"
+>
+  @for (link of links(); track link.section) {
+    <a
+      [routerLink]="link.commands"
+      queryParamsHandling="preserve"
+      [info]="sectionNavigationInfo()"
+      [attr.aria-current]="activeSection() === link.section ? 'location' : null"
+      (click)="activateSection($event, link.section)"
+    >
+      {{ content().sections[link.section] }}
+    </a>
+  }
+</nav>
+
+<div class="language-picker" role="group" [attr.aria-label]="content().language">
+  @for (option of languages; track option) {
+    <button
+      type="button"
+      [attr.lang]="option"
+      [attr.aria-label]="languageLabels[option].name"
+      [attr.aria-pressed]="language() === option"
+      (click)="languageChange.emit(option)"
+    >
+      {{ languageLabels[option].short }}
+    </button>
+  }
+</div>

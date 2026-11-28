@@ -1,11 +1,15 @@
+<app-navbar
+  [language]="language()"
+  [activeSection]="activeSection()"
+  [links]="sectionLinks()"
+  [sectionNavigationInfo]="focusSectionInfo"
+  (currentSectionActivated)="revisitSection($event)"
+  (languageChange)="setLanguage($event)"
+  (skipContent)="skipToContent()"
+/>
+
 <main>
-  <app-hero
-    #portfolioSection
-    id="hero"
-    [language]="language()"
-    [focusHeading]="focusHeroHeading"
-    (languageChange)="setLanguage($event)"
-  />
+  <app-hero #portfolioSection id="hero" [language]="language()" [focusHeading]="focusHeroHeading" />
   <app-professional-highlights
     #portfolioSection
     id="professional-highlights"

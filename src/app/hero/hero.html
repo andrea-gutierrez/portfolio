@@ -1,32 +1,5 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-frame">
-    <button class="skip-to-content" type="button" (click)="heroTitle.focus()">
-      {{ content().skipToContent }}
-    </button>
-
-    <div class="hero-tools">
-      <div class="language-picker" role="group" [attr.aria-label]="content().language">
-        <button
-          type="button"
-          lang="en"
-          [attr.aria-label]="languageLabels.en.name"
-          [attr.aria-pressed]="language() === 'en'"
-          (click)="languageChange.emit('en')"
-        >
-          {{ languageLabels.en.short }}
-        </button>
-        <button
-          type="button"
-          lang="es"
-          [attr.aria-label]="languageLabels.es.name"
-          [attr.aria-pressed]="language() === 'es'"
-          (click)="languageChange.emit('es')"
-        >
-          {{ languageLabels.es.short }}
-        </button>
-      </div>
-    </div>
-
     <div class="hero-content">
       <h1 #heroTitle id="hero-title" tabindex="-1">
         <span class="introduction">{{ content().introduction }}</span>

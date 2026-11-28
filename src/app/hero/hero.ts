@@ -7,13 +7,12 @@ import {
   ElementRef,
   inject,
   input,
-  output,
   viewChild,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Language } from '../language';
 import { LINKEDIN_PROFILE_URL } from '../portfolio-profile';
-import { HERO_LANGUAGE_LABELS, HERO_TRANSLATIONS } from './hero.translations';
+import { HERO_TRANSLATIONS } from './hero.translations';
 
 @Component({
   selector: 'app-hero',
@@ -31,8 +30,6 @@ export class Hero {
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
   readonly language = input.required<Language>();
   readonly focusHeading = input(false);
-  readonly languageChange = output<Language>();
-  protected readonly languageLabels = HERO_LANGUAGE_LABELS;
   protected readonly content = computed(() => HERO_TRANSLATIONS[this.language()]);
 
   constructor() {

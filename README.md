@@ -60,7 +60,7 @@ Each feature keeps its English and Spanish copy in a colocated `<feature>.transl
 
 The full portfolio is available at `/` in English and `/es` in Spanish. The section URLs `/hero`, `/professional-highlights`, `/featured-projects`, `/professional-experience`, and `/technical-expertise` open the same page and scroll to the selected section. Add the `/es` prefix for Spanish. The language selector keeps the current section URL.
 
-As you scroll, the address updates to the visible section without adding browser history entries. Scrolling back to Hero returns to `/` or `/es`.
+The navbar lives in `src/app/core/navbar`. It links to each section and underlines the current one. At widths of `40rem` or less, its menu button reveals the section links. Escape closes the menu and returns focus to the button. Activating a section link closes the menu and moves focus to the section heading. As you scroll, the address and current link update without adding browser history entries or moving keyboard focus. Scrolling back to the hero returns to `/` or `/es`.
 
 ## Additional Resources
 

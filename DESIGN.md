@@ -122,7 +122,7 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 
 ## Layout
 
-The hero and highlights share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. Above `40rem`, the hero frame has a minimum height of `min(78svh, 48rem)`. The language control aligns to the right, the content centers vertically, and LinkedIn sits alongside the biography. At `40rem` and below, the hero follows the content height, the language control aligns to the left, and both sections use a single content column.
+The header, hero, and highlights share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. The header stays in normal page flow. Above `40rem`, the hero frame has a minimum height of `min(78svh, 48rem)`, the content centers vertically, and LinkedIn sits alongside the biography. At `40rem` and below, the hero follows the content height and both sections use a single content column.
 
 Spacing is fluid at the page and section level. Use the existing `clamp()` ranges for outer padding, hero content, and section gaps rather than imposing a fixed spacing grid.
 
@@ -152,9 +152,13 @@ Interactive elements use a restrained `0.25rem` corner radius. The selected lang
 - **Hover / Focus:** Hover raises label contrast to warm ivory. Keyboard focus uses the shared `2px` mint outline with a `4px` offset.
 - **Behavior:** The selected language is exposed with `aria-pressed`. The group label follows the active language, and forced-colors mode underlines the selected label.
 
+### Section Navigation
+
+Above `40rem`, section links sit alongside the language switcher. At `40rem` or less, an icon button opens the links below the utility row and the language switcher stays visible. The current section link uses mint and an underline, with `aria-current="location"` for assistive technology. The skip action comes first in keyboard order.
+
 ### Hero Frame
 - **Character:** Open and content-led rather than card-based.
-- **Structure:** A bounded single frame with a top utility row and vertically centered content.
+- **Structure:** A bounded single frame with vertically centered content on wider screens.
 - **Responsive behavior:** The details row changes from two columns to one at `40rem`.
 
 ### Professional Highlights
