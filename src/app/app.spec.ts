@@ -60,7 +60,7 @@ describe('App', () => {
   });
 
   it.each(['hero', 'professional-highlights', 'featured-projects'])(
-    'keeps all three sections in the layout when opening /es/%s',
+    'keeps all sections in the layout when opening /es/%s',
     async (section) => {
       const scrollToAnchor = vi
         .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
@@ -77,6 +77,8 @@ describe('App', () => {
         'hero',
         'professional-highlights',
         'featured-projects',
+        'professional-experience',
+        'technical-expertise',
       ]);
       expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
       expect(scrollToAnchor).toHaveBeenCalledWith(section);

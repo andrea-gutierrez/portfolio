@@ -1,0 +1,78 @@
+h2,
+.specialization,
+.expertise-categories {
+  margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
+  overflow-wrap: anywhere;
+}
+
+h2,
+h3,
+p {
+  margin-block: 0;
+}
+
+h2,
+h3 {
+  color: var(--color-text);
+}
+
+h2 {
+  margin-block-end: var(--space-section-heading);
+  font-size: var(--font-headline-size);
+  font-weight: var(--font-headline-weight);
+  line-height: var(--font-headline-leading);
+  letter-spacing: var(--font-headline-tracking);
+  text-wrap: balance;
+}
+
+.specialization {
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--color-divider);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.specialization h3 {
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  font-weight: 740;
+  line-height: 1.12;
+  letter-spacing: var(--font-headline-tracking);
+}
+
+p {
+  margin-block-start: 0.4rem;
+  color: var(--color-text-muted);
+  line-height: var(--font-body-leading);
+}
+
+.specialization p {
+  margin-block-start: 0.65rem;
+  color: var(--color-text);
+  font-size: var(--font-title-size);
+}
+
+.expertise-categories {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  margin-block: 0;
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3.5rem, 8vw, 6rem);
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.expertise-categories h3 {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: 1.3;
+}
+
+@media (width > 40rem) {
+  .expertise-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width > 64rem) {
+  .expertise-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

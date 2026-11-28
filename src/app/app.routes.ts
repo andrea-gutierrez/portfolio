@@ -5,14 +5,21 @@ const portfolioRoutes = [
   { path: '', pathMatch: 'full', redirectTo: 'hero' },
   { path: 'hero', data: { language: 'en', section: 'hero' } },
   { path: 'professional-highlights', data: { language: 'en', section: 'professional-highlights' } },
+  { path: 'professional-experience', data: { language: 'en', section: 'professional-experience' } },
   { path: 'featured-projects', data: { language: 'en', section: 'featured-projects' } },
+  { path: 'technical-expertise', data: { language: 'en', section: 'technical-expertise' } },
   { path: 'es', pathMatch: 'full', redirectTo: 'es/hero' },
   { path: 'es/hero', data: { language: 'es', section: 'hero' } },
   {
     path: 'es/professional-highlights',
     data: { language: 'es', section: 'professional-highlights' },
   },
+  {
+    path: 'es/professional-experience',
+    data: { language: 'es', section: 'professional-experience' },
+  },
   { path: 'es/featured-projects', data: { language: 'es', section: 'featured-projects' } },
+  { path: 'es/technical-expertise', data: { language: 'es', section: 'technical-expertise' } },
 ] satisfies {
   path: string;
   data?: PortfolioRouteData;

@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Language } from '../language';
+import { LINKEDIN_PROFILE_URL } from '../portfolio-profile';
 import { HERO_LANGUAGE_LABELS, HERO_TRANSLATIONS } from './hero.translations';
 
 @Component({
@@ -27,6 +28,7 @@ export class Hero {
   private readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heroTitle');
 
   protected readonly name = 'Maribel Andrea Gutierrez';
+  protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
   readonly language = input.required<Language>();
   readonly focusHeading = input(false);
   readonly languageChange = output<Language>();

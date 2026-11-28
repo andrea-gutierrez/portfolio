@@ -16,9 +16,16 @@ import { filter, map } from 'rxjs';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
+import { ProfessionalExperience } from '../professional-experience/professional-experience';
 import { ProfessionalHighlights } from '../professional-highlights/professional-highlights';
+import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
 
-type PortfolioSection = 'hero' | 'professional-highlights' | 'featured-projects';
+type PortfolioSection =
+  | 'hero'
+  | 'professional-highlights'
+  | 'professional-experience'
+  | 'featured-projects'
+  | 'technical-expertise';
 
 export interface PortfolioRouteData {
   language: Language;
@@ -30,7 +37,13 @@ const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
 @Component({
   selector: 'app-portfolio-layout',
   host: { style: 'display: block' },
-  imports: [Hero, ProfessionalHighlights, FeaturedProjects],
+  imports: [
+    Hero,
+    ProfessionalHighlights,
+    ProfessionalExperience,
+    FeaturedProjects,
+    TechnicalExpertise,
+  ],
   templateUrl: './portfolio-layout.html',
 })
 export class PortfolioLayout {
@@ -124,7 +137,7 @@ export class PortfolioLayout {
 
   private visibleSection(viewport: Window): PortfolioSection {
     const maxScroll = this.document.documentElement.scrollHeight - viewport.innerHeight;
-    if (maxScroll > 0 && viewport.scrollY >= maxScroll - 1) return 'featured-projects';
+    if (maxScroll > 0 && viewport.scrollY >= maxScroll - 1) return 'technical-expertise';
 
     const activationLine = viewport.innerHeight / 3;
     let active: PortfolioSection = 'hero';

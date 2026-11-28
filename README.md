@@ -58,7 +58,7 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 Each feature keeps its English and Spanish copy in a colocated `<feature>.translations.ts` file. Localized page metadata belongs in the translation file of the feature that owns the page.
 
-The full portfolio is available at `/` in English and `/es` in Spanish. The section URLs `/hero`, `/professional-highlights`, and `/featured-projects` open the same page and scroll to the selected section. Add the `/es` prefix for Spanish. The language selector keeps the current section URL.
+The full portfolio is available at `/` in English and `/es` in Spanish. The section URLs `/hero`, `/professional-highlights`, `/featured-projects`, `/professional-experience`, and `/technical-expertise` open the same page and scroll to the selected section. Add the `/es` prefix for Spanish. The language selector keeps the current section URL.
 
 As you scroll, the address updates to the visible section without adding browser history entries. Scrolling back to Hero returns to `/` or `/es`.
 
