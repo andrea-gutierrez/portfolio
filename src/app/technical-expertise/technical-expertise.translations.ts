@@ -1,11 +1,15 @@
 import { Language } from '../language';
 
+export type TechnicalExpertiseCategoryIcon =
+  'frontend' | 'architecture' | 'ui' | 'quality' | 'backend' | 'tooling' | 'engineering' | 'ai';
+
 interface TechnicalExpertiseTranslation {
   readonly title: string;
   readonly specialization: string;
   readonly categories: readonly {
     readonly title: string;
     readonly skills: string;
+    readonly icon: TechnicalExpertiseCategoryIcon;
   }[];
 }
 
@@ -13,50 +17,104 @@ export const ANGULAR_TECHNOLOGIES = [
   'Angular',
   'TypeScript',
   'RxJS',
-  'Signals',
+  'Angular Signals',
   'NgRx',
   'Nx',
 ] as const;
 
-const FRONTEND_TECHNOLOGIES = 'React, Next.js, HTML, CSS, Tailwind CSS, Angular Material, PrimeNG';
-const TOOLING_TECHNOLOGIES = 'Git, GitHub Actions, Docker, Azure, AWS';
-
 export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
   en: {
-    title: 'Technical expertise',
-    specialization: 'Angular ecosystem',
+    title: 'Technical skills',
+    specialization: 'Angular',
     categories: [
-      { title: 'Frontend development', skills: FRONTEND_TECHNOLOGIES },
+      {
+        title: 'Frontend development',
+        skills: 'React · Next.js · JavaScript (ES6+) · HTML5 · CSS3',
+        icon: 'frontend',
+      },
       {
         title: 'Frontend architecture',
-        skills: 'Micro-frontends, modular architecture, reusable components',
+        skills: 'Micro-frontends · Modular architecture · Reusable components',
+        icon: 'architecture',
       },
       {
-        title: 'Testing and quality',
-        skills: 'Jest, Cypress, unit, integration and end-to-end testing, code review',
+        title: 'UI libraries and styling',
+        skills: 'Angular Material · PrimeNG · Tailwind CSS · Headless UI',
+        icon: 'ui',
       },
-      { title: 'DevOps and tooling', skills: TOOLING_TECHNOLOGIES },
-      { title: 'Backend integration', skills: 'Python, FastAPI, PostgreSQL, REST APIs' },
-      { title: 'Additional engineering', skills: 'IoT, hardware and software integration' },
+      {
+        title: 'Testing and code quality',
+        skills:
+          'Jest · Cypress · Unit testing · Integration testing · End-to-end testing · Code review',
+        icon: 'quality',
+      },
+      {
+        title: 'Backend and APIs',
+        skills: 'Node.js · Python · FastAPI · PostgreSQL · REST APIs · Auth0 · Sanity CMS',
+        icon: 'backend',
+      },
+      {
+        title: 'Cloud and developer tools',
+        skills: 'Git · GitHub Actions · Docker · Microsoft Azure · AWS',
+        icon: 'tooling',
+      },
+      {
+        title: 'IoT and systems integration',
+        skills: 'IoT · Hardware and software integration',
+        icon: 'engineering',
+      },
+      {
+        title: 'AI-assisted development',
+        skills: 'GitHub Copilot · Claude Code · Codex',
+        icon: 'ai',
+      },
     ],
   },
   es: {
-    title: 'Experiencia técnica',
-    specialization: 'Ecosistema Angular',
+    title: 'Habilidades técnicas',
+    specialization: 'Angular',
     categories: [
-      { title: 'Desarrollo frontend', skills: FRONTEND_TECHNOLOGIES },
+      {
+        title: 'Desarrollo frontend',
+        skills: 'React · Next.js · JavaScript (ES6+) · HTML5 · CSS3',
+        icon: 'frontend',
+      },
       {
         title: 'Arquitectura frontend',
-        skills: 'Microfrontends, arquitectura modular, componentes reutilizables',
+        skills: 'Microfrontends · Arquitectura modular · Componentes reutilizables',
+        icon: 'architecture',
       },
       {
-        title: 'Pruebas y calidad',
-        skills:
-          'Jest, Cypress, pruebas unitarias, de integración y de extremo a extremo, revisión de código',
+        title: 'Bibliotecas de interfaz y estilos',
+        skills: 'Angular Material · PrimeNG · Tailwind CSS · Headless UI',
+        icon: 'ui',
       },
-      { title: 'DevOps y herramientas', skills: TOOLING_TECHNOLOGIES },
-      { title: 'Integración con backend', skills: 'Python, FastAPI, PostgreSQL, APIs REST' },
-      { title: 'Ingeniería complementaria', skills: 'IoT, integración de hardware y software' },
+      {
+        title: 'Pruebas y calidad del código',
+        skills:
+          'Jest · Cypress · Pruebas unitarias · Pruebas de integración · Pruebas de extremo a extremo · Revisión de código',
+        icon: 'quality',
+      },
+      {
+        title: 'Backend y APIs',
+        skills: 'Node.js · Python · FastAPI · PostgreSQL · APIs REST · Auth0 · Sanity CMS',
+        icon: 'backend',
+      },
+      {
+        title: 'Cloud y herramientas de desarrollo',
+        skills: 'Git · GitHub Actions · Docker · Microsoft Azure · AWS',
+        icon: 'tooling',
+      },
+      {
+        title: 'IoT e integración de sistemas',
+        skills: 'IoT · Integración de hardware y software',
+        icon: 'engineering',
+      },
+      {
+        title: 'Desarrollo asistido por IA',
+        skills: 'GitHub Copilot · Claude Code · Codex',
+        icon: 'ai',
+      },
     ],
   },
 } satisfies Record<Language, TechnicalExpertiseTranslation>;

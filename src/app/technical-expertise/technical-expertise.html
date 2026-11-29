@@ -12,8 +12,13 @@
 <ul class="expertise-categories" role="list">
   @for (category of content().categories; track $index) {
     <li>
-      <h3>{{ category.title }}</h3>
-      <p>{{ category.skills }}</p>
+      <h3>
+        <svg class="category-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path [attr.d]="categoryIcons[category.icon]" />
+        </svg>
+        <span>{{ category.title }}</span>
+      </h3>
+      <p class="expertise-skills">{{ category.skills }}</p>
     </li>
   }
 </ul>
