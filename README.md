@@ -1,67 +1,85 @@
-# Portfolio
+# Maribel Gutierrez — Frontend Developer Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+[Visit the live portfolio](https://maribel-gutierrez.dev)
 
-## Development server
+I’m a Senior Frontend Developer based in Medellín, Colombia. This portfolio introduces my professional background, selected projects, and technical expertise. My experience includes building enterprise web applications, reusable frontend components, and reactive interfaces, with a focus on Angular and TypeScript and additional experience with React, APIs, and software integrated with hardware.
 
-To start a local development server, run:
+## About the portfolio
 
-```bash
-ng serve
-```
+The site presents my profile, professional highlights, selected projects, experience, and technical expertise. It is available in English and Spanish. Visitors can open the full portfolio or navigate directly to a section:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Section | English | Spanish |
+| --- | --- | --- |
+| Home | `/` | `/es` |
+| Highlights | `/professional-highlights` | `/es/professional-highlights` |
+| Projects | `/featured-projects` | `/es/featured-projects` |
+| Experience | `/professional-experience` | `/es/professional-experience` |
+| Technical expertise | `/technical-expertise` | `/es/technical-expertise` |
 
-## Code scaffolding
+The language selector preserves the selected section. On smaller screens, the navigation menu can be opened with its menu button; Escape closes it and returns focus to that button.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Engineering overview
 
-```bash
-ng generate component component-name
-```
+- **Framework:** Angular 22.3 with standalone components and TypeScript.
+- **Structure:** Feature-based organization, with page sections and their templates, styles, and translations kept together.
+- **Localization:** English and Spanish content is maintained in feature-level translation files. The document language follows the active locale.
+- **Navigation:** Angular Router maps the language and section from the URL. As visitors scroll, the URL and active navigation item follow the current section without adding browser history entries or moving keyboard focus.
+- **Testing:** Angular's unit-test builder with Vitest.
+- **Responsive and accessible interaction:** The navigation adapts to smaller screens and supports keyboard use, including Escape and focus return.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Technology stack
 
-```bash
-ng generate --help
-```
+- Angular 22.3
+- TypeScript 6
+- RxJS 7
+- HTML and CSS
+- Vitest 5
 
-## Building
+## Run locally
 
-To build the project run:
+### Prerequisites
 
-```bash
-ng build
-```
+- Node.js, with a version compatible with the installed Angular CLI
+- npm 12.2.3
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Install dependencies
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Start the development server
 
-## Internationalization
+```bash
+npm start
+```
 
-Each feature keeps its English and Spanish copy in a colocated `<feature>.translations.ts` file. Localized page metadata belongs in the translation file of the feature that owns the page.
+Open `http://localhost:4200/` in your browser. The development server reloads when source files change.
 
-The full portfolio is available at `/` in English and `/es` in Spanish. The section URLs `/hero`, `/professional-highlights`, `/featured-projects`, `/professional-experience`, and `/technical-expertise` open the same page and scroll to the selected section. Add the `/es` prefix for Spanish. The language selector keeps the current section URL.
+### Run unit tests
 
-The navbar lives in `src/app/core/navbar`. It links to each section and underlines the current one. At widths of `40rem` or less, its menu button reveals the section links. Escape closes the menu and returns focus to the button. Activating a section link closes the menu and moves focus to the section heading. As you scroll, the address and current link update without adding browser history entries or moving keyboard focus. Scrolling back to the hero returns to `/` or `/es`.
+```bash
+npm test
+```
 
-## Additional Resources
+### Build for production
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm run build
+```
+
+The production build is generated in `dist/`.
+
+## Accessibility and responsive design
+
+The interface includes a skip-to-content link, semantic page sections, keyboard-operable navigation, visible focus styles, and focus handling when the mobile menu closes or a section is selected. The layout and navigation adapt to smaller screens.
+
+## About me
+
+I have worked on enterprise dashboards, Angular applications, and modular frontends using RxJS and NgRx. My background also includes developing a React platform, integrating REST APIs and a content management system, and contributing to projects that connect software with monitoring devices and other hardware.
+
+See [CV.md](CV.md) for my experience, skills, and education.
+
+## Author
+
+Maribel Gutierrez — [LinkedIn](https://www.linkedin.com/in/maribel-gutierrez/)
