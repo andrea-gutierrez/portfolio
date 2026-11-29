@@ -51,7 +51,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     technologies: ['Flutter', 'Node.js', 'MySQL', 'C++', 'EAGLE PCB Design'],
     images: [
       {
-        src: '/featured-projects/EIRA-mobile-app.jpg',
+        src: '/featured-projects/eira-mobile-app.jpg',
         width: 540,
         height: 1170,
         translations: {
