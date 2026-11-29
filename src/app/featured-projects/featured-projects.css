@@ -19,90 +19,212 @@ article {
   border-block-start: 1px solid var(--color-divider);
 }
 
-.project-header {
-  display: grid;
-  gap: 0.5rem 2rem;
+h3,
+h4,
+p,
+figure {
+  margin: 0;
 }
 
 h3,
 h4,
-p {
-  margin: 0;
+strong,
+summary {
+  font-weight: var(--font-title-weight);
 }
 
 h3 {
   font-size: clamp(1.5rem, 3vw, 2.375rem);
-  font-weight: var(--font-title-weight);
   line-height: 1.2;
   letter-spacing: var(--font-headline-tracking);
 }
 
 h4 {
   font-size: 1rem;
-  font-weight: var(--font-title-weight);
   line-height: 1.4;
 }
 
-p {
-  max-inline-size: 65ch;
+p,
+figcaption,
+.project-list {
   color: var(--color-text-muted);
   line-height: var(--font-body-leading);
 }
 
-.project-status {
-  font-size: 0.875rem;
-  font-weight: var(--font-title-weight);
+p {
+  max-inline-size: 65ch;
 }
 
-.project-attribution strong {
+header p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-block-start: 0.5rem;
+}
+
+strong,
+.project-overview {
   color: var(--color-text);
-  font-weight: var(--font-title-weight);
 }
 
 .project-overview {
   margin-block-start: 1rem;
-  color: var(--color-text);
   font-size: var(--font-title-size);
 }
 
+.project-technologies,
 .project-details {
+  margin-block-start: 1.25rem;
+}
+
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-inline-size: 46rem;
+  margin-block-start: clamp(1.5rem, 3vw, 2rem);
+}
+
+.project-gallery--data-flow {
   display: grid;
-  gap: clamp(1.5rem, 5vw, 3rem);
-  margin-block: clamp(1.75rem, 4vw, 3rem);
+  grid-template: auto 3.75rem auto / minmax(0, 1fr);
+  gap: 0.75rem;
+  justify-items: center;
+  align-items: start;
+}
+
+.project-gallery--data-flow::before {
+  /* The same pulse points from the prototype to the app in either layout. */
+  content: '';
+  grid-area: 2 / 1;
+  align-self: center;
+  inline-size: 3.75rem;
+  block-size: 1.5rem;
+  background-color: var(--color-text-muted);
+  clip-path: polygon(
+    0 50%,
+    13% 24%,
+    13% 46%,
+    36% 46%,
+    46% 12%,
+    59% 76%,
+    68% 46%,
+    100% 46%,
+    100% 54%,
+    71% 54%,
+    59% 95%,
+    46% 31%,
+    39% 54%,
+    13% 54%,
+    13% 76%
+  );
+  transform: rotate(90deg);
+}
+
+.project-gallery--data-flow figure {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.project-portrait {
+  max-inline-size: 13rem;
+}
+
+.project-gallery img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+}
+
+figcaption {
+  margin-block-start: 0.5rem;
+  font-size: 0.875rem;
+}
+
+figcaption strong {
+  display: block;
+}
+
+summary {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--size-touch-target);
+  padding-block: 0.625rem;
+  cursor: pointer;
+}
+
+summary,
+.project-details a {
+  color: var(--color-accent);
+  text-underline-offset: var(--underline-offset);
+}
+
+summary:hover,
+.project-details a:hover {
+  color: var(--color-accent-hover);
+}
+
+summary:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.project-details section {
+  margin-block-start: 1rem;
+}
+
+.project-details section + section {
+  margin-block-start: 1.5rem;
 }
 
 .project-details p {
   margin-block-start: 0.4rem;
 }
 
-footer {
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--color-divider);
+.project-details ol {
+  color: var(--color-text);
+  font-weight: var(--font-title-weight);
 }
 
-.technologies-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
+.project-details li span {
+  margin-inline-end: 0.5rem;
   color: var(--color-text-muted);
-  line-height: var(--font-body-leading);
 }
 
 @media (width > 40rem) {
-  .project-header {
-    grid-template-columns: minmax(0, 1fr) fit-content(35%);
-    align-items: baseline;
+  .project-gallery {
+    flex-flow: row wrap;
+    align-items: start;
   }
 
-  .project-status {
-    text-align: end;
+  .project-gallery figure {
+    flex: 1 1 18rem;
+    min-inline-size: 0;
   }
 
-  .project-details {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
+  .project-gallery .project-portrait {
+    flex: 0 1 13rem;
+  }
+}
+
+@media (width > 46rem) {
+  .project-gallery--data-flow {
+    grid-template: auto / min(13rem, 28%) 3.75rem minmax(0, 1fr);
+  }
+
+  .project-gallery--data-flow::before {
+    grid-area: 1 / 2;
+    transform: none;
   }
 }

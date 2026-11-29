@@ -1,10 +1,15 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { Language } from '../language';
-import { FEATURED_PROJECT, FEATURED_PROJECTS_TRANSLATIONS } from './featured-projects.translations';
+import {
+  FEATURED_PROJECTS,
+  FEATURED_PROJECTS_TRANSLATIONS,
+} from './featured-projects.translations';
 
 @Component({
   selector: 'app-featured-projects',
   standalone: true,
+  imports: [NgOptimizedImage],
   host: {
     style: 'display: block',
     role: 'region',
@@ -16,5 +21,5 @@ import { FEATURED_PROJECT, FEATURED_PROJECTS_TRANSLATIONS } from './featured-pro
 export class FeaturedProjects {
   readonly language = input.required<Language>();
   protected readonly content = computed(() => FEATURED_PROJECTS_TRANSLATIONS[this.language()]);
-  protected readonly project = FEATURED_PROJECT;
+  protected readonly projects = FEATURED_PROJECTS;
 }
