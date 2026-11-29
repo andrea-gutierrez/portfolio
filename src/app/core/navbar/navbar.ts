@@ -1,6 +1,16 @@
-import { Component, computed, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Language } from '../../language';
+import { ColorTheme } from '../color-theme';
 import {
   PORTFOLIO_LANGUAGE_LABELS,
   PORTFOLIO_NAVIGATION_TRANSLATIONS,
@@ -15,7 +25,7 @@ import {
     style: `
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(var(--size-touch-target), 1fr) minmax(0, auto);
       align-items: center;
       column-gap: 1.5rem;
       margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
@@ -37,6 +47,7 @@ export class Navbar {
   readonly skipContent = output<void>();
 
   private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
+  protected readonly colorTheme = inject(ColorTheme);
   protected readonly isMenuOpen = signal(false);
   protected readonly content = computed(() => PORTFOLIO_NAVIGATION_TRANSLATIONS[this.language()]);
   protected readonly languageLabels = PORTFOLIO_LANGUAGE_LABELS;

@@ -62,6 +62,73 @@ describe('App', () => {
     );
   });
 
+  describe('color theme', () => {
+    const storageKey = 'portfolio-color-theme';
+
+    afterEach(() => {
+      localStorage.removeItem(storageKey);
+      document.documentElement.removeAttribute('data-theme');
+      vi.unstubAllGlobals();
+    });
+
+    it('follows the system until the visitor toggles the theme', async () => {
+      const media = Object.assign(new EventTarget(), { matches: true });
+      vi.stubGlobal('matchMedia', vi.fn().mockReturnValue(media));
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      await TestBed.inject(Router).navigateByUrl('/es');
+      await fixture.whenStable();
+
+      const page: HTMLElement = fixture.nativeElement;
+      const toggle = page.querySelector<HTMLButtonElement>('button[aria-label="Modo oscuro"]')!;
+      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+
+      media.matches = false;
+      media.dispatchEvent(new Event('change'));
+      await fixture.whenStable();
+      expect(toggle.getAttribute('aria-pressed')).toBe('false');
+
+      toggle.click();
+      await fixture.whenStable();
+      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+      expect(localStorage.getItem(storageKey)).toBe('dark');
+
+      media.dispatchEvent(new Event('change'));
+      await fixture.whenStable();
+      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+
+      toggle.click();
+      await fixture.whenStable();
+      expect(toggle.getAttribute('aria-pressed')).toBe('false');
+      expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+      expect(localStorage.getItem(storageKey)).toBe('light');
+    });
+
+    it('restores a saved theme on startup, including on a direct visit to the 404', async () => {
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn().mockReturnValue(Object.assign(new EventTarget(), { matches: false })),
+      );
+      localStorage.setItem(storageKey, 'dark');
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const router = TestBed.inject(Router);
+      await router.navigateByUrl('/missing-page');
+      await fixture.whenStable();
+
+      const page: HTMLElement = fixture.nativeElement;
+      expect(page.querySelector('app-not-found')).not.toBeNull();
+      expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+
+      await router.navigateByUrl('/');
+      await fixture.whenStable();
+      const toggle = page.querySelector('button[aria-label="Dark mode"]');
+      expect(toggle?.getAttribute('aria-pressed')).toBe('true');
+    });
+  });
+
   it('links to every section in Spanish and moves focus on activation, including the current link', async () => {
     const scrollToAnchor = vi
       .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')

@@ -9,6 +9,12 @@ colors:
   mint-hover: "#c9eedb"
   slate-divider: "#425768"
   deep-teal-glow: "#223b47"
+  rich-mint: "#9ccfb5"
+  botanical-green: "#245844"
+  deep-green: "#183d30"
+  light-sage-gray: "#c6cfcb"
+  sage-gray: "#6c8077"
+  pale-sage: "#e3eee7"
 typography:
   display:
     fontFamily: "Manrope, system-ui, sans-serif"
@@ -73,13 +79,13 @@ components:
 
 **Creative North Star: "The Engineer's Field Notes"**
 
-The system pairs a technical, assured voice with a compact, practical visual vocabulary. Ink navy provides a stable field for the content; warm ivory and blue-gray carry the reading hierarchy, while botanical mint marks the active language and the main LinkedIn action.
+The system pairs a technical, assured voice with a compact, practical visual vocabulary. Ink navy and warm ivory trade roles as canvas and reading color across themes. Blue-gray tones support the reading hierarchy, while botanical mint marks the main LinkedIn action in both themes.
 
 The page uses generous open space and a single broad content frame. Manrope's variable weight range supports a clear progression from the oversized introduction to the supporting biography. The overall effect is restrained and clear, with confidence expressed through scale, contrast, and a tactile primary action.
 
 **Key Characteristics:**
-- Dark ink-navy canvas with a subtle teal-navy glow.
-- Warm, high-contrast text with muted blue-gray supporting copy.
+- Ink-navy canvas with a subtle teal glow in dark mode and warm ivory with a pale sage glow in light mode.
+- High-contrast primary text with blue-gray supporting copy in both themes.
 - Botanical mint reserved for active and actionable elements.
 - Spacious, single-frame composition that stacks cleanly on narrow screens.
 
@@ -87,19 +93,21 @@ The page uses generous open space and a single broad content frame. Manrope's va
 
 The palette is ink navy and botanical mint, balanced by warm ivory and cool blue-gray neutrals.
 
-`src/styles.css` defines the shared CSS custom properties for colors, repeated typography, layout measures, and interaction states. Update this guide and the Impeccable examples when those values change. The standalone `public/favicon.svg` uses ink navy and botanical mint directly.
+`src/styles.css` is the source of truth for interface colors. Change a `--palette-*` value to update that tone wherever it is assigned. Change a `--color-*` assignment to update one interface role. Components consume the role variables. The root follows the system color scheme until the visitor switches themes with the sun or moon button beside the language picker. The browser stores the manual choice and the shared roles resolve against the selected scheme. The standalone `public/favicon.svg` uses ink navy and botanical mint directly.
 
-### Primary
-- **Botanical Mint** (#b3e0c8): The selected language and primary LinkedIn action; its lighter hover value (#c9eedb) signals interaction.
+| Role | Dark | Light |
+| --- | --- | --- |
+| `--color-background` / `--color-text` | Ink navy / warm ivory | Warm ivory / ink navy |
+| `--color-text-muted` | Muted blue-gray | Slate |
+| `--color-accent` / `--color-accent-hover` | Botanical mint / pale mint | Botanical green / deep green |
+| `--color-action-background` / `--color-action-text` | Botanical mint / ink navy | Botanical mint / ink navy |
+| `--color-action-hover` / `--color-action-border` | Pale mint / transparent | Rich mint / botanical green |
+| `--color-focus` | Botanical mint | Botanical green |
+| `--color-selection-background` / `--color-selection-text` | Botanical mint / ink navy | Botanical mint / ink navy |
+| `--color-divider` / `--color-control-border` | Slate / slate | Light sage gray / sage gray |
+| `--color-hero-glow` | Deep teal | Pale sage |
 
-### Neutral
-- **Ink Navy** (#101c2a): The global canvas and primary text color on the mint action.
-- **Warm Ivory** (#f4f0e7): Primary text on the dark canvas.
-- **Muted Blue-Gray** (#c1cdd7): Introductory and supporting text, including the biography and inactive language labels.
-- **Slate Divider** (#425768): Decorative dividers between content groups.
-- **Deep Teal Glow** (#223b47): The subtle upper-right gradient within the hero background.
-
-**The Mint Is Signal Rule.** Keep mint attached to active or actionable elements; the selected language and primary link are its current uses.
+**The Mint Is Signal Rule.** Reserve mint for interactive emphasis. Use action roles for filled links or buttons, accent roles for links and active controls on the canvas, and the shared outline for keyboard focus. Use the divider for decorative separation and the control border where an outline identifies a control.
 
 ## Typography
 
@@ -128,7 +136,7 @@ Spacing is fluid at the page and section level. Use the existing `clamp()` range
 
 ## Elevation & Depth
 
-The system is flat, with tonal contrast. It uses no box shadows. Depth comes from the radial teal-navy background glow, text contrast, and a thin slate divider between the main introduction and supporting details.
+The system is flat, with tonal contrast. It uses no box shadows. Depth comes from the radial hero glow, text contrast, and a thin divider between the main introduction and supporting details.
 
 **The Flat Canvas Rule.** Preserve the flat surface treatment; use the existing background gradient and divider to distinguish regions.
 
@@ -141,20 +149,20 @@ Interactive elements use a restrained `0.25rem` corner radius. The selected lang
 ### Primary Link
 - **Character:** Restrained and clear, with a confident, tactile action surface.
 - **Shape:** Compact corners (`0.25rem`).
-- **Color:** Botanical mint background with ink-navy text.
+- **Color:** Botanical mint background with ink-navy text and a botanical green border in light mode.
 - **Size:** At least `3rem` high, with `0.65rem 1.125rem` padding.
-- **Hover / Focus:** Hover shifts to the lighter mint and underlines the label. Keyboard focus uses a `2px` mint outline with a `4px` offset.
+- **Hover / Focus:** Hover changes the mint fill and underlines the label. Keyboard focus uses the shared `2px` outline with a `4px` offset.
 
 ### Language Switcher
 - **Character:** Quiet utility control with a clear selected state.
 - **Shape:** Two compact buttons with `2.75rem` minimum inline and block sizes.
-- **Color:** Inactive labels use muted blue-gray. The selected label and its border use botanical mint.
-- **Hover / Focus:** Hover raises label contrast to warm ivory. Keyboard focus uses the shared `2px` mint outline with a `4px` offset.
+- **Color:** Inactive labels use the secondary text color. The selected label and its border use the theme accent.
+- **Hover / Focus:** Hover applies the primary text color. Keyboard focus uses the shared `2px` outline with a `4px` offset.
 - **Behavior:** The selected language is exposed with `aria-pressed`. The group label follows the active language, and forced-colors mode underlines the selected label.
 
 ### Section Navigation
 
-Above `40rem`, section links sit alongside the language switcher. At `40rem` or less, an icon button opens the links below the utility row and the language switcher stays visible. The current section link uses mint and an underline, with `aria-current="location"` for assistive technology. The skip action comes first in keyboard order.
+Above `40rem`, section links sit alongside the language switcher. At `40rem` or less, an icon button opens the links below the utility row and the language switcher stays visible. The current section link uses the theme accent and an underline, with `aria-current="location"` for assistive technology. The skip action comes first in keyboard order.
 
 ### Hero Frame
 - **Character:** Open and content-led rather than card-based.
@@ -163,7 +171,7 @@ Above `40rem`, section links sit alongside the language switcher. At `40rem` or 
 
 ### Professional Highlights
 
-The highlights use a plain list with a slate divider above each item. The years of experience heading uses a heavier weight. The list uses two columns above `40rem` and one column at narrower widths. Descriptions use the same line height as the hero biography.
+The highlights use a plain list with a divider above each item. The years of experience heading uses a heavier weight. The list uses two columns above `40rem` and one column at narrower widths. Descriptions use the same line height as the hero biography.
 
 ### Professional Experience
 
@@ -175,15 +183,15 @@ The Angular specialization uses the title scale and a wrapping list of technolog
 
 ### 404 Recovery
 
-The recovery page uses a `58rem` frame with a localized heading and a mint underlined link at least `2.75rem` high. Opening the 404 focuses its heading. Activating the return link focuses the main heading of the matching language version of the portfolio.
+The recovery page uses a `58rem` frame with a localized heading and an underlined link in the theme accent at least `2.75rem` high. Opening the 404 focuses its heading. Activating the return link focuses the main heading of the matching language version of the portfolio.
 
-**The Clear Action Rule.** Use mint fill for the primary link and a mint outline for the selected language.
+**The Clear Action Rule.** Use mint fill for the primary link and the theme accent for the selected language outline.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use Manrope with the documented system sans-serif fallback.
-- **Do** keep primary text warm ivory and supporting text muted blue-gray on the ink-navy canvas.
+- **Do** use the theme text roles for the primary and secondary reading hierarchy.
 - **Do** reserve botanical mint for active or actionable states.
 - **Do** preserve the `75rem` content-frame maximum and give side-by-side content enough room to remain readable.
 - **Do** retain visible keyboard focus outlines on buttons and links.

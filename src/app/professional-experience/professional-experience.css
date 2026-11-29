@@ -140,15 +140,16 @@ h3 {
   min-block-size: var(--size-touch-target);
   max-inline-size: 100%;
   padding: 0.5rem 1rem;
+  border: 1px solid var(--color-action-border);
   border-radius: var(--radius-control);
-  background: var(--color-accent);
-  color: var(--color-background);
+  background: var(--color-action-background);
+  color: var(--color-action-text);
   font-weight: var(--font-title-weight);
   text-decoration: none;
 }
 
 .contact a:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-action-hover);
   text-decoration: underline;
   text-underline-offset: var(--underline-offset);
 }

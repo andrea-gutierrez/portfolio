@@ -13,13 +13,37 @@
 }
 
 :root {
-  --color-background: #101c2a;
-  --color-text: #f4f0e7;
-  --color-text-muted: #c1cdd7;
-  --color-accent: #b3e0c8;
-  --color-accent-hover: #c9eedb;
-  --color-divider: #425768;
-  --color-hero-glow: #223b47;
+  /* Palette */
+  --palette-ink-navy: #101c2a;
+  --palette-warm-ivory: #f4f0e7;
+  --palette-muted-blue-gray: #c1cdd7;
+  --palette-slate: #425768;
+  --palette-deep-teal: #223b47;
+  --palette-botanical-mint: #b3e0c8;
+  --palette-pale-mint: #c9eedb;
+  --palette-rich-mint: #9ccfb5;
+  --palette-botanical-green: #245844;
+  --palette-deep-green: #183d30;
+  --palette-light-sage-gray: #c6cfcb;
+  --palette-sage-gray: #6c8077;
+  --palette-pale-sage: #e3eee7;
+
+  /* Interface roles: light, dark */
+  --color-background: light-dark(var(--palette-warm-ivory), var(--palette-ink-navy));
+  --color-text: light-dark(var(--palette-ink-navy), var(--palette-warm-ivory));
+  --color-text-muted: light-dark(var(--palette-slate), var(--palette-muted-blue-gray));
+  --color-accent: light-dark(var(--palette-botanical-green), var(--palette-botanical-mint));
+  --color-accent-hover: light-dark(var(--palette-deep-green), var(--palette-pale-mint));
+  --color-action-background: var(--palette-botanical-mint);
+  --color-action-text: var(--palette-ink-navy);
+  --color-action-hover: light-dark(var(--palette-rich-mint), var(--palette-pale-mint));
+  --color-action-border: light-dark(var(--palette-botanical-green), transparent);
+  --color-focus: light-dark(var(--palette-botanical-green), var(--palette-botanical-mint));
+  --color-selection-background: var(--palette-botanical-mint);
+  --color-selection-text: var(--palette-ink-navy);
+  --color-divider: light-dark(var(--palette-light-sage-gray), var(--palette-slate));
+  --color-control-border: light-dark(var(--palette-sage-gray), var(--palette-slate));
+  --color-hero-glow: light-dark(var(--palette-pale-sage), var(--palette-deep-teal));
 
   --font-headline-size: clamp(1.45rem, 3.2vw, 2.8rem);
   --font-headline-weight: 580;
@@ -34,12 +58,20 @@
   --space-section-heading: clamp(2rem, 5vw, 3.75rem);
   --size-touch-target: 2.75rem;
   --radius-control: 0.25rem;
-  --focus-outline: 2px solid var(--color-accent);
+  --focus-outline: 2px solid var(--color-focus);
   --focus-offset: 4px;
   --underline-offset: 0.2em;
 
-  color-scheme: dark;
+  color-scheme: dark light;
   background: var(--color-background);
+}
+
+:root[data-theme='light'] {
+  color-scheme: only light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: only dark;
 }
 
 body {
@@ -54,6 +86,6 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-background);
+  background: var(--color-selection-background);
+  color: var(--color-selection-text);
 }

@@ -19,6 +19,7 @@ interface PortfolioNavigationTranslation {
   readonly label: string;
   readonly menu: string;
   readonly language: string;
+  readonly darkMode: string;
   readonly skipToContent: string;
   readonly sections: Record<PortfolioSection, string>;
 }
@@ -28,6 +29,7 @@ export const PORTFOLIO_NAVIGATION_TRANSLATIONS = {
     label: 'Portfolio sections',
     menu: 'Navigation menu',
     language: 'Page language',
+    darkMode: 'Dark mode',
     skipToContent: 'Skip to content',
     sections: {
       hero: 'Home',
@@ -40,6 +42,7 @@ export const PORTFOLIO_NAVIGATION_TRANSLATIONS = {
   es: {
     label: 'Secciones del portafolio',
     menu: 'Menú de navegación',
+    darkMode: 'Modo oscuro',
     language: 'Idioma de la página',
     skipToContent: 'Saltar al contenido',
     sections: {
