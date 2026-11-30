@@ -150,6 +150,7 @@ describe('App', () => {
       'Proyectos',
       'Experiencia',
       'Experiencia técnica',
+      'Estudios',
     ]);
     expect(nav?.querySelector('[aria-current="location"]')).toBe(links[0]);
     expect(links[2].getAttribute('href')).toBe('/es/featured-projects?source=direct');
@@ -230,6 +231,7 @@ describe('App', () => {
         'featured-projects',
         'professional-experience',
         'technical-expertise',
+        'education',
       ]);
       expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
       if (section !== 'hero') expect(scrollToAnchor).toHaveBeenCalledWith(section);

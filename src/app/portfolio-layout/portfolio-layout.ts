@@ -16,6 +16,7 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Navbar } from '../core/navbar/navbar';
 import { PORTFOLIO_SECTIONS, PortfolioSection } from '../core/navbar/navbar.translations';
+import { Education } from '../education/education';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
@@ -36,6 +37,7 @@ const FOCUS_SECTION = Symbol('focus portfolio section');
     FeaturedProjects,
     Navbar,
     TechnicalExpertise,
+    Education,
   ],
   templateUrl: './portfolio-layout.html',
 })
@@ -167,7 +169,9 @@ export class PortfolioLayout {
 
   private visibleSection(viewport: Window): PortfolioSection {
     const maxScroll = this.document.documentElement.scrollHeight - viewport.innerHeight;
-    if (maxScroll > 0 && viewport.scrollY >= maxScroll - 1) return 'technical-expertise';
+    if (maxScroll > 0 && viewport.scrollY >= maxScroll - 1) {
+      return PORTFOLIO_SECTIONS.at(-1) ?? 'hero';
+    }
 
     const activationLine = viewport.innerHeight / 3;
     let active: PortfolioSection = 'hero';

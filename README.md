@@ -15,6 +15,7 @@ The site presents my profile, professional highlights, selected projects, experi
 | Projects | `/featured-projects` | `/es/featured-projects` |
 | Experience | `/professional-experience` | `/es/professional-experience` |
 | Technical expertise | `/technical-expertise` | `/es/technical-expertise` |
+| Education | `/education` | `/es/education` |
 
 The language selector preserves the selected section. On smaller screens, the navigation menu can be opened with its menu button; Escape closes it and returns focus to that button.
 
