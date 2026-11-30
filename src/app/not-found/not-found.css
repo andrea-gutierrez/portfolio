@@ -1,4 +1,4 @@
-main {
+.not-found {
   max-inline-size: 58rem;
   margin-inline: auto;
   padding: clamp(3rem, 12vw, 9rem) clamp(1rem, 5vw, 3rem);
@@ -6,20 +6,20 @@ main {
   overflow-wrap: anywhere;
 }
 
-h1 {
+.not-found__heading {
   margin: 0;
   font-size: clamp(1.75rem, 5vw, 3.5rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
 
-p {
+.not-found__description {
   margin-block: 1rem 1.5rem;
   color: var(--color-text-muted);
   line-height: 1.6;
 }
 
-a {
+.not-found__return-link {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--size-touch-target);
@@ -29,7 +29,7 @@ a {
   text-underline-offset: var(--underline-offset);
 }
 
-h1:focus-visible {
+.not-found__heading:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }

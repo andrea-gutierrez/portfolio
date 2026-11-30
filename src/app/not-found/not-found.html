@@ -1,7 +1,9 @@
-<main aria-labelledby="not-found-title">
-  <h1 #heading id="not-found-title" tabindex="-1">{{ content().heading }}</h1>
-  <p>{{ content().description }}</p>
-  <a [routerLink]="content().home" [info]="{ focusHeading: true }">
+<main class="not-found" aria-labelledby="not-found-title">
+  <h1 #heading id="not-found-title" class="not-found__heading" tabindex="-1">
+    {{ content().heading }}
+  </h1>
+  <p class="not-found__description">{{ content().description }}</p>
+  <a class="not-found__return-link" [routerLink]="content().home" [info]="{ focusHeading: true }">
     {{ content().backToPortfolio }}
   </a>
 </main>
