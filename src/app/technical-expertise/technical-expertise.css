@@ -20,11 +20,6 @@
 
 .technical-expertise__heading {
   margin-block-end: var(--space-section-heading);
-  font-size: var(--font-headline-size);
-  font-weight: var(--font-headline-weight);
-  line-height: var(--font-headline-leading);
-  letter-spacing: var(--font-headline-tracking);
-  text-wrap: balance;
 }
 
 .technical-expertise__specialization {

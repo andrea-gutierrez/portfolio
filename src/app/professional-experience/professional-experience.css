@@ -9,11 +9,6 @@
 .experience__heading {
   margin-block: 0 0.75rem;
   color: var(--color-text);
-  font-size: var(--font-headline-size);
-  font-weight: var(--font-headline-weight);
-  line-height: var(--font-headline-leading);
-  letter-spacing: var(--font-headline-tracking);
-  text-wrap: balance;
 }
 
 .experience__introduction,

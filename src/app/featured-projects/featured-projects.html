@@ -1,4 +1,4 @@
-<h2 class="projects__heading" id="featured-projects-title">{{ content().title }}</h2>
+<h2 class="projects__heading section-heading" id="featured-projects-title">{{ content().title }}</h2>
 
 @for (project of projects; track project.id) {
   @let translation = project.translations[language()];

@@ -7,11 +7,6 @@
 
 .projects__heading {
   margin-block: 0 var(--space-section-heading);
-  font-size: var(--font-headline-size);
-  font-weight: var(--font-headline-weight);
-  line-height: var(--font-headline-leading);
-  letter-spacing: var(--font-headline-tracking);
-  text-wrap: balance;
 }
 
 .projects__article {
