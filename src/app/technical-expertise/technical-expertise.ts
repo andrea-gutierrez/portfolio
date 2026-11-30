@@ -24,6 +24,7 @@ const TECHNICAL_EXPERTISE_CATEGORY_ICONS: Record<TechnicalExpertiseCategoryIcon,
   selector: 'app-technical-expertise',
   standalone: true,
   host: {
+    class: 'technical-expertise',
     style: 'display: block',
     role: 'region',
     'aria-labelledby': 'technical-expertise-title',

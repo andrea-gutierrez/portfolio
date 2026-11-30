@@ -1,24 +1,29 @@
-<h2 id="technical-expertise-title">{{ content().title }}</h2>
+<h2 id="technical-expertise-title" class="technical-expertise__heading">{{ content().title }}</h2>
 
-<div class="specialization">
-  <h3>{{ content().specialization }}</h3>
-  <ul class="specialization-technologies" role="list">
+<div class="technical-expertise__specialization">
+  <h3 class="technical-expertise__specialization-title">{{ content().specialization }}</h3>
+  <ul class="technical-expertise__technologies" role="list">
     @for (technology of angularTechnologies; track $index) {
       <li>{{ technology }}</li>
     }
   </ul>
 </div>
 
-<ul class="expertise-categories" role="list">
+<ul class="technical-expertise__categories" role="list">
   @for (category of content().categories; track $index) {
     <li>
-      <h3>
-        <svg class="category-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <h3 class="technical-expertise__category-title">
+        <svg
+          class="technical-expertise__category-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
           <path [attr.d]="categoryIcons[category.icon]" />
         </svg>
         <span>{{ category.title }}</span>
       </h3>
-      <p class="expertise-skills">{{ category.skills }}</p>
+      <p class="technical-expertise__skills">{{ category.skills }}</p>
     </li>
   }
 </ul>
