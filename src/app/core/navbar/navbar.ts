@@ -21,6 +21,7 @@ import {
   selector: 'app-navbar',
   imports: [RouterLink],
   host: {
+    class: 'navbar',
     role: 'banner',
     style: `
       position: relative;
