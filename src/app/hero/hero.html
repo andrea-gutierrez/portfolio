@@ -1,20 +1,79 @@
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-frame">
-    <div class="hero-content">
-      <h1 #heroTitle id="hero-title" tabindex="-1">
-        <span class="introduction">{{ content().introduction }}</span>
-        {{ name }}.
-      </h1>
-      <p class="role">{{ content().role }}.</p>
+  <h1 #heroTitle class="hero__title" id="hero-title" tabindex="-1">
+    <span class="hero__introduction">{{ content().introduction }}</span>
+    {{ name }}.
+  </h1>
+  <p class="hero__role">{{ content().role }}.</p>
 
-      <div class="hero-details">
-        <p class="tagline">{{ content().tagline }}</p>
-        <p class="bio">{{ content().bio }}</p>
+  <div class="hero__details">
+    <div class="hero__summary">
+      <p class="hero__tagline">{{ content().tagline }}</p>
+      <p class="hero__bio">{{ content().bio }}</p>
 
-        <a class="linkedin" [href]="linkedinProfileUrl">
-          {{ content().linkedin }}
+      <div class="hero__actions">
+        <a
+          class="hero__link hero__link--primary"
+          [routerLink]="experienceLink()"
+          [info]="sectionNavigationInfo()"
+          queryParamsHandling="preserve"
+          [preserveFragment]="true"
+        >
+          {{ content().experience }}
+          <svg class="hero__link-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12h14m-6-6 6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </a>
+        <div class="hero__links">
+          <a class="hero__link hero__link--secondary" [href]="linkedinProfileUrl">
+            <svg class="hero__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3.5 10h3v10h-3V10Zm6 0h3v1.4c.6-1 1.6-1.7 3-1.7 2.5 0 4 1.5 4 4.5V20h-3v-5.4c0-1.4-.6-2.2-1.8-2.2-1.3 0-2.2.9-2.2 2.4V20h-3V10Z"
+              />
+            </svg>
+            {{ content().linkedin }}
+          </a>
+          <a class="hero__link hero__link--secondary" [href]="githubProfileUrl">
+            <svg class="hero__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+              />
+            </svg>
+            {{ content().github }}
+          </a>
+          <a class="hero__link hero__link--secondary" [href]="emailUrl">
+            <svg
+              class="hero__link-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            {{ content().email }}
+          </a>
+        </div>
       </div>
+    </div>
+
+    <div class="hero__portrait-frame">
+      <img
+        class="hero__portrait"
+        ngSrc="/professional-profile/maribel-gutierrez.webp"
+        width="720"
+        height="789"
+        [alt]="content().portraitAlt"
+        priority
+      />
     </div>
   </div>
 </section>

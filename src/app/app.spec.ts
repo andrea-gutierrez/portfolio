@@ -23,10 +23,15 @@ describe('App', () => {
     expect(page.querySelector('h1')?.textContent?.trim()).toMatch(
       /Hi, I'm\s+Maribel Andrea Gutierrez\./,
     );
-    expect(page.querySelector('main a')?.textContent?.trim()).toBe('View LinkedIn profile');
-    expect(page.querySelector('main a')?.getAttribute('href')).toBe(
-      'https://www.linkedin.com/in/maribel-gutierrez/',
+    const hero = page.querySelector('app-hero');
+    expect(hero?.querySelector('a[href="/professional-experience"]')?.textContent?.trim()).toBe(
+      'View experience',
     );
+    expect(
+      hero
+        ?.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]')
+        ?.textContent?.trim(),
+    ).toBe('LinkedIn');
   });
 
   it('changes the hero and document language in both directions', async () => {
@@ -42,7 +47,9 @@ describe('App', () => {
     spanish.click();
     await fixture.whenStable();
     expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
-    expect(page.querySelector('main a')?.textContent?.trim()).toBe('Ver perfil de LinkedIn');
+    expect(
+      page.querySelector('app-hero a[href="/es/professional-experience"]')?.textContent?.trim(),
+    ).toBe('Ver experiencia');
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');

@@ -9,7 +9,14 @@
 />
 
 <main>
-  <app-hero #portfolioSection id="hero" [language]="language()" [focusHeading]="focusHeroHeading" />
+  <app-hero
+    #portfolioSection
+    id="hero"
+    [language]="language()"
+    [focusHeading]="focusHeroHeading"
+    [experienceLink]="experienceLink()"
+    [sectionNavigationInfo]="focusSectionInfo"
+  />
   <app-professional-highlights
     #portfolioSection
     id="professional-highlights"

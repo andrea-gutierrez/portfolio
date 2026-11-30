@@ -42,8 +42,8 @@ describe('Hero', () => {
     const fixture = await openHero();
     const hero: HTMLElement = fixture.nativeElement;
     const readProfile = () => ({
-      tagline: hero.querySelector('.tagline')?.textContent?.trim(),
-      bio: hero.querySelector('.bio')?.textContent?.trim(),
+      tagline: hero.querySelector('.hero__tagline')?.textContent?.trim(),
+      bio: hero.querySelector('.hero__bio')?.textContent?.trim(),
     });
     const englishProfile = {
       tagline: 'Enterprise dashboards with Angular and TypeScript.',
@@ -63,6 +63,60 @@ describe('Hero', () => {
     hero.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
     await fixture.whenStable();
     expect(readProfile()).toEqual(englishProfile);
+  });
+
+  it('renders the portrait and contact links in the active language', async () => {
+    const fixture = await openHero('/es');
+    const hero: HTMLElement = fixture.nativeElement.querySelector('app-hero');
+    const portrait = hero.querySelector('img');
+
+    expect(portrait?.getAttribute('src')).toBe('/professional-profile/maribel-gutierrez.webp');
+    expect(portrait?.getAttribute('alt')).toBe('Retrato de Maribel Andrea Gutierrez');
+    expect(hero.querySelector('.hero__bio')?.compareDocumentPosition(portrait!) ?? 0).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
+      'Ver experiencia',
+      'LinkedIn',
+      'GitHub',
+      'Correo',
+    ]);
+    expect(
+      hero.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]'),
+    ).toBeTruthy();
+    expect(hero.querySelector('a[href="https://github.com/andrea-gutierrez"]')).toBeTruthy();
+    expect(hero.querySelector('a[href="mailto:maribell426@hotmail.com"]')).toBeTruthy();
+    expect(hero.querySelectorAll('.hero__links a svg[aria-hidden="true"]')).toHaveLength(3);
+
+    const english: HTMLButtonElement = fixture.nativeElement.querySelector('button[lang="en"]');
+    english.click();
+    await fixture.whenStable();
+    expect(hero.querySelector('img')?.getAttribute('alt')).toBe(
+      'Portrait of Maribel Andrea Gutierrez',
+    );
+    expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
+      'View experience',
+      'LinkedIn',
+      'GitHub',
+      'Email',
+    ]);
+  });
+
+  it.each([
+    ['/', '/professional-experience'],
+    ['/es', '/es/professional-experience'],
+  ])('opens and focuses professional experience from %s', async (home, experience) => {
+    const fixture = await openHero(home);
+    const page: HTMLElement = fixture.nativeElement;
+    const primaryLink = page.querySelector<HTMLAnchorElement>('app-hero .hero__link--primary');
+    const experienceHeading = page.querySelector('#professional-experience h2');
+
+    expect(primaryLink?.getAttribute('href')).toBe(experience);
+    primaryLink?.click();
+    await fixture.whenStable();
+
+    expect(TestBed.inject(Location).path()).toBe(experience);
+    expect(document.activeElement).toBe(experienceHeading);
   });
 
   it('offers the skip action first and moves focus to the hero heading', async () => {

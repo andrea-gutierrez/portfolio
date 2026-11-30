@@ -77,6 +77,7 @@ export class PortfolioLayout {
     })),
   );
   protected readonly focusSectionInfo = FOCUS_SECTION;
+  protected readonly experienceLink = computed(() => this.sectionLink('professional-experience'));
   protected readonly focusHeroHeading: boolean;
 
   constructor() {
