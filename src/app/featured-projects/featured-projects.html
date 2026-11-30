@@ -1,26 +1,26 @@
-<h2 id="featured-projects-title">{{ content().title }}</h2>
+<h2 class="projects__heading" id="featured-projects-title">{{ content().title }}</h2>
 
 @for (project of projects; track project.id) {
   @let translation = project.translations[language()];
   @let headingId = 'featured-project-' + project.id + '-title';
   @let caseStudyLabelId = 'featured-project-' + project.id + '-case-study-label';
-  <article [attr.aria-labelledby]="headingId">
+  <article class="projects__article" [attr.aria-labelledby]="headingId">
     <header>
-      <h3 [id]="headingId">{{ translation.title }}</h3>
-      <p>
-        <span
-          ><strong>{{ project.team }}</strong> · {{ translation.role }}</span
-        >
+      <h3 class="projects__title" [id]="headingId">{{ translation.title }}</h3>
+      <p class="projects__meta">
+        <span>
+          <strong class="projects__emphasis">{{ project.team }}</strong> · {{ translation.role }}
+        </span>
         <span>{{ translation.status }}</span>
       </p>
     </header>
 
-    <p class="project-overview">{{ translation.overview }}</p>
+    <p class="projects__overview">{{ translation.overview }}</p>
 
     @if (project.technologies?.length) {
-      <section class="project-technologies">
-        <h4>{{ content().technologiesTitle }}</h4>
-        <ul class="project-list" role="list">
+      <section class="projects__technologies">
+        <h4 class="projects__subtitle">{{ content().technologiesTitle }}</h4>
+        <ul class="projects__list" role="list">
           @for (technology of project.technologies; track technology) {
             <li>{{ technology }}</li>
           }
@@ -30,22 +30,26 @@
 
     @if (project.images?.length) {
       <div
-        class="project-gallery"
-        [class.project-gallery--data-flow]="
+        class="projects__gallery"
+        [class.projects__gallery--data-flow]="
           project.showsImageDataFlow && project.images.length === 2
         "
       >
         @for (image of project.images; track image.src) {
           @let imageText = image.translations[language()];
-          <figure [class.project-portrait]="image.height > image.width">
+          <figure
+            class="projects__figure"
+            [class.projects__figure--portrait]="image.height > image.width"
+          >
             <img
+              class="projects__image"
               [ngSrc]="image.src"
               [width]="image.width"
               [height]="image.height"
               [alt]="imageText.alt"
             />
-            <figcaption>
-              <strong>{{ imageText.title }}</strong>
+            <figcaption class="projects__caption">
+              <strong class="projects__emphasis">{{ imageText.title }}</strong>
               {{ imageText.caption }}
             </figcaption>
           </figure>
@@ -53,20 +57,20 @@
       </div>
     }
 
-    <details class="project-details">
-      <summary [attr.aria-labelledby]="caseStudyLabelId + ' ' + headingId">
+    <details class="projects__details">
+      <summary class="projects__toggle" [attr.aria-labelledby]="caseStudyLabelId + ' ' + headingId">
         <span [id]="caseStudyLabelId">{{ content().caseStudyLabel }}</span>
       </summary>
       @for (detail of translation.details; track detail.title) {
-        <section>
-          <h4>{{ detail.title }}</h4>
-          <p>{{ detail.text }}</p>
+        <section class="projects__detail">
+          <h4 class="projects__subtitle">{{ detail.title }}</h4>
+          <p class="projects__detail-text">{{ detail.text }}</p>
           @if (detail.steps?.length) {
-            <ol class="project-list" role="list">
+            <ol class="projects__list projects__list--steps" role="list">
               @for (step of detail.steps; track step) {
                 <li>
                   @if (!$first) {
-                    <span aria-hidden="true">→</span>
+                    <span class="projects__step-arrow" aria-hidden="true">→</span>
                   }
                   {{ step }}
                 </li>
@@ -74,8 +78,8 @@
             </ol>
           }
           @if (detail.link; as link) {
-            <p>
-              <a [href]="link.href">{{ link.label }}</a>
+            <p class="projects__detail-text">
+              <a class="projects__detail-link" [href]="link.href">{{ link.label }}</a>
             </p>
           }
         </section>

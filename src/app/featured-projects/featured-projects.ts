@@ -11,6 +11,7 @@ import {
   standalone: true,
   imports: [NgOptimizedImage],
   host: {
+    class: 'projects',
     style: 'display: block',
     role: 'region',
     'aria-labelledby': 'featured-projects-title',
