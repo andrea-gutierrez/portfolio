@@ -12,23 +12,23 @@ describe('ProfessionalHighlights', () => {
     const section: HTMLElement = fixture.nativeElement;
 
     expect(section.querySelector('#highlights-title')?.textContent).toBe('Professional highlights');
-    expect(section.querySelectorAll('.highlights-list li')).toHaveLength(4);
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('6+ years');
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('Nx, microfrontends and modular design');
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('web, mobile, IoT and electronics');
+    expect(section.querySelectorAll('[role="list"] li')).toHaveLength(4);
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('6+ years');
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('Nx, microfrontends and modular design');
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('web, mobile, IoT and electronics');
 
     fixture.componentRef.setInput('language', 'es');
     await fixture.whenStable();
     expect(section.querySelector('#highlights-title')?.textContent).toBe('Aspectos profesionales destacados');
-    expect(section.querySelectorAll('.highlights-list li')).toHaveLength(4);
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('Más de 6 años');
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('Nx, microfrontends y diseño modular');
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('web, móvil, IoT y electrónica');
+    expect(section.querySelectorAll('[role="list"] li')).toHaveLength(4);
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('Más de 6 años');
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('Nx, microfrontends y diseño modular');
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('web, móvil, IoT y electrónica');
 
     fixture.componentRef.setInput('language', 'en');
     await fixture.whenStable();
     expect(section.querySelector('#highlights-title')?.textContent).toBe('Professional highlights');
-    expect(section.querySelector('.highlights-list')?.textContent).toContain('6+ years');
+    expect(section.querySelector('[role="list"]')?.textContent).toContain('6+ years');
   });
 
   it('follows the page language selector', async () => {

@@ -1,10 +1,10 @@
-<section class="highlights" aria-labelledby="highlights-title">
-  <h2 id="highlights-title">{{ content().title }}</h2>
-  <ul class="highlights-list" role="list">
+<section class="professional-highlights" aria-labelledby="highlights-title">
+  <h2 id="highlights-title" class="professional-highlights__heading">{{ content().title }}</h2>
+  <ul class="professional-highlights__list" role="list">
     @for (highlight of content().highlights; track $index) {
-      <li>
-        <h3>{{ highlight.title }}</h3>
-        <p>{{ highlight.detail }}</p>
+      <li class="professional-highlights__item">
+        <h3 class="professional-highlights__item-title">{{ highlight.title }}</h3>
+        <p class="professional-highlights__detail">{{ highlight.detail }}</p>
       </li>
     }
   </ul>
