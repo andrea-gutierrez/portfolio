@@ -14,6 +14,7 @@ const EMPLOYMENT_HISTORY = [
   selector: 'app-professional-experience',
   standalone: true,
   host: {
+    class: 'experience',
     style: 'display: block',
     role: 'region',
     'aria-labelledby': 'professional-experience-title',

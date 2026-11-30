@@ -1,21 +1,26 @@
-<h2 id="professional-experience-title">{{ content().title }}</h2>
-<p class="introduction">{{ content().introduction }}</p>
+<h2 id="professional-experience-title" class="experience__heading">
+  {{ content().title }}
+</h2>
+<p class="experience__introduction">{{ content().introduction }}</p>
 
-<ol class="timeline" role="list">
+<ol class="experience__timeline" role="list">
   @for (entry of entries(); track entry.id) {
-    <li class="timeline-entry" [class.timeline-entry-featured]="entry.id === 'softwareone'">
-      <h3>{{ entry.company }}</h3>
-      <p class="dates">
+    <li
+      class="experience__entry"
+      [class.experience__entry--featured]="entry.id === 'softwareone'"
+    >
+      <h3 class="experience__company">{{ entry.company }}</h3>
+      <p class="experience__dates">
         <time [attr.datetime]="entry.start">{{ entry.startLabel }}</time>
         –
         <time [attr.datetime]="entry.end">{{ entry.endLabel }}</time>
       </p>
-      <p class="role">{{ entry.role }}</p>
-      <p class="summary">{{ entry.summary }}</p>
+      <p class="experience__role">{{ entry.role }}</p>
+      <p class="experience__summary">{{ entry.summary }}</p>
       @if (entry.contributions.length) {
-        <ul class="contributions">
+        <ul class="experience__contributions">
           @for (contribution of entry.contributions; track contribution) {
-            <li>{{ contribution }}</li>
+            <li class="experience__contribution">{{ contribution }}</li>
           }
         </ul>
       }
@@ -23,6 +28,8 @@
   }
 </ol>
 
-<p class="contact">
-  <a [href]="linkedinProfileUrl">{{ content().contact }}</a>
+<p class="experience__contact">
+  <a class="experience__contact-link" [href]="linkedinProfileUrl">
+    {{ content().contact }}
+  </a>
 </p>
