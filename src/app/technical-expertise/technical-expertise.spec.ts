@@ -12,21 +12,21 @@ describe('TechnicalExpertise', () => {
   it.each([
     {
       path: '/technical-expertise',
-      title: 'Technical expertise',
-      specialization: 'Angular ecosystem',
+      title: 'Technical skills',
+      specialization: 'Angular',
       category: 'Frontend development',
       nextLanguage: 'es',
       nextPath: '/es/technical-expertise',
-      nextTitle: 'Experiencia técnica',
+      nextTitle: 'Habilidades técnicas',
     },
     {
       path: '/es/technical-expertise',
-      title: 'Experiencia técnica',
-      specialization: 'Ecosistema Angular',
+      title: 'Habilidades técnicas',
+      specialization: 'Angular',
       category: 'Desarrollo frontend',
       nextLanguage: 'en',
       nextPath: '/technical-expertise',
-      nextTitle: 'Technical expertise',
+      nextTitle: 'Technical skills',
     },
   ])(
     'leads with the Angular specialization on $path',
@@ -47,13 +47,13 @@ describe('TechnicalExpertise', () => {
       );
       expect(section?.querySelector('h2')?.textContent?.trim()).toBe(title);
       const headings = section?.querySelectorAll('h3');
-      expect(headings).toHaveLength(7);
+      expect(headings).toHaveLength(9);
       expect(headings?.[0].textContent?.trim()).toBe(specialization);
       const technologies = headings?.[0].nextElementSibling;
       expect(technologies?.matches('ul[role="list"]')).toBe(true);
       expect(
         Array.from(technologies?.querySelectorAll('li') ?? [], (item) => item.textContent?.trim()),
-      ).toEqual(['Angular', 'TypeScript', 'RxJS', 'Signals', 'NgRx', 'Nx']);
+      ).toEqual(['Angular', 'TypeScript', 'RxJS', 'Angular Signals', 'NgRx', 'Nx']);
       expect(headings?.[1].textContent?.trim()).toBe(category);
       expect(scrollToAnchor).toHaveBeenCalledWith('technical-expertise');
 

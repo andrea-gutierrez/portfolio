@@ -27,7 +27,7 @@ describe('FeaturedProjects', () => {
     const [eira, smartGlass] = Array.from(spanishSection?.querySelectorAll('article') ?? []);
     expect(
       Array.from(eira?.querySelectorAll('figure img') ?? [], (image) => image.getAttribute('src')),
-    ).toEqual(['/featured-projects/EIRA-mobile-app.jpg', '/featured-projects/eira-prototype.webp']);
+    ).toEqual(['/featured-projects/eira-mobile-app.jpg', '/featured-projects/eira-prototype.webp']);
     expect(eira?.querySelector('figure figcaption')?.textContent).toContain('presión');
     const caseStudy = spanishSection?.querySelector<HTMLDetailsElement>('article details');
     const caseStudyToggle = caseStudy?.querySelector('summary');

@@ -6,6 +6,7 @@ import { EDUCATION_TRANSLATIONS } from './education.translations';
   selector: 'app-education',
   standalone: true,
   host: {
+    class: 'education',
     style: 'display: block',
     role: 'region',
     'aria-labelledby': 'education-title',
