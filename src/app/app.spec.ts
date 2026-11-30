@@ -42,8 +42,12 @@ describe('App', () => {
     const page: HTMLElement = fixture.nativeElement;
     const english = page.querySelector<HTMLButtonElement>('button[lang="en"]')!;
     const spanish = page.querySelector<HTMLButtonElement>('button[lang="es"]')!;
+    const skillsLink = () => page.querySelector('nav a[href$="/technical-expertise"]');
+    const skillsTitle = page.querySelector('#technical-expertise-title');
 
     expect(english.getAttribute('aria-pressed')).toBe('true');
+    expect(skillsTitle?.textContent?.trim()).toBe('Technical skills');
+    expect(skillsLink()?.textContent?.trim()).toBe('Technical skills');
     spanish.click();
     await fixture.whenStable();
     expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
@@ -53,6 +57,8 @@ describe('App', () => {
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
+    expect(skillsTitle?.textContent?.trim()).toBe('Habilidades técnicas');
+    expect(skillsLink()?.textContent?.trim()).toBe('Habilidades técnicas');
     expect(document.title).toBe('Maribel Andrea Gutierrez | Ingeniera frontend sénior');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
       'Maribel Andrea Gutierrez, ingeniera frontend sénior especializada en Angular, TypeScript, arquitectura frontend y aplicaciones empresariales.',
@@ -156,7 +162,7 @@ describe('App', () => {
       'Destacados',
       'Proyectos',
       'Experiencia',
-      'Experiencia técnica',
+      'Habilidades técnicas',
       'Estudios',
     ]);
     expect(nav?.querySelector('[aria-current="location"]')).toBe(links[0]);

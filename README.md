@@ -14,7 +14,7 @@ The site presents my profile, professional highlights, selected projects, experi
 | Highlights | `/professional-highlights` | `/es/professional-highlights` |
 | Projects | `/featured-projects` | `/es/featured-projects` |
 | Experience | `/professional-experience` | `/es/professional-experience` |
-| Technical expertise | `/technical-expertise` | `/es/technical-expertise` |
+| Technical skills | `/technical-expertise` | `/es/technical-expertise` |
 | Education | `/education` | `/es/education` |
 
 The language selector preserves the selected section. On smaller screens, the navigation menu can be opened with its menu button; Escape closes it and returns focus to that button.
@@ -27,6 +27,16 @@ The language selector preserves the selected section. On smaller screens, the na
 - **Navigation:** Angular Router maps the language and section from the URL. As visitors scroll, the URL and active navigation item follow the current section without adding browser history entries or moving keyboard focus.
 - **Testing:** Angular's unit-test builder with Vitest.
 - **Responsive and accessible interaction:** The navigation adapts to smaller screens and supports keyboard use, including Escape and focus return.
+
+### CSS naming
+
+Component styles use BEM. In the navigation, `navbar` is the block,
+`navbar__navigation` is an element, and `navbar__navigation--expanded` is a
+modifier applied alongside the element class while the mobile menu is open.
+
+Keep component rules in their own stylesheets. Use `.section-heading` from
+`src/styles.css` alongside each section's BEM heading class for shared
+typography. The component stylesheet controls its own heading spacing and color.
 
 ## Technology stack
 

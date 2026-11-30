@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Location } from '@angular/common';
+import { Location, ViewportScroller } from '@angular/common';
 import { NavigationEnd, provideRouter, Router } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
 import { App } from '../app';
@@ -107,6 +107,9 @@ describe('Hero', () => {
     ['/es', '/es/professional-experience'],
   ])('opens and focuses professional experience from %s', async (home, experience) => {
     const fixture = await openHero(home);
+    const scrollToAnchor = vi
+      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+      .mockImplementation(() => {});
     const page: HTMLElement = fixture.nativeElement;
     const primaryLink = page.querySelector<HTMLAnchorElement>('app-hero .hero__link--primary');
     const experienceHeading = page.querySelector('#professional-experience h2');
@@ -116,6 +119,7 @@ describe('Hero', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(Location).path()).toBe(experience);
+    expect(scrollToAnchor).toHaveBeenCalledExactlyOnceWith('professional-experience');
     expect(document.activeElement).toBe(experienceHeading);
   });
 
