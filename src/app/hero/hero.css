@@ -58,7 +58,7 @@
 .hero__portrait-frame {
   position: relative;
   justify-self: center;
-  inline-size: min(100%, 8rem);
+  inline-size: min(100%, clamp(10rem, 45vw, 12rem));
 }
 
 .hero__portrait-frame::before,
