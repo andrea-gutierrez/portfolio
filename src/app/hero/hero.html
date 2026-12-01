@@ -1,24 +1,22 @@
 <section class="hero" aria-labelledby="hero-title">
   <h1 #heroTitle class="hero__title" id="hero-title" tabindex="-1">
-    <span class="hero__introduction">{{ content().introduction }}</span>
-    {{ name }}.
+    {{ name }}
   </h1>
   <p class="hero__role">{{ content().role }}.</p>
 
   <div class="hero__details">
     <div class="hero__summary">
       <p class="hero__tagline">{{ content().tagline }}</p>
-      <p class="hero__bio">{{ content().bio }}</p>
 
       <div class="hero__actions">
         <a
           class="hero__link hero__link--primary"
-          [routerLink]="experienceLink()"
+          [routerLink]="projectsLink()"
+          [fragment]="svelteFormsFragment"
           [info]="sectionNavigationInfo()"
           queryParamsHandling="preserve"
-          [preserveFragment]="true"
         >
-          {{ content().experience }}
+          {{ content().caseStudy }}
           <svg class="hero__link-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M5 12h14m-6-6 6 6-6 6"

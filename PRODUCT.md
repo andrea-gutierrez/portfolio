@@ -24,7 +24,7 @@ No distinct product positioning has been established. The current page claims ex
 
 ## Operating Context
 
-The English profile is available at `/` and the Spanish profile at `/es`. Both include professional highlights. Visitors can switch languages, which updates the document language, title, and description. Unknown paths show a localized 404 with a link to the corresponding profile.
+The English profile is available at `/` and the Spanish profile at `/es`. Both link directly to the Svelte forms case study from the homepage. Visitors can switch languages, which updates the document language, title, and description. Unknown paths show a localized 404 with a link to the corresponding profile.
 
 ## Capabilities and Constraints
 
@@ -36,10 +36,9 @@ The English profile is available at `/` and the Spanish profile at `/es`. Both i
 
 ## Evidence on Hand
 
-- The profile and its language controls are in `src/app/hero`. The highlights and recovery page are in `src/app/professional-highlights` and `src/app/not-found`.
+- The homepage introduction is in `src/app/hero`, the case studies are in `src/app/featured-projects`, and the recovery page is in `src/app/not-found`.
 - The LinkedIn destination is defined in `src/app/hero/hero.html`.
 - Project setup and Angular dependencies: `package.json` and `angular.json`.
-- No case studies, testimonials, project gallery, resume, or other supporting evidence were found in the inspected public assets or current page. Do not fabricate these.
 
 ## Product Principles
 

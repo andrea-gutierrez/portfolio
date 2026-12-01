@@ -6,18 +6,17 @@ I’m a Senior Frontend Developer based in Medellín, Colombia. This portfolio i
 
 ## About the portfolio
 
-The site presents my profile, professional highlights, selected projects, experience, and technical expertise. It is available in English and Spanish. Visitors can open the full portfolio or navigate directly to a section:
+The site presents my profile, selected projects, experience, and technical expertise. The homepage links directly to my Svelte forms case study. It is available in English and Spanish. Visitors can open the full portfolio or navigate directly to a section:
 
 | Section | English | Spanish |
 | --- | --- | --- |
 | Home | `/` | `/es` |
-| Highlights | `/professional-highlights` | `/es/professional-highlights` |
 | Projects | `/featured-projects` | `/es/featured-projects` |
 | Experience | `/professional-experience` | `/es/professional-experience` |
 | Technical skills | `/technical-expertise` | `/es/technical-expertise` |
 | Education | `/education` | `/es/education` |
 
-The language selector preserves the selected section. On smaller screens, the navigation menu can be opened with its menu button; Escape closes it and returns focus to that button.
+The former Highlights URLs redirect to Projects in the corresponding language. The language selector preserves the selected section. On smaller screens, the navigation menu can be opened with its menu button; Escape closes it and returns focus to that button.
 
 ## Engineering overview
 

@@ -139,7 +139,7 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 
 ## Layout
 
-The header, hero, and highlights share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. The header stays in normal page flow. The hero follows its content height. LinkedIn sits below the biography through `64rem` and alongside it on wider screens.
+The header and hero share a centered frame capped at `75rem` and a horizontal gutter of `clamp(1.25rem, 6vw, 6rem)`. The header stays in normal page flow. The hero follows its content height. Contact links sit below the primary case-study link.
 
 Spacing is fluid at the page and section level. Use the existing `clamp()` ranges for outer padding, hero content, and section gaps rather than imposing a fixed spacing grid.
 
@@ -151,7 +151,7 @@ The system is flat, with tonal contrast. It uses no box shadows. Depth comes fro
 
 ## Shapes
 
-Interactive elements use a restrained `0.25rem` corner radius. The selected language has a thin rectangular outline; the LinkedIn action is a solid mint rectangle. The page's content is separated by a one-pixel rule rather than card borders. No pill shapes or clipped geometry appear in the current system.
+Interactive elements use a restrained `0.25rem` corner radius. The selected language has a thin rectangular outline. The primary case-study link is a solid mint rectangle. The page's content is separated by a one-pixel rule rather than card borders. No pill shapes or clipped geometry appear in the current system.
 
 ## Components
 
@@ -176,11 +176,7 @@ Above `40rem`, section links sit alongside the language switcher. At `40rem` or 
 ### Hero Frame
 - **Character:** Open and content-led rather than card-based.
 - **Structure:** A bounded single frame with fluid vertical padding.
-- **Responsive behavior:** The details use one column through `64rem` and place the action alongside the biography above that width.
-
-### Professional Highlights
-
-The highlights use a plain list with a divider above each item. The years of experience heading uses a heavier weight. The list uses two columns above `40rem` and one column at narrower widths. Descriptions use the same line height as the hero biography.
+- **Responsive behavior:** The portrait sits below the introduction and actions on narrow screens and alongside them from `48rem`.
 
 ### Professional Experience
 

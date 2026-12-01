@@ -12,7 +12,7 @@ import {
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Language } from '../language';
-import { LINKEDIN_PROFILE_URL } from '../portfolio-profile';
+import { LINKEDIN_PROFILE_URL, SVELTE_FORMS_TITLE_ID } from '../portfolio-profile';
 import { HERO_TRANSLATIONS } from './hero.translations';
 
 @Component({
@@ -33,9 +33,10 @@ export class Hero {
   protected readonly githubProfileUrl = 'https://github.com/andrea-gutierrez';
   protected readonly emailUrl = 'mailto:maribell426@hotmail.com';
   readonly language = input.required<Language>();
-  readonly experienceLink = input.required<string[]>();
+  readonly projectsLink = input.required<string[]>();
   readonly sectionNavigationInfo = input.required<symbol>();
   readonly focusHeading = input(false);
+  protected readonly svelteFormsFragment = SVELTE_FORMS_TITLE_ID;
   protected readonly content = computed(() => HERO_TRANSLATIONS[this.language()]);
 
   constructor() {

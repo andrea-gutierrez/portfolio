@@ -1,4 +1,5 @@
-import { Routes, UrlMatcher } from '@angular/router';
+import { inject } from '@angular/core';
+import { RedirectFunction, Router, Routes, UrlMatcher } from '@angular/router';
 import { PortfolioLayout } from './portfolio-layout/portfolio-layout';
 import { PORTFOLIO_SECTIONS } from './core/navbar/navbar.translations';
 
@@ -16,7 +17,14 @@ const matchPortfolio: UrlMatcher = (segments) => {
   return { consumed: segments };
 };
 
+const redirectHighlights: RedirectFunction = ({ url, queryParams }) =>
+  inject(Router).createUrlTree([url[0]?.path === 'es' ? '/es' : '/', 'featured-projects'], {
+    queryParams,
+  });
+
 export const routes: Routes = [
+  { path: 'professional-highlights', pathMatch: 'full', redirectTo: redirectHighlights },
+  { path: 'es/professional-highlights', pathMatch: 'full', redirectTo: redirectHighlights },
   { matcher: matchPortfolio, component: PortfolioLayout },
   {
     path: '**',

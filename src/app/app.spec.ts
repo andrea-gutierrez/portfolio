@@ -20,13 +20,12 @@ describe('App', () => {
     await fixture.whenStable();
     const page: HTMLElement = fixture.nativeElement;
 
-    expect(page.querySelector('h1')?.textContent?.trim()).toMatch(
-      /Hi, I'm\s+Maribel Andrea Gutierrez\./,
-    );
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
     const hero = page.querySelector('app-hero');
-    expect(hero?.querySelector('a[href="/professional-experience"]')?.textContent?.trim()).toBe(
-      'View experience',
-    );
+    expect(
+      hero?.querySelector('a[href="/featured-projects#featured-project-svelte-forms-title"]')
+        ?.textContent?.trim(),
+    ).toBe('View case study: Svelte forms');
     expect(
       hero
         ?.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]')
@@ -50,10 +49,12 @@ describe('App', () => {
     expect(skillsLink()?.textContent?.trim()).toBe('Technical skills');
     spanish.click();
     await fixture.whenStable();
-    expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
+    expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
     expect(
-      page.querySelector('app-hero a[href="/es/professional-experience"]')?.textContent?.trim(),
-    ).toBe('Ver experiencia');
+      page
+        .querySelector('app-hero a[href="/es/featured-projects#featured-project-svelte-forms-title"]')
+        ?.textContent?.trim(),
+    ).toBe('Ver caso de estudio: formularios en Svelte');
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
@@ -66,7 +67,7 @@ describe('App', () => {
 
     english.click();
     await fixture.whenStable();
-    expect(page.querySelector('h1')?.textContent).toContain("Hi, I'm");
+    expect(page.querySelector('.hero__role')?.textContent).toContain('Senior Frontend Engineer');
     expect(english.getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Maribel Andrea Gutierrez | Senior Frontend Engineer');
@@ -159,21 +160,20 @@ describe('App', () => {
     expect(nav?.getAttribute('aria-label')).toBe('Secciones del portafolio');
     expect(links.map((link) => link.textContent?.trim())).toEqual([
       'Inicio',
-      'Destacados',
       'Proyectos',
       'Experiencia',
       'Habilidades técnicas',
       'Estudios',
     ]);
     expect(nav?.querySelector('[aria-current="location"]')).toBe(links[0]);
-    expect(links[2].getAttribute('href')).toBe('/es/featured-projects?source=direct');
+    expect(links[1].getAttribute('href')).toBe('/es/featured-projects?source=direct');
 
     for (let activation = 0; activation < 2; activation++) {
-      links[2].focus();
-      links[2].click();
+      links[1].focus();
+      links[1].click();
       await fixture.whenStable();
       expect(router.url).toBe('/es/featured-projects?source=direct');
-      expect(nav?.querySelector('[aria-current="location"]')).toBe(links[2]);
+      expect(nav?.querySelector('[aria-current="location"]')).toBe(links[1]);
       expect(document.activeElement).toBe(page.querySelector('#featured-projects-title'));
     }
     expect(scrollToAnchor).toHaveBeenCalledTimes(2);
@@ -224,7 +224,7 @@ describe('App', () => {
     }
   });
 
-  it.each(['hero', 'professional-highlights', 'featured-projects'])(
+  it.each(['hero', 'featured-projects'])(
     'keeps all sections in the layout when opening /es/%s',
     async (section) => {
       const scrollToAnchor = vi
@@ -240,13 +240,12 @@ describe('App', () => {
 
       expect(sections.map((element) => element.id)).toEqual([
         'hero',
-        'professional-highlights',
         'featured-projects',
         'professional-experience',
         'technical-expertise',
         'education',
       ]);
-      expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
+      expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
       if (section !== 'hero') expect(scrollToAnchor).toHaveBeenCalledWith(section);
       expect(page.querySelector('nav [aria-current="location"]')?.getAttribute('href')).toBe(
         section === 'hero' ? '/es?source=direct' : `/es/${section}?source=direct`,
@@ -256,9 +255,52 @@ describe('App', () => {
       await fixture.whenStable();
 
       expect(router.url).toBe(`/${section}?source=direct#${section}`);
-      expect(page.querySelector('h1')?.textContent).toContain("Hi, I'm");
+      expect(page.querySelector('.hero__role')?.textContent).toContain('Senior Frontend Engineer');
       expect(Array.from(page.querySelectorAll('app-portfolio-layout main > *'))).toEqual(sections);
       expect(scrollToAnchor).toHaveBeenCalledTimes(section === 'hero' ? 0 : 1);
     },
   );
+
+  it.each(['', '/es'])('redirects the former highlights route in %s', async (prefix) => {
+    vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => {});
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl(`${prefix}/professional-highlights?source=direct`);
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+
+    expect(router.url).toBe(`${prefix}/featured-projects?source=direct`);
+    expect(page.querySelector('#professional-highlights')).toBeNull();
+    expect(page.querySelector('nav [aria-current="location"]')?.getAttribute('href')).toBe(
+      router.url,
+    );
+  });
+
+  it.each([
+    ['/professional-experience', 'experience-softwareone'],
+    ['/es/professional-experience', 'experience-softwareone'],
+    ['/featured-projects', 'featured-project-eira-title'],
+    ['/es/featured-projects', 'featured-project-eira-title'],
+    ['/featured-projects', 'featured-project-svelte-forms-title'],
+    ['/es/featured-projects', 'featured-project-svelte-forms-title'],
+  ])('opens the direct link %s#%s', async (section, fragment) => {
+    const scrollToAnchor = vi
+      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+      .mockImplementation(() => {});
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const url = `${section}?source=direct#${fragment}`;
+    await router.navigateByUrl(url);
+    await fixture.whenStable();
+
+    expect(router.url).toBe(url);
+    const page: HTMLElement = fixture.nativeElement;
+    const heading = page.querySelector(`h3[id="${fragment}"]`);
+    expect(heading).not.toBeNull();
+    expect(scrollToAnchor).toHaveBeenLastCalledWith(fragment);
+    const details = heading?.closest('article')?.querySelector('details');
+    if (details) expect(details.open).toBe(fragment === 'featured-project-svelte-forms-title');
+  });
 });

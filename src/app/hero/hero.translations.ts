@@ -1,10 +1,8 @@
 export const HERO_TRANSLATIONS = {
   en: {
-    introduction: "Hi, I'm",
     role: 'Senior Frontend Engineer',
-    tagline: 'Enterprise dashboards with Angular and TypeScript.',
-    bio: 'I have 6+ years of experience building software. I’ve implemented reactive state management with RxJS and NgRx and led frontend development for a React platform from the ground up.',
-    experience: 'View experience',
+    tagline: 'I built dashboards with Angular and TypeScript to visualize operational data and workflows for the electricity sector.',
+    caseStudy: 'View case study: Svelte forms',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     email: 'Email',
@@ -13,11 +11,9 @@ export const HERO_TRANSLATIONS = {
       'Maribel Andrea Gutierrez, Senior Frontend Engineer specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
   },
   es: {
-    introduction: 'Hola, soy',
     role: 'Ingeniera frontend sénior',
-    tagline: 'Dashboards empresariales con Angular y TypeScript.',
-    bio: 'Tengo más de 6 años de experiencia desarrollando software. He implementado gestión reactiva del estado con RxJS y NgRx y lideré el desarrollo frontend de una plataforma en React desde cero.',
-    experience: 'Ver experiencia',
+    tagline: 'Desarrollé dashboards con Angular y TypeScript para visualizar datos y procesos operativos del sector eléctrico.',
+    caseStudy: 'Ver caso de estudio: formularios en Svelte',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     email: 'Correo',

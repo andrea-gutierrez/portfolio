@@ -2,7 +2,6 @@ import { Language } from '../../language';
 
 export const PORTFOLIO_SECTIONS = [
   'hero',
-  'professional-highlights',
   'featured-projects',
   'professional-experience',
   'technical-expertise',
@@ -34,7 +33,6 @@ export const PORTFOLIO_NAVIGATION_TRANSLATIONS = {
     skipToContent: 'Skip to content',
     sections: {
       hero: 'Home',
-      'professional-highlights': 'Highlights',
       'featured-projects': 'Projects',
       'professional-experience': 'Experience',
       'technical-expertise': 'Technical skills',
@@ -49,7 +47,6 @@ export const PORTFOLIO_NAVIGATION_TRANSLATIONS = {
     skipToContent: 'Saltar al contenido',
     sections: {
       hero: 'Inicio',
-      'professional-highlights': 'Destacados',
       'featured-projects': 'Proyectos',
       'professional-experience': 'Experiencia',
       'technical-expertise': 'Habilidades técnicas',

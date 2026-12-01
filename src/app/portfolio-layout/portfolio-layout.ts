@@ -20,8 +20,8 @@ import { Education } from '../education/education';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
+import { SVELTE_FORMS_TITLE_ID } from '../portfolio-profile';
 import { ProfessionalExperience } from '../professional-experience/professional-experience';
-import { ProfessionalHighlights } from '../professional-highlights/professional-highlights';
 import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
 
 const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
@@ -32,7 +32,6 @@ const FOCUS_SECTION = Symbol('focus portfolio section');
   host: { style: 'display: block' },
   imports: [
     Hero,
-    ProfessionalHighlights,
     ProfessionalExperience,
     FeaturedProjects,
     Navbar,
@@ -78,7 +77,6 @@ export class PortfolioLayout {
     })),
   );
   protected readonly focusSectionInfo = FOCUS_SECTION;
-  protected readonly experienceLink = computed(() => this.sectionLink('professional-experience'));
   protected readonly projectsLink = computed(() => this.sectionLink('featured-projects'));
   protected readonly focusHeroHeading: boolean;
 
@@ -134,6 +132,9 @@ export class PortfolioLayout {
     const viewport = this.document.defaultView;
     const target = fragment ? this.document.getElementById(fragment) : null;
     if (target?.matches('h3') && this.document.getElementById(section)?.contains(target)) {
+      if (target.id === SVELTE_FORMS_TITLE_ID) {
+        target.closest('article')?.querySelector('details')?.setAttribute('open', '');
+      }
       target.setAttribute('tabindex', '-1');
       this.viewportScroller.scrollToAnchor(target.id);
       if (moveFocus) target.focus({ preventScroll: true });

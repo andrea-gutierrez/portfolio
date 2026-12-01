@@ -21,12 +21,12 @@ describe('Hero', () => {
     const fixture = await openHero('/es');
     const page: HTMLElement = fixture.nativeElement;
     const location = TestBed.inject(Location);
-    expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
+    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Ingeniera frontend sénior.');
 
     page.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
     await fixture.whenStable();
     expect(location.path() || '/').toBe('/');
-    expect(page.querySelector('h1')?.textContent).toContain("Hi, I'm");
+    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Senior Frontend Engineer.');
 
     const navigation = firstValueFrom(
       TestBed.inject(Router).events.pipe(filter((event) => event instanceof NavigationEnd)),
@@ -35,34 +35,29 @@ describe('Hero', () => {
     await navigation;
     await fixture.whenStable();
     expect(location.path()).toBe('/es');
-    expect(page.querySelector('h1')?.textContent).toContain('Hola, soy');
+    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Ingeniera frontend sénior.');
   });
 
-  it('renders the English tagline and biography and switches both to Spanish and back', async () => {
+  it('renders the short Angular introduction in both languages', async () => {
     const fixture = await openHero();
     const hero: HTMLElement = fixture.nativeElement;
-    const readProfile = () => ({
-      tagline: hero.querySelector('.hero__tagline')?.textContent?.trim(),
-      bio: hero.querySelector('.hero__bio')?.textContent?.trim(),
-    });
-    const englishProfile = {
-      tagline: 'Enterprise dashboards with Angular and TypeScript.',
-      bio: 'I have 6+ years of experience building software. I’ve implemented reactive state management with RxJS and NgRx and led frontend development for a React platform from the ground up.',
-    };
+    const tagline = () => hero.querySelector('.hero__tagline')?.textContent?.trim();
+    const englishTagline =
+      'I built dashboards with Angular and TypeScript to visualize operational data and workflows for the electricity sector.';
 
-    expect(readProfile()).toEqual(englishProfile);
+    expect(hero.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
+    expect(tagline()).toBe(englishTagline);
 
     hero.querySelector<HTMLButtonElement>('button[lang="es"]')!.click();
     await fixture.whenStable();
-    expect(readProfile()).toEqual({
-      tagline: 'Dashboards empresariales con Angular y TypeScript.',
-      bio: 'Tengo más de 6 años de experiencia desarrollando software. He implementado gestión reactiva del estado con RxJS y NgRx y lideré el desarrollo frontend de una plataforma en React desde cero.',
-    });
+    expect(tagline()).toBe(
+      'Desarrollé dashboards con Angular y TypeScript para visualizar datos y procesos operativos del sector eléctrico.',
+    );
     expect(TestBed.inject(Location).path()).toBe('/es');
 
     hero.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
     await fixture.whenStable();
-    expect(readProfile()).toEqual(englishProfile);
+    expect(tagline()).toBe(englishTagline);
   });
 
   it('renders the portrait and contact links in the active language', async () => {
@@ -72,11 +67,11 @@ describe('Hero', () => {
 
     expect(portrait?.getAttribute('src')).toBe('/professional-profile/maribel-gutierrez.webp');
     expect(portrait?.getAttribute('alt')).toBe('Retrato de Maribel Andrea Gutierrez');
-    expect(hero.querySelector('.hero__bio')?.compareDocumentPosition(portrait!) ?? 0).toBe(
+    expect(hero.querySelector('.hero__tagline')?.compareDocumentPosition(portrait!) ?? 0).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
-      'Ver experiencia',
+      'Ver caso de estudio: formularios en Svelte',
       'LinkedIn',
       'GitHub',
       'Correo',
@@ -95,7 +90,7 @@ describe('Hero', () => {
       'Portrait of Maribel Andrea Gutierrez',
     );
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
-      'View experience',
+      'View case study: Svelte forms',
       'LinkedIn',
       'GitHub',
       'Email',
@@ -103,24 +98,29 @@ describe('Hero', () => {
   });
 
   it.each([
-    ['/', '/professional-experience'],
-    ['/es', '/es/professional-experience'],
-  ])('opens and focuses professional experience from %s', async (home, experience) => {
+    ['/?source=portfolio', '/featured-projects'],
+    ['/es?source=portfolio', '/es/featured-projects'],
+  ])('opens and focuses the Svelte case from %s', async (home, projects) => {
     const fixture = await openHero(home);
     const scrollToAnchor = vi
       .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
       .mockImplementation(() => {});
     const page: HTMLElement = fixture.nativeElement;
     const primaryLink = page.querySelector<HTMLAnchorElement>('app-hero .hero__link--primary');
-    const experienceHeading = page.querySelector('#professional-experience h2');
+    const fragment = 'featured-project-svelte-forms-title';
+    const caseHeading = page.querySelector('#' + fragment);
+    const disclosure = caseHeading?.closest('article')?.querySelector('details');
+    const destination = projects + '?source=portfolio#' + fragment;
 
-    expect(primaryLink?.getAttribute('href')).toBe(experience);
+    expect(disclosure?.open).toBe(false);
+    expect(primaryLink?.getAttribute('href')).toBe(destination);
     primaryLink?.click();
     await fixture.whenStable();
 
-    expect(TestBed.inject(Location).path()).toBe(experience);
-    expect(scrollToAnchor).toHaveBeenCalledExactlyOnceWith('professional-experience');
-    expect(document.activeElement).toBe(experienceHeading);
+    expect(TestBed.inject(Location).path(true)).toBe(destination);
+    expect(disclosure?.open).toBe(true);
+    expect(scrollToAnchor).toHaveBeenCalledExactlyOnceWith(fragment);
+    expect(document.activeElement).toBe(caseHeading);
   });
 
   it('offers the skip action first and moves focus to the hero heading', async () => {

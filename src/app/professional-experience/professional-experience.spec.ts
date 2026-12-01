@@ -30,7 +30,6 @@ describe('ProfessionalExperience', () => {
         Array.from(page.querySelectorAll('app-portfolio-layout main > *'), (element) => element.id),
       ).toEqual([
         'hero',
-        'professional-highlights',
         'featured-projects',
         'professional-experience',
         'technical-expertise',
