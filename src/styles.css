@@ -59,6 +59,7 @@
 
   --layout-width: 75rem;
   --layout-gutter: clamp(1.25rem, 6vw, 6rem);
+  --space-section-gap: clamp(3rem, 6vw, 4.5rem);
   --space-section-heading: clamp(2rem, 5vw, 3.75rem);
   --size-touch-target: 2.75rem;
   --radius-control: 0.25rem;
@@ -81,6 +82,11 @@
 body {
   margin: 0;
   font-family: Manrope, system-ui, sans-serif;
+}
+
+app-portfolio-layout main {
+  display: grid;
+  row-gap: var(--space-section-gap);
 }
 
 .section-heading {

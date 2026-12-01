@@ -142,7 +142,7 @@
 }
 
 .experience__contact {
-  margin-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem);
+  margin-block: clamp(2rem, 5vw, 3.5rem) 0;
 }
 
 .experience__contact-link {

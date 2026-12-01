@@ -1,6 +1,6 @@
 .hero {
   padding-inline: max(var(--layout-gutter), calc((100% - var(--layout-width)) / 2));
-  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 5vw, 4.5rem) 0;
   background:
     radial-gradient(ellipse at 88% 0%, var(--color-hero-glow) 0%, transparent 61%),
     var(--color-background);
