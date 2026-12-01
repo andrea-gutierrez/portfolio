@@ -4,6 +4,7 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
     introduction:
       'From building full-stack applications to specializing in enterprise Angular and leading the frontend of a new platform.',
     contact: 'Let’s connect on LinkedIn',
+    svelteCaseStudy: 'Read the Svelte forms case study',
     roles: {
       'anelen-amplify': {
         role: 'Senior Frontend Developer',
@@ -40,6 +41,7 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
     introduction:
       'Del desarrollo full-stack a la especialización en Angular empresarial y al liderazgo frontend de una plataforma desde cero.',
     contact: 'Conversemos por LinkedIn',
+    svelteCaseStudy: 'Leer el caso de formularios en Svelte',
     roles: {
       'anelen-amplify': {
         role: 'Desarrolladora Frontend Senior',

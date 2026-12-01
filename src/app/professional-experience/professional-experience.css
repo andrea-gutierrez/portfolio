@@ -129,6 +129,19 @@
   margin-block-start: 0.5rem;
 }
 
+.experience__case-link {
+  display: inline-grid;
+  align-items: center;
+  min-block-size: var(--size-touch-target);
+  color: var(--color-accent);
+  font-weight: var(--font-title-weight);
+  text-underline-offset: var(--underline-offset);
+}
+
+.experience__case-link:hover {
+  color: var(--color-accent-hover);
+}
+
 .experience__contact {
   margin-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem);
 }

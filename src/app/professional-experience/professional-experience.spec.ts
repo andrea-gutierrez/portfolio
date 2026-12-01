@@ -57,7 +57,7 @@ describe('ProfessionalExperience', () => {
         '2021-09',
         '2024-03',
       ]);
-      const contact = section?.querySelector('a');
+      const contact = section?.querySelector('a[href^="https://www.linkedin.com/"]');
       expect(contact?.textContent?.trim()).toBe(
         prefix ? 'Conversemos por LinkedIn' : 'Let’s connect on LinkedIn',
       );
@@ -73,4 +73,35 @@ describe('ProfessionalExperience', () => {
       expect(scrollToAnchor).toHaveBeenCalledTimes(1);
     },
   );
+
+  it.each([
+    { prefix: '', label: 'Read the Svelte forms case study' },
+    { prefix: '/es', label: 'Leer el caso de formularios en Svelte' },
+  ])('links from SoftwareOne to the Svelte case for $prefix', async ({ prefix, label }) => {
+    const scrollToAnchor = vi
+      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+      .mockImplementation(() => {});
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl(`${prefix}/professional-experience?source=portfolio`);
+    await fixture.whenStable();
+
+    const page: HTMLElement = fixture.nativeElement;
+    const fragment = 'featured-project-svelte-forms-title';
+    const destination = `${prefix}/featured-projects?source=portfolio#${fragment}`;
+    const link = page.querySelector<HTMLAnchorElement>(
+      `#professional-experience a[href$="#${fragment}"]`,
+    );
+    expect(link?.textContent.trim()).toBe(label);
+    expect(link?.getAttribute('href')).toBe(destination);
+    link!.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe(destination);
+    const heading = page.querySelector(`#${fragment}`);
+    expect(heading).not.toBeNull();
+    expect(heading?.ownerDocument.activeElement).toBe(heading);
+    expect(scrollToAnchor).toHaveBeenLastCalledWith(fragment);
+  });
 });

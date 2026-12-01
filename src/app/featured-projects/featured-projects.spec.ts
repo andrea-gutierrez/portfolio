@@ -21,15 +21,27 @@ describe('FeaturedProjects', () => {
         textContent.trim(),
       ),
     ).toEqual([
+      'Cómo unifiqué los formularios en una aplicación Svelte',
       'EIRA · Monitorización respiratoria en tiempo real',
       'Smart Glass Construction Monitor',
     ]);
-    const [eira, smartGlass] = Array.from(spanishSection?.querySelectorAll('article') ?? []);
+    const [svelteForms, eira, smartGlass] = Array.from(
+      spanishSection?.querySelectorAll('article') ?? [],
+    );
+    expect(svelteForms?.textContent).toContain('SoftwareOne Global');
+    expect(svelteForms?.querySelector('p.projects__overview')?.textContent).toContain(
+      'validaciones comunes',
+    );
+    const svelteCase = svelteForms?.querySelector<HTMLDetailsElement>('details');
+    expect(svelteCase?.open).toBe(false);
+    svelteCase?.querySelector('summary')?.click();
+    expect(svelteCase?.open).toBe(true);
+    expect(svelteCase?.textContent).toContain('Migración gradual');
     expect(
       Array.from(eira?.querySelectorAll('figure img') ?? [], (image) => image.getAttribute('src')),
     ).toEqual(['/featured-projects/eira-mobile-app.jpg', '/featured-projects/eira-prototype.webp']);
     expect(eira?.querySelector('figure figcaption')?.textContent).toContain('presión');
-    const caseStudy = spanishSection?.querySelector<HTMLDetailsElement>('article details');
+    const caseStudy = eira?.querySelector<HTMLDetailsElement>('details');
     const caseStudyToggle = caseStudy?.querySelector('summary');
     expect(caseStudyToggle?.textContent?.trim()).toBe('Ver caso de estudio');
     expect(caseStudy?.open).toBe(false);
@@ -68,17 +80,25 @@ describe('FeaturedProjects', () => {
       Array.from(englishSection?.querySelectorAll('article h3') ?? [], ({ textContent }) =>
         textContent.trim(),
       ),
-    ).toEqual(['EIRA · Real-Time Respiratory Monitoring', 'Smart Glass Construction Monitor']);
-    expect(englishSection?.querySelector('article summary')?.textContent?.trim()).toBe(
+    ).toEqual([
+      'How I unified forms in a Svelte application',
+      'EIRA · Real-Time Respiratory Monitoring',
+      'Smart Glass Construction Monitor',
+    ]);
+    const [englishSvelteForms, englishEira] = Array.from(
+      englishSection?.querySelectorAll('article') ?? [],
+    );
+    expect(englishSvelteForms?.querySelector('details')?.textContent).toContain('Gradual rollout');
+    expect(englishEira?.querySelector('summary')?.textContent?.trim()).toBe(
       'View case study',
     );
-    expect(englishSection?.querySelector('article details')?.textContent).toContain(
+    expect(englishEira?.querySelector('details')?.textContent).toContain(
       'Device sensors',
     );
     expect(englishSection?.querySelector('article figure figcaption')?.textContent).toContain(
       'pressure',
     );
-    expect(englishSection?.querySelector('article details')?.textContent).toContain(
+    expect(englishEira?.querySelector('details')?.textContent).toContain(
       'Engineering to help people',
     );
     expect(englishSection?.textContent).toContain('In development');
@@ -89,6 +109,7 @@ describe('FeaturedProjects', () => {
         Array.from(article.querySelectorAll('ul li'), (item) => item.textContent?.trim()),
       ),
     ).toEqual([
+      [],
       ['Flutter', 'Node.js', 'MySQL', 'C++', 'EAGLE PCB Design'],
       ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'YOLOv11', 'OCR'],
     ]);

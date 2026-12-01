@@ -1,4 +1,5 @@
 import { Language } from '../language';
+import { SVELTE_FORMS_PROJECT_ID } from '../portfolio-profile';
 
 interface FeaturedProjectImage {
   readonly src: string;
@@ -44,6 +45,54 @@ interface FeaturedProject {
 const MIT_EMERGENCY_VENTILATOR_URL = 'https://emergency-vent.mit.edu/';
 
 export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
+  {
+    id: SVELTE_FORMS_PROJECT_ID,
+    team: 'SoftwareOne Global',
+    translations: {
+      en: {
+        title: 'How I unified forms in a Svelte application',
+        status: 'Production application',
+        role: 'Software Engineer',
+        overview:
+          'Different parts of the application copied form code and implemented the same validation rules in different ways. I built reusable components to make fields look consistent and give forms a shared set of validation rules.',
+        details: [
+          {
+            title: 'Shared form design and validation',
+            text: 'I centralized how fields were presented and how common rules were implemented. Each form could use the rules its fields required. I added unit tests for shared validation and integration tests to verify how it worked within forms.',
+          },
+          {
+            title: 'Gradual rollout',
+            text: 'I introduced the shared components in new features and migrated existing forms as their features needed changes. This let the team adopt the components while continuing to deliver updates to the production application.',
+          },
+          {
+            title: 'What changed',
+            text: 'Forms that adopted the components had a consistent appearance and reused tested validation rules. Common rules could be updated and tested in one place, reducing repeated implementation, maintenance, and testing work. I later took on code ownership responsibilities and reviewed code alongside the project lead.',
+          },
+        ],
+      },
+      es: {
+        title: 'Cómo unifiqué los formularios en una aplicación Svelte',
+        status: 'Aplicación en producción',
+        role: 'Ingeniera de Software',
+        overview:
+          'Distintas funcionalidades copiaban código de formularios e implementaban las mismas reglas de maneras diferentes. Creé componentes reutilizables para unificar la presentación de los campos y centralizar las validaciones comunes.',
+        details: [
+          {
+            title: 'Presentación y validación compartidas',
+            text: 'Centralicé la presentación de los campos y la implementación de las reglas comunes. Cada formulario podía usar las reglas que requerían sus campos. Añadí pruebas unitarias para verificar las validaciones compartidas y pruebas de integración para comprobar cómo funcionaban dentro de los formularios.',
+          },
+          {
+            title: 'Migración gradual',
+            text: 'Introduje los componentes compartidos en funcionalidades nuevas y migré los formularios existentes cuando surgían cambios en sus respectivas funcionalidades. Así, el equipo pudo adoptar los componentes mientras seguía entregando cambios en una aplicación en producción.',
+          },
+          {
+            title: 'Qué cambió',
+            text: 'Los formularios migrados ganaron consistencia visual y reutilizaron validaciones ya probadas. Las reglas comunes podían actualizarse y probarse en un solo lugar, lo que redujo el trabajo repetido de implementación, mantenimiento y pruebas. Más adelante asumí responsabilidades de code owner y revisé código junto con el líder del proyecto.',
+          },
+        ],
+      },
+    },
+  },
   {
     id: 'eira',
     team: 'Dinntec',

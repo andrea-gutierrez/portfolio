@@ -24,6 +24,17 @@
           }
         </ul>
       }
+      @if (entry.id === 'softwareone') {
+        <a
+          class="experience__case-link"
+          [routerLink]="projectsLink()"
+          [fragment]="svelteFormsFragment"
+          [info]="sectionNavigationInfo()"
+          queryParamsHandling="preserve"
+        >
+          {{ content().svelteCaseStudy }}
+        </a>
+      }
     </li>
   }
 </ol>

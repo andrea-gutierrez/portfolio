@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Language } from '../language';
-import { LINKEDIN_PROFILE_URL } from '../portfolio-profile';
+import { LINKEDIN_PROFILE_URL, SVELTE_FORMS_PROJECT_ID } from '../portfolio-profile';
 import { PROFESSIONAL_EXPERIENCE_TRANSLATIONS } from './professional-experience.translations';
 
 const EMPLOYMENT_HISTORY = [
@@ -13,6 +14,7 @@ const EMPLOYMENT_HISTORY = [
 @Component({
   selector: 'app-professional-experience',
   standalone: true,
+  imports: [RouterLink],
   host: {
     class: 'experience',
     style: 'display: block',
@@ -24,10 +26,13 @@ const EMPLOYMENT_HISTORY = [
 })
 export class ProfessionalExperience {
   readonly language = input.required<Language>();
+  readonly projectsLink = input.required<string[]>();
+  readonly sectionNavigationInfo = input.required<symbol>();
   protected readonly content = computed(
     () => PROFESSIONAL_EXPERIENCE_TRANSLATIONS[this.language()],
   );
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
+  protected readonly svelteFormsFragment = `featured-project-${SVELTE_FORMS_PROJECT_ID}-title`;
   protected readonly entries = computed(() => {
     const formatter = new Intl.DateTimeFormat(this.language(), {
       month: 'short',
