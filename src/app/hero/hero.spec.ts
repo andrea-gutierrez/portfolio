@@ -38,26 +38,33 @@ describe('Hero', () => {
     expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Ingeniera frontend sénior.');
   });
 
-  it('renders the short Angular introduction in both languages', async () => {
+  it('renders the pitch and experience before the case study in both languages', async () => {
     const fixture = await openHero();
     const hero: HTMLElement = fixture.nativeElement;
-    const tagline = () => hero.querySelector('.hero__tagline')?.textContent?.trim();
+    const tagline = hero.querySelector('.hero__tagline');
+    const experience = hero.querySelector('.hero__experience');
     const englishTagline =
-      'I built dashboards with Angular and TypeScript to visualize operational data and workflows for the electricity sector.';
+      'I’ve built everything from inventory applications to interfaces that display vital signs in real time. I specialize in Angular and TypeScript and have also worked with React and Svelte.';
+    const englishExperience = '6+ years of software development experience.';
 
     expect(hero.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
-    expect(tagline()).toBe(englishTagline);
+    expect(tagline?.textContent?.trim()).toBe(englishTagline);
+    expect(experience?.textContent?.trim()).toBe(englishExperience);
+    expect(tagline?.nextElementSibling).toBe(experience);
+    expect(experience?.nextElementSibling?.querySelector('.hero__link--primary')).toBeTruthy();
 
     hero.querySelector<HTMLButtonElement>('button[lang="es"]')!.click();
     await fixture.whenStable();
-    expect(tagline()).toBe(
-      'Desarrollé dashboards con Angular y TypeScript para visualizar datos y procesos operativos del sector eléctrico.',
+    expect(tagline?.textContent?.trim()).toBe(
+      'He desarrollado desde aplicaciones de inventario hasta interfaces que muestran signos vitales en tiempo real. Me especializo en Angular y TypeScript y también he trabajado con React y Svelte.',
     );
+    expect(experience?.textContent?.trim()).toBe('Más de 6 años desarrollando software.');
     expect(TestBed.inject(Location).path()).toBe('/es');
 
     hero.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
     await fixture.whenStable();
-    expect(tagline()).toBe(englishTagline);
+    expect(tagline?.textContent?.trim()).toBe(englishTagline);
+    expect(experience?.textContent?.trim()).toBe(englishExperience);
   });
 
   it('renders the portrait and contact links in the active language', async () => {

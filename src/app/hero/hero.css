@@ -10,7 +10,8 @@
 
 .hero__title,
 .hero__role,
-.hero__tagline {
+.hero__tagline,
+.hero__experience {
   margin: 0;
 }
 
@@ -90,6 +91,12 @@
 .hero__tagline {
   color: var(--color-text);
   font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+}
+
+.hero__experience {
+  color: var(--color-text-muted);
+  font-size: 1rem;
   font-weight: var(--font-title-weight);
 }
 

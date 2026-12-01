@@ -1,7 +1,9 @@
 export const HERO_TRANSLATIONS = {
   en: {
     role: 'Senior Frontend Engineer',
-    tagline: 'I built dashboards with Angular and TypeScript to visualize operational data and workflows for the electricity sector.',
+    tagline:
+      'I’ve built everything from inventory applications to interfaces that display vital signs in real time. I specialize in Angular and TypeScript and have also worked with React and Svelte.',
+    experience: '6+ years of software development experience.',
     caseStudy: 'View case study: Svelte forms',
     linkedin: 'LinkedIn',
     github: 'GitHub',
@@ -12,7 +14,9 @@ export const HERO_TRANSLATIONS = {
   },
   es: {
     role: 'Ingeniera frontend sénior',
-    tagline: 'Desarrollé dashboards con Angular y TypeScript para visualizar datos y procesos operativos del sector eléctrico.',
+    tagline:
+      'He desarrollado desde aplicaciones de inventario hasta interfaces que muestran signos vitales en tiempo real. Me especializo en Angular y TypeScript y también he trabajado con React y Svelte.',
+    experience: 'Más de 6 años desarrollando software.',
     caseStudy: 'Ver caso de estudio: formularios en Svelte',
     linkedin: 'LinkedIn',
     github: 'GitHub',
