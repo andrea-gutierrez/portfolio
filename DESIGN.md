@@ -9,6 +9,7 @@ colors:
   mint-hover: "#c9eedb"
   slate-divider: "#425768"
   deep-teal-glow: "#223b47"
+  mist-blue: "#bed6e4"
   rich-mint: "#9ccfb5"
   botanical-green: "#245844"
   deep-green: "#183d30"
@@ -31,6 +32,12 @@ typography:
     fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "clamp(1.45rem, 3.2vw, 2.8rem)"
     fontWeight: 580
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
+  section-heading:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)"
+    fontWeight: 750
     lineHeight: 1.2
     letterSpacing: "-0.025em"
   title:
@@ -105,6 +112,7 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 | `--color-focus` | Botanical mint | Botanical green |
 | `--color-selection-background` / `--color-selection-text` | Botanical mint / ink navy | Botanical mint / ink navy |
 | `--color-divider` / `--color-control-border` | Slate / slate | Light sage gray / sage gray |
+| `--color-section-marker` | Mist blue | Deep teal |
 | `--color-hero-glow` | Deep teal | Pale sage |
 
 **The Mint Is Signal Rule.** Reserve mint for interactive emphasis. Use action roles for filled links or buttons, accent roles for links and active controls on the canvas, and the shared outline for keyboard focus. Use the divider for decorative separation and the control border where an outline identifies a control.
@@ -120,7 +128,8 @@ The palette is ink navy and botanical mint, balanced by warm ivory and cool blue
 ### Hierarchy
 - **Display** (750, clamp(2.5rem, 7vw, 6rem), line-height 1.03, letter-spacing -0.04em): The owner's name is the main visual anchor.
 - **Introduction** (550, clamp(1.2rem, 2.2vw, 1.7rem), line-height 1.35): The greeting sits above the name in a quieter blue-gray voice.
-- **Headline** (580, clamp(1.45rem, 3.2vw, 2.8rem), line-height 1.2, letter-spacing -0.025em): The professional role and the highlights heading share this scale.
+- **Headline** (580, clamp(1.45rem, 3.2vw, 2.8rem), line-height 1.2, letter-spacing -0.025em): The professional role uses this scale.
+- **Section heading** (750, clamp(1.75rem, 3.5vw, 2.75rem), line-height 1.2, letter-spacing -0.025em): Each main section begins with a heading in the primary text color and a short decorative rule above it.
 - **Title** (650, clamp(1.125rem, 2vw, 1.375rem)): The hero tagline and each highlight title use this scale.
 - **Body** (400, 1rem, line-height 1.7, max-width 64ch): The biography remains a readable measure beside the primary action.
 - **Label** (700, 0.875rem): Language abbreviations are compact and clearly interactive.

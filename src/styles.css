@@ -19,6 +19,7 @@
   --palette-muted-blue-gray: #c1cdd7;
   --palette-slate: #425768;
   --palette-deep-teal: #223b47;
+  --palette-mist-blue: #bed6e4;
   --palette-botanical-mint: #b3e0c8;
   --palette-pale-mint: #c9eedb;
   --palette-rich-mint: #9ccfb5;
@@ -42,6 +43,7 @@
   --color-selection-background: var(--palette-botanical-mint);
   --color-selection-text: var(--palette-ink-navy);
   --color-divider: light-dark(var(--palette-light-sage-gray), var(--palette-slate));
+  --color-section-marker: light-dark(var(--palette-deep-teal), var(--palette-mist-blue));
   --color-control-border: light-dark(var(--palette-sage-gray), var(--palette-slate));
   --color-hero-glow: light-dark(var(--palette-pale-sage), var(--palette-deep-teal));
 
@@ -80,11 +82,19 @@ body {
 }
 
 .section-heading {
-  font-size: var(--font-headline-size);
-  font-weight: var(--font-headline-weight);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 750;
   line-height: var(--font-headline-leading);
   letter-spacing: var(--font-headline-tracking);
   text-wrap: balance;
+}
+
+.section-heading::before {
+  content: '';
+  display: block;
+  inline-size: 2.25rem;
+  margin-block-end: 0.625rem;
+  border-block-start: 2px solid var(--color-section-marker);
 }
 
 :where(a, button):focus-visible,
