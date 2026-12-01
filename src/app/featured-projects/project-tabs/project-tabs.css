@@ -1,0 +1,31 @@
+.project-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.project-tabs__tab {
+  padding-inline: 0.75rem;
+  min-block-size: var(--size-touch-target);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: var(--font-title-weight);
+  cursor: pointer;
+}
+
+.project-tabs__tab[aria-selected='true'] {
+  color: var(--color-accent);
+  border-block-end-color: currentColor;
+}
+
+.project-tabs__panel {
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.project-tabs__panel:focus-visible {
+  outline: var(--focus-outline);
+}

@@ -17,7 +17,12 @@
     [projectsLink]="projectsLink()"
     [sectionNavigationInfo]="focusSectionInfo"
   />
-  <app-featured-projects #portfolioSection id="featured-projects" [language]="language()" />
+  <app-featured-projects
+    #portfolioSection
+    id="featured-projects"
+    [language]="language()"
+    [caseStudyNavigation]="caseStudyNavigation()"
+  />
   <app-professional-experience
     #portfolioSection
     id="professional-experience"

@@ -1,0 +1,35 @@
+<div class="project-tabs__list" role="tablist" [attr.aria-labelledby]="labelledBy()">
+  @for (tab of tabs(); track tab.id; let index = $index) {
+    @let isSelected = selectedIndex() === index;
+    <button
+      #tabButton
+      class="project-tabs__tab"
+      type="button"
+      role="tab"
+      [id]="tab.id + '-tab'"
+      [attr.aria-selected]="isSelected"
+      [attr.aria-controls]="tab.id + '-panel'"
+      [tabIndex]="isSelected ? 0 : -1"
+      (click)="selectedIndex.set(index)"
+      (keydown)="moveTabFocus($event, index)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>
+
+@for (tab of tabs(); track tab.id; let index = $index) {
+  <div
+    class="project-tabs__panel"
+    role="tabpanel"
+    tabindex="0"
+    [id]="tab.id + '-panel'"
+    [attr.aria-labelledby]="tab.id + '-tab'"
+    [hidden]="selectedIndex() !== index"
+  >
+    <ng-container
+      [ngTemplateOutlet]="panelTemplate()"
+      [ngTemplateOutletContext]="{ $implicit: index }"
+    />
+  </div>
+}

@@ -33,6 +33,8 @@
   --color-background: light-dark(var(--palette-warm-ivory), var(--palette-ink-navy));
   --color-text: light-dark(var(--palette-ink-navy), var(--palette-warm-ivory));
   --color-text-muted: light-dark(var(--palette-slate), var(--palette-muted-blue-gray));
+  --color-heading: light-dark(var(--palette-ink-navy), var(--palette-pale-mint));
+  --color-subheading: light-dark(var(--palette-ink-navy), var(--palette-mist-blue));
   --color-accent: light-dark(var(--palette-botanical-green), var(--palette-botanical-mint));
   --color-accent-hover: light-dark(var(--palette-deep-green), var(--palette-pale-mint));
   --color-action-background: var(--palette-botanical-mint);
@@ -82,6 +84,7 @@ body {
 }
 
 .section-heading {
+  color: var(--color-heading);
   font-size: clamp(1.75rem, 3.5vw, 2.75rem);
   font-weight: 750;
   line-height: var(--font-headline-leading);

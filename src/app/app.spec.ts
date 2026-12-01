@@ -300,7 +300,8 @@ describe('App', () => {
     const heading = page.querySelector(`h3[id="${fragment}"]`);
     expect(heading).not.toBeNull();
     expect(scrollToAnchor).toHaveBeenLastCalledWith(fragment);
-    const details = heading?.closest('article')?.querySelector('details');
-    if (details) expect(details.open).toBe(fragment === 'featured-project-svelte-forms-title');
+    if (section.endsWith('/featured-projects')) {
+      expect(heading?.closest<HTMLElement>('[role="tabpanel"]')?.hidden).toBe(false);
+    }
   });
 });

@@ -27,18 +27,21 @@ interface FeaturedProjectDetail {
 
 interface FeaturedProjectTranslation {
   readonly title: string;
-  readonly status: string;
+  readonly tabLabel: string;
   readonly role: string;
+  readonly contribution: string;
   readonly overview: string;
   readonly details: readonly FeaturedProjectDetail[];
 }
 
+type FeaturedProjectStatus = 'production' | 'prototype' | 'in-development';
+
 interface FeaturedProject {
   readonly id: string;
   readonly team: string;
+  readonly status: FeaturedProjectStatus;
   readonly technologies?: readonly string[];
   readonly images?: readonly FeaturedProjectImage[];
-  readonly showsImageDataFlow?: boolean;
   readonly translations: Record<Language, FeaturedProjectTranslation>;
 }
 
@@ -48,13 +51,15 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
     id: SVELTE_FORMS_PROJECT_ID,
     team: 'SoftwareOne Global',
+    status: 'production',
     translations: {
       en: {
         title: 'How I unified forms in a Svelte application',
-        status: 'Production application',
+        tabLabel: 'Svelte',
         role: 'Software Engineer',
+        contribution: 'I unified form presentation and validation with reusable components.',
         overview:
-          'Different parts of the application copied form code and implemented the same validation rules in different ways. I built reusable components to make fields look consistent and give forms a shared set of validation rules.',
+          'Different parts of the application duplicated form code and applied the same validation rules differently.',
         details: [
           {
             title: 'Shared form design and validation',
@@ -72,10 +77,12 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
       es: {
         title: 'Cómo unifiqué los formularios en una aplicación Svelte',
-        status: 'Aplicación en producción',
+        tabLabel: 'Svelte',
         role: 'Ingeniera de Software',
+        contribution:
+          'Unifiqué la presentación y la validación de formularios con componentes reutilizables.',
         overview:
-          'Distintas funcionalidades copiaban código de formularios e implementaban las mismas reglas de maneras diferentes. Creé componentes reutilizables para unificar la presentación de los campos y centralizar las validaciones comunes.',
+          'Distintas funcionalidades duplicaban código de formularios y aplicaban las mismas reglas de forma diferente.',
         details: [
           {
             title: 'Presentación y validación compartidas',
@@ -96,7 +103,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
     id: 'eira',
     team: 'Dinntec',
-    showsImageDataFlow: true,
+    status: 'prototype',
     technologies: ['Flutter', 'Node.js', 'MySQL', 'C++', 'EAGLE PCB Design'],
     images: [
       {
@@ -139,10 +146,11 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     translations: {
       en: {
         title: 'EIRA · Real-Time Respiratory Monitoring',
-        status: 'Prototype',
+        tabLabel: 'EIRA',
         role: 'Team project',
+        contribution: 'I built the Flutter app that displayed sensor readings in real time.',
         overview:
-          'I built the Flutter mobile app for EIRA, a respiratory support prototype. The app displayed live sensor readings in charts.',
+          'EIRA was a respiratory support prototype that used hardware and software to monitor the device.',
         details: [
           {
             title: 'From sensors to the app',
@@ -165,10 +173,12 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
       es: {
         title: 'EIRA · Monitorización respiratoria en tiempo real',
-        status: 'Prototipo',
+        tabLabel: 'EIRA',
         role: 'Proyecto de equipo',
+        contribution:
+          'Desarrollé en Flutter la app que mostraba las lecturas de los sensores en tiempo real.',
         overview:
-          'Desarrollé la aplicación móvil en Flutter para EIRA, un prototipo de apoyo respiratorio. La app mostraba las lecturas de los sensores en gráficos en tiempo real.',
+          'EIRA era un prototipo de apoyo respiratorio que integraba hardware y software para monitorizar el equipo.',
         details: [
           {
             title: 'De los sensores a la app',
@@ -195,6 +205,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
     id: 'smart-glass',
     team: 'ColKoLabs',
+    status: 'in-development',
     technologies: [
       'Next.js',
       'React',
@@ -208,10 +219,12 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     translations: {
       en: {
         title: 'Smart Glass Construction Monitor',
-        status: 'In development',
+        tabLabel: 'Smart Glass',
         role: 'Frontend contributor',
+        contribution:
+          'I build dashboards with Next.js and TypeScript to manage connected devices and monitor readings, and integrate them with backend services.',
         overview:
-          'I build dashboards with Next.js and TypeScript to manage connected devices and monitor readings. I connect the dashboards to backend services for an IoT platform designed to automate measurement capture and bring construction site data together.',
+          'The IoT platform aims to automate measurement capture and centralize construction site data.',
         details: [
           {
             title: 'How readings are captured',
@@ -221,10 +234,12 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
       es: {
         title: 'Smart Glass Construction Monitor',
-        status: 'En desarrollo',
+        tabLabel: 'Smart Glass',
         role: 'Colaboradora frontend',
+        contribution:
+          'Desarrollo paneles con Next.js y TypeScript para gestionar dispositivos conectados y consultar mediciones, y los integro con servicios del backend.',
         overview:
-          'Desarrollo paneles con Next.js y TypeScript para gestionar dispositivos conectados y consultar mediciones. Conecto los paneles con los servicios del backend de una plataforma IoT diseñada para automatizar la captura de mediciones y centralizar los datos de obra.',
+          'La plataforma IoT busca automatizar la captura de mediciones y centralizar los datos de obra.',
         details: [
           {
             title: 'Cómo se obtienen las mediciones',
@@ -239,12 +254,29 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
 export const FEATURED_PROJECTS_TRANSLATIONS = {
   en: {
     title: 'Featured projects',
+    contributionTitle: 'My contribution',
+    overviewTitle: 'Project context',
     technologiesTitle: 'Technologies',
-    caseStudyLabel: 'View case study',
+    statuses: {
+      production: 'Production application',
+      prototype: 'Prototype',
+      'in-development': 'In development',
+    },
   },
   es: {
     title: 'Proyectos destacados',
+    contributionTitle: 'Mi aportación',
+    overviewTitle: 'Contexto del proyecto',
     technologiesTitle: 'Tecnologías',
-    caseStudyLabel: 'Ver caso de estudio',
+    statuses: {
+      production: 'Aplicación en producción',
+      prototype: 'Prototipo',
+      'in-development': 'En desarrollo',
+    },
   },
-} satisfies Record<Language, Record<'title' | 'technologiesTitle' | 'caseStudyLabel', string>>;
+} satisfies Record<
+  Language,
+  Record<'title' | 'contributionTitle' | 'overviewTitle' | 'technologiesTitle', string> & {
+    statuses: Record<FeaturedProjectStatus, string>;
+  }
+>;

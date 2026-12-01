@@ -12,10 +12,9 @@
   margin-block: 0;
 }
 
-.technical-expertise__heading,
 .technical-expertise__specialization-title,
 .technical-expertise__category-title {
-  color: var(--color-text);
+  color: var(--color-subheading);
 }
 
 .technical-expertise__heading {

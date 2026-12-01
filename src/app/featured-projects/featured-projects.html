@@ -1,88 +1,72 @@
-<h2 class="projects__heading section-heading" id="featured-projects-title">{{ content().title }}</h2>
+<h2 class="projects__heading section-heading" id="featured-projects-title">
+  {{ content().title }}
+</h2>
 
-@for (project of projects; track project.id) {
-  @let translation = project.translations[language()];
-  @let headingId = 'featured-project-' + project.id + '-title';
-  @let caseStudyLabelId = 'featured-project-' + project.id + '-case-study-label';
-  <article class="projects__article" [attr.aria-labelledby]="headingId">
-    <header>
-      <h3 class="projects__title" [id]="headingId">{{ translation.title }}</h3>
-      <p class="projects__meta">
-        <span>
-          <strong class="projects__emphasis">{{ project.team }}</strong> · {{ translation.role }}
-        </span>
-        <span>{{ translation.status }}</span>
-      </p>
-    </header>
+<app-project-tabs
+  class="projects__content"
+  labelledBy="featured-projects-title"
+  [tabs]="tabs()"
+  [panelTemplate]="projectPanel"
+  [(selectedIndex)]="selectedProjectIndex"
+/>
 
+<ng-template #projectPanel let-index>
+  @let project = projectPanels()[index];
+  @let translation = project.translation;
+  <header>
+    <h3 class="projects__title" [id]="project.headingId">{{ translation.title }}</h3>
+    <p class="projects__meta">
+      <span>
+        <strong class="projects__emphasis">{{ project.team }}</strong> · {{ translation.role }}
+      </span>
+      <span class="projects__status" [attr.data-status]="project.status">
+        {{ content().statuses[project.status] }}
+      </span>
+    </p>
+  </header>
+
+  <section class="projects__summary">
+    <h4 class="projects__subtitle">{{ content().contributionTitle }}</h4>
+    <p class="projects__contribution">{{ translation.contribution }}</p>
+  </section>
+  <section class="projects__summary">
+    <h4 class="projects__subtitle">{{ content().overviewTitle }}</h4>
     <p class="projects__overview">{{ translation.overview }}</p>
-
-    @if (project.images?.length) {
-      <div
-        class="projects__gallery"
-        [class.projects__gallery--data-flow]="
-          project.showsImageDataFlow && project.images.length === 2
-        "
-      >
-        @for (image of project.images; track image.src) {
-          @let imageText = image.translations[language()];
-          <figure
-            class="projects__figure"
-            [class.projects__figure--portrait]="image.height > image.width"
-          >
-            <img
-              class="projects__image"
-              [ngSrc]="image.src"
-              [width]="image.width"
-              [height]="image.height"
-              [alt]="imageText.alt"
-            />
-            <figcaption class="projects__caption">
-              <strong class="projects__emphasis">{{ imageText.title }}</strong>
-              {{ imageText.caption }}
-            </figcaption>
-          </figure>
-        }
-      </div>
-    }
-
-    <details class="projects__details">
-      <summary class="projects__toggle" [attr.aria-labelledby]="caseStudyLabelId + ' ' + headingId">
-        <span [id]="caseStudyLabelId">{{ content().caseStudyLabel }}</span>
-      </summary>
-      @for (detail of translation.details; track detail.title) {
-        <section class="projects__detail">
-          <h4 class="projects__subtitle">{{ detail.title }}</h4>
-          <p class="projects__detail-text">{{ detail.text }}</p>
-          @if (detail.steps?.length) {
-            <ol class="projects__list projects__list--steps" role="list">
-              @for (step of detail.steps; track step) {
-                <li>
-                  @if (!$first) {
-                    <span class="projects__step-arrow" aria-hidden="true">→</span>
-                  }
-                  {{ step }}
-                </li>
+  </section>
+  @if (project.slides?.length) {
+    <app-image-slider class="projects__slider" [slides]="project.slides" [language]="language()" />
+  }
+  @for (detail of translation.details; track detail.title) {
+    <section class="projects__detail">
+      <h4 class="projects__subtitle">{{ detail.title }}</h4>
+      <p class="projects__detail-text">{{ detail.text }}</p>
+      @if (detail.steps?.length) {
+        <ol class="projects__list projects__list--steps" role="list">
+          @for (step of detail.steps; track step) {
+            <li>
+              @if (!$first) {
+                <span class="projects__step-arrow" aria-hidden="true">→</span>
               }
-            </ol>
+              {{ step }}
+            </li>
           }
-          @if (detail.link; as link) {
-            <p class="projects__detail-text">
-              <a class="projects__detail-link" [href]="link.href">{{ link.label }}</a>
-            </p>
-          }
-        </section>
+        </ol>
       }
-      @if (project.technologies?.length) {
-        <section class="projects__technologies">
-          <h4 class="projects__subtitle">{{ content().technologiesTitle }}</h4>
-          <ul class="projects__list" role="list">
-            @for (technology of project.technologies; track technology) {
-              <li>{{ technology }}</li>
-            }
-          </ul>
-        </section>
+      @if (detail.link; as link) {
+        <p class="projects__detail-text">
+          <a class="projects__detail-link" [href]="link.href">{{ link.label }}</a>
+        </p>
       }
-    </details>
-  </article>
-}
+    </section>
+  }
+  @if (project.technologies?.length) {
+    <section class="projects__technologies">
+      <h4 class="projects__subtitle">{{ content().technologiesTitle }}</h4>
+      <ul class="projects__list" role="list">
+        @for (technology of project.technologies; track technology) {
+          <li>{{ technology }}</li>
+        }
+      </ul>
+    </section>
+  }
+</ng-template>

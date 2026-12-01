@@ -20,7 +20,6 @@ import { Education } from '../education/education';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
-import { SVELTE_FORMS_TITLE_ID } from '../portfolio-profile';
 import { ProfessionalExperience } from '../professional-experience/professional-experience';
 import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
 
@@ -61,6 +60,12 @@ export class PortfolioLayout {
       })),
     ),
   );
+  protected readonly caseStudyNavigation = computed(() => {
+    const navigation = this.navigation();
+    return navigation?.section === 'featured-projects' && navigation.fragment
+      ? navigation
+      : undefined;
+  });
   private lastScrollPosition = 0;
 
   private readonly segments = toSignal(this.route.url, { requireSync: true });
@@ -132,9 +137,6 @@ export class PortfolioLayout {
     const viewport = this.document.defaultView;
     const target = fragment ? this.document.getElementById(fragment) : null;
     if (target?.matches('h3') && this.document.getElementById(section)?.contains(target)) {
-      if (target.id === SVELTE_FORMS_TITLE_ID) {
-        target.closest('article')?.querySelector('details')?.setAttribute('open', '');
-      }
       target.setAttribute('tabindex', '-1');
       this.viewportScroller.scrollToAnchor(target.id);
       if (moveFocus) target.focus({ preventScroll: true });

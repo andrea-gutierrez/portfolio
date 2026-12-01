@@ -116,16 +116,18 @@ describe('Hero', () => {
     const primaryLink = page.querySelector<HTMLAnchorElement>('app-hero .hero__link--primary');
     const fragment = 'featured-project-svelte-forms-title';
     const caseHeading = page.querySelector('#' + fragment);
-    const disclosure = caseHeading?.closest('article')?.querySelector('details');
+    const panel = caseHeading?.closest<HTMLElement>('[role="tabpanel"]');
     const destination = projects + '?source=portfolio#' + fragment;
 
-    expect(disclosure?.open).toBe(false);
+    page.querySelector<HTMLButtonElement>('#featured-project-eira-tab')!.click();
+    await fixture.whenStable();
+    expect(panel?.hidden).toBe(true);
     expect(primaryLink?.getAttribute('href')).toBe(destination);
     primaryLink?.click();
     await fixture.whenStable();
 
     expect(TestBed.inject(Location).path(true)).toBe(destination);
-    expect(disclosure?.open).toBe(true);
+    expect(panel?.hidden).toBe(false);
     expect(scrollToAnchor).toHaveBeenCalledExactlyOnceWith(fragment);
     expect(document.activeElement).toBe(caseHeading);
   });

@@ -1,0 +1,58 @@
+@if (activeSlide(); as activeSlide) {
+  @if (slideCount() > 1) {
+    <div class="image-slider__controls">
+      <button
+        class="image-slider__button"
+        type="button"
+        [attr.aria-label]="labels().previous"
+        (click)="changeSlide(-1)"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M19 12H5M12 5l-7 7 7 7"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <span class="image-slider__position">{{ activeIndex() + 1 }} / {{ slideCount() }}</span>
+      <button
+        class="image-slider__button"
+        type="button"
+        [attr.aria-label]="labels().next"
+        (click)="changeSlide(1)"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M5 12h14M12 5l7 7-7 7"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  }
+  <figure class="image-slider__figure">
+    <div class="image-slider__stage">
+      @for (slide of slides(); track slide.src; let index = $index) {
+        @if (index === activeIndex()) {
+          <img
+            class="image-slider__image"
+            [ngSrc]="slide.src"
+            [width]="slide.width"
+            [height]="slide.height"
+            [alt]="slide.alt"
+          />
+        }
+      }
+    </div>
+    <figcaption class="image-slider__description" aria-live="polite" aria-atomic="true">
+      <strong class="image-slider__title">{{ activeSlide.title }}</strong>
+      {{ activeSlide.caption }}
+    </figcaption>
+  </figure>
+}

@@ -1,24 +1,52 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { App } from '../app';
-import { routes } from '../app.routes';
+import { FeaturedProjects } from './featured-projects';
 
 describe('FeaturedProjects', () => {
-  it('renders the featured project and follows the portfolio language selector', async () => {
-    TestBed.configureTestingModule({ imports: [App], providers: [provideRouter(routes)] });
-    const fixture = TestBed.createComponent(App);
+  it('defaults to Svelte and supplies the EIRA slider and status to the linked project panel', () => {
+    const fixture = TestBed.createComponent(FeaturedProjects);
+    fixture.componentRef.setInput('language', 'en');
     fixture.detectChanges();
-    await TestBed.inject(Router).navigateByUrl('/es');
-    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    const visiblePanel = () => page.querySelector('[role="tabpanel"]:not([hidden])');
+    expect(visiblePanel()?.querySelector('h3')?.id).toBe('featured-project-svelte-forms-title');
+    expect(visiblePanel()?.textContent).toContain('Gradual rollout');
+    expect(visiblePanel()?.querySelector('app-image-slider')).toBeNull();
+
+    fixture.componentRef.setInput('caseStudyNavigation', {
+      fragment: 'featured-project-eira-title',
+    });
+    fixture.detectChanges();
+    const panel = visiblePanel();
+    expect(panel?.querySelector('h3')?.id).toBe('featured-project-eira-title');
+    expect(panel?.querySelector('.projects__meta > .projects__status')?.textContent?.trim()).toBe(
+      'Prototype',
+    );
+    expect(panel?.querySelector('app-image-slider img')?.getAttribute('src')).toBe(
+      '/featured-projects/eira-mobile-app.jpg',
+    );
+    expect(panel?.querySelector('app-image-slider')?.previousElementSibling?.textContent).toContain(
+      'Project context',
+    );
+    const next = panel?.querySelector<HTMLButtonElement>('app-image-slider button:last-of-type');
+    next?.click();
+    fixture.detectChanges();
+    expect(panel?.querySelector('app-image-slider img')?.getAttribute('src')).toBe(
+      '/featured-projects/eira-prototype.webp',
+    );
+  });
+
+  it('renders localized project content and preserves the selected project on language change', () => {
+    const fixture = TestBed.createComponent(FeaturedProjects);
+    fixture.componentRef.setInput('language', 'es');
+    fixture.detectChanges();
     const page: HTMLElement = fixture.nativeElement;
 
-    const spanishSection = page.querySelector(
-      'main [role="region"][aria-labelledby="featured-projects-title"]',
-    );
-    expect(spanishSection?.querySelector('h2')?.textContent).toBe('Proyectos destacados');
+    const spanishSection = page;
+    expect(spanishSection?.querySelector('h2')?.textContent?.trim()).toBe('Proyectos destacados');
     expect(
-      Array.from(spanishSection?.querySelectorAll('article h3') ?? [], ({ textContent }) =>
-        textContent.trim(),
+      Array.from(
+        spanishSection?.querySelectorAll('[role="tabpanel"] h3') ?? [],
+        ({ textContent }) => textContent.trim(),
       ),
     ).toEqual([
       'Cómo unifiqué los formularios en una aplicación Svelte',
@@ -26,72 +54,65 @@ describe('FeaturedProjects', () => {
       'Smart Glass Construction Monitor',
     ]);
     const [svelteForms, eira, smartGlass] = Array.from(
-      spanishSection?.querySelectorAll('article') ?? [],
+      spanishSection?.querySelectorAll('[role="tabpanel"]') ?? [],
     );
+    for (const panel of [svelteForms, eira, smartGlass]) {
+      expect(
+        Array.from(panel.querySelectorAll('h4'), (heading) => heading.textContent.trim()).slice(
+          0,
+          2,
+        ),
+      ).toEqual(['Mi aportación', 'Contexto del proyecto']);
+    }
+    expect(
+      [svelteForms, eira, smartGlass].map((article) =>
+        article.querySelector('.projects__status')?.textContent?.trim(),
+      ),
+    ).toEqual(['Aplicación en producción', 'Prototipo', 'En desarrollo']);
+    expect(
+      [svelteForms, eira, smartGlass].map((article) =>
+        article.querySelector('.projects__contribution')?.textContent?.trim(),
+      ),
+    ).toEqual([
+      'Unifiqué la presentación y la validación de formularios con componentes reutilizables.',
+      'Desarrollé en Flutter la app que mostraba las lecturas de los sensores en tiempo real.',
+      'Desarrollo paneles con Next.js y TypeScript para gestionar dispositivos conectados y consultar mediciones, y los integro con servicios del backend.',
+    ]);
     expect(svelteForms?.textContent).toContain('SoftwareOne Global');
     expect(svelteForms?.querySelector('p.projects__overview')?.textContent).toContain(
-      'validaciones comunes',
+      'aplicaban las mismas reglas de forma diferente',
     );
-    const svelteCase = svelteForms?.querySelector<HTMLDetailsElement>('details');
-    expect(svelteCase?.open).toBe(false);
-    svelteCase?.querySelector('summary')?.click();
-    expect(svelteCase?.open).toBe(true);
-    expect(svelteCase?.textContent).toContain('Migración gradual');
+    expect(svelteForms?.textContent).toContain('Migración gradual');
     expect(
       Array.from(eira?.querySelectorAll('figure img') ?? [], (image) => image.getAttribute('src')),
-    ).toEqual(['/featured-projects/eira-mobile-app.jpg', '/featured-projects/eira-prototype.webp']);
+    ).toEqual(['/featured-projects/eira-mobile-app.jpg']);
     expect(eira?.querySelector('figure figcaption')?.textContent).toContain('presión');
     expect(eira?.querySelector('.projects__overview')?.textContent).toContain(
-      'Desarrollé la aplicación móvil en Flutter',
+      'EIRA era un prototipo de apoyo respiratorio',
     );
     expect(smartGlass?.querySelector('.projects__overview')?.textContent).toContain(
-      'Desarrollo paneles con Next.js y TypeScript',
+      'automatizar la captura de mediciones y centralizar los datos de obra',
     );
-    expect(smartGlass?.querySelector('.projects__overview')?.textContent).toContain(
-      'Conecto los paneles con los servicios del backend',
-    );
-    const caseStudy = eira?.querySelector<HTMLDetailsElement>('details');
-    const caseStudyToggle = caseStudy?.querySelector('summary');
-    expect(caseStudyToggle?.textContent?.trim()).toBe('Ver caso de estudio');
-    expect(caseStudy?.open).toBe(false);
-    expect(eira?.querySelector('.projects__technologies')?.closest('details')).toBe(caseStudy);
-    caseStudyToggle?.click();
-    expect(caseStudy?.open).toBe(true);
-    expect(caseStudy?.textContent).toContain('Sensores del equipo');
-    expect(caseStudy?.textContent).toContain('Ingeniería al servicio de las personas');
-    expect(caseStudy?.textContent).toContain('COVID-19');
-    expect(caseStudy?.textContent).not.toContain('Club Rotario');
-    const smartGlassCase = smartGlass?.querySelector<HTMLDetailsElement>('details');
-    expect(smartGlassCase?.open).toBe(false);
-    expect(smartGlass?.querySelector('.projects__technologies')?.closest('details')).toBe(
-      smartGlassCase,
-    );
-    smartGlassCase?.querySelector('summary')?.click();
-    expect(smartGlassCase?.open).toBe(true);
-    expect(smartGlassCase?.textContent).toContain('Raspberry Pi');
-
-    const articleLabels = [eira, smartGlass].map((article) => {
-      const heading = article?.querySelector('h3');
-      expect(article?.getAttribute('aria-labelledby')).toBe(heading?.id);
-      const labels = article?.querySelector('summary')?.getAttribute('aria-labelledby')?.split(' ');
-      return labels?.map((id) => page.querySelector(`#${id}`)?.textContent?.trim()).join(' ');
-    });
-    expect(articleLabels).toEqual([
-      'Ver caso de estudio EIRA · Monitorización respiratoria en tiempo real',
-      'Ver caso de estudio Smart Glass Construction Monitor',
-    ]);
+    expect(eira?.textContent).toContain('Sensores del equipo');
+    expect(eira?.textContent).toContain('Ingeniería al servicio de las personas');
+    expect(eira?.textContent).toContain('COVID-19');
+    expect(eira?.textContent).not.toContain('Club Rotario');
+    expect(smartGlass?.textContent).toContain('Raspberry Pi');
     expect(spanishSection?.textContent).toContain('En desarrollo');
     expect(spanishSection?.textContent).toContain('Colaboradora frontend');
     expect(spanishSection?.textContent).toContain('Raspberry Pi');
 
-    page.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
-    await fixture.whenStable();
+    page.querySelector<HTMLButtonElement>('#featured-project-smart-glass-tab')!.click();
+    fixture.detectChanges();
+    fixture.componentRef.setInput('language', 'en');
+    fixture.detectChanges();
 
-    const englishSection = page.querySelector('main [aria-labelledby="featured-projects-title"]');
-    expect(englishSection?.querySelector('h2')?.textContent).toBe('Featured projects');
+    const englishSection = page;
+    expect(englishSection?.querySelector('h2')?.textContent?.trim()).toBe('Featured projects');
     expect(
-      Array.from(englishSection?.querySelectorAll('article h3') ?? [], ({ textContent }) =>
-        textContent.trim(),
+      Array.from(
+        englishSection?.querySelectorAll('[role="tabpanel"] h3') ?? [],
+        ({ textContent }) => textContent.trim(),
       ),
     ).toEqual([
       'How I unified forms in a Svelte application',
@@ -99,36 +120,49 @@ describe('FeaturedProjects', () => {
       'Smart Glass Construction Monitor',
     ]);
     const [englishSvelteForms, englishEira, englishSmartGlass] = Array.from(
-      englishSection?.querySelectorAll('article') ?? [],
+      englishSection?.querySelectorAll<HTMLElement>('[role="tabpanel"]') ?? [],
     );
+    for (const panel of [englishSvelteForms, englishEira, englishSmartGlass]) {
+      expect(
+        Array.from(panel.querySelectorAll('h4'), (heading) => heading.textContent.trim()).slice(
+          0,
+          2,
+        ),
+      ).toEqual(['My contribution', 'Project context']);
+    }
+    expect(englishSmartGlass?.hidden).toBe(false);
+    expect(
+      [englishSvelteForms, englishEira, englishSmartGlass].map((article) =>
+        article.querySelector('.projects__status')?.textContent?.trim(),
+      ),
+    ).toEqual(['Production application', 'Prototype', 'In development']);
+    expect(
+      [englishSvelteForms, englishEira, englishSmartGlass].map((article) =>
+        article.querySelector('.projects__contribution')?.textContent?.trim(),
+      ),
+    ).toEqual([
+      'I unified form presentation and validation with reusable components.',
+      'I built the Flutter app that displayed sensor readings in real time.',
+      'I build dashboards with Next.js and TypeScript to manage connected devices and monitor readings, and integrate them with backend services.',
+    ]);
     expect(englishEira?.querySelector('.projects__overview')?.textContent).toContain(
-      'I built the Flutter mobile app',
+      'EIRA was a respiratory support prototype',
     );
     expect(englishSmartGlass?.querySelector('.projects__overview')?.textContent).toContain(
-      'I build dashboards with Next.js and TypeScript',
+      'automate measurement capture and centralize construction site data',
     );
-    expect(englishSmartGlass?.querySelector('.projects__overview')?.textContent).toContain(
-      'I connect the dashboards to backend services',
-    );
-    expect(englishSvelteForms?.querySelector('details')?.textContent).toContain('Gradual rollout');
-    expect(englishEira?.querySelector('summary')?.textContent?.trim()).toBe(
-      'View case study',
-    );
-    expect(englishEira?.querySelector('details')?.textContent).toContain(
-      'Device sensors',
-    );
-    expect(englishSection?.querySelector('article figure figcaption')?.textContent).toContain(
-      'pressure',
-    );
-    expect(englishEira?.querySelector('details')?.textContent).toContain(
-      'Engineering to help people',
-    );
+    expect(englishSvelteForms?.textContent).toContain('Gradual rollout');
+    expect(englishEira?.textContent).toContain('Device sensors');
+    expect(englishEira?.querySelector('figure figcaption')?.textContent).toContain('pressure');
+    expect(englishEira?.textContent).toContain('Engineering to help people');
     expect(englishSection?.textContent).toContain('In development');
     expect(englishSection?.textContent).toContain('Frontend contributor');
     expect(englishSection?.textContent).toContain('ColKoLabs');
     expect(
-      Array.from(englishSection?.querySelectorAll('article') ?? [], (article) =>
-        Array.from(article.querySelectorAll('details ul li'), (item) => item.textContent?.trim()),
+      Array.from(englishSection?.querySelectorAll('[role="tabpanel"]') ?? [], (panel) =>
+        Array.from(panel.querySelectorAll('.projects__technologies li'), (item) =>
+          item.textContent?.trim(),
+        ),
       ),
     ).toEqual([
       [],
