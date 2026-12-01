@@ -9,7 +9,7 @@
       class="experience__entry"
       [class.experience__entry--featured]="entry.id === 'softwareone'"
     >
-      <h3 class="experience__company">{{ entry.company }}</h3>
+      <h3 class="experience__company" [id]="'experience-' + entry.id">{{ entry.company }}</h3>
       <p class="experience__dates">
         <time [attr.datetime]="entry.start">{{ entry.startLabel }}</time>
         –

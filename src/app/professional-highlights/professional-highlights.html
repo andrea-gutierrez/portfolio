@@ -1,11 +1,29 @@
-<section class="professional-highlights" aria-labelledby="highlights-title">
-  <h2 id="highlights-title" class="professional-highlights__heading section-heading">{{ content().title }}</h2>
-  <ul class="professional-highlights__list" role="list">
-    @for (highlight of content().highlights; track $index) {
-      <li class="professional-highlights__item">
-        <h3 class="professional-highlights__item-title">{{ highlight.title }}</h3>
-        <p class="professional-highlights__detail">{{ highlight.detail }}</p>
-      </li>
-    }
-  </ul>
-</section>
+<h2 id="highlights-title" class="professional-highlights__heading section-heading">{{ content().title }}</h2>
+<ul class="professional-highlights__list" role="list">
+  <li class="professional-highlights__item">
+    <h3 class="professional-highlights__item-title">{{ content().softwareOne.title }}</h3>
+    <p class="professional-highlights__detail">{{ content().softwareOne.detail }}</p>
+    <a
+      class="professional-highlights__link professional-highlights__link--primary"
+      [routerLink]="experienceLink()"
+      fragment="experience-softwareone"
+      [info]="sectionNavigationInfo()"
+      queryParamsHandling="preserve"
+    >
+      {{ content().softwareOne.action }}
+    </a>
+  </li>
+  <li class="professional-highlights__item">
+    <h3 class="professional-highlights__item-title">{{ content().eira.title }}</h3>
+    <p class="professional-highlights__detail">{{ content().eira.detail }}</p>
+    <a
+      class="professional-highlights__link professional-highlights__link--secondary"
+      [routerLink]="projectsLink()"
+      fragment="featured-project-eira-title"
+      [info]="sectionNavigationInfo()"
+      queryParamsHandling="preserve"
+    >
+      {{ content().eira.action }}
+    </a>
+  </li>
+</ul>

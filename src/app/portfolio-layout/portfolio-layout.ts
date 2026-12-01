@@ -57,6 +57,7 @@ export class PortfolioLayout {
       filter((event) => event instanceof NavigationEnd),
       map(() => ({
         section: this.routeSection(),
+        fragment: this.route.snapshot.fragment,
         info: this.router.lastSuccessfulNavigation()?.extras.info,
       })),
     ),
@@ -78,6 +79,7 @@ export class PortfolioLayout {
   );
   protected readonly focusSectionInfo = FOCUS_SECTION;
   protected readonly experienceLink = computed(() => this.sectionLink('professional-experience'));
+  protected readonly projectsLink = computed(() => this.sectionLink('featured-projects'));
   protected readonly focusHeroHeading: boolean;
 
   constructor() {
@@ -93,7 +95,11 @@ export class PortfolioLayout {
         const navigation = this.navigation();
         if (!navigation || navigation.info === PRESERVE_SCROLL) return;
 
-        this.showSection(navigation.section ?? 'hero', navigation.info === FOCUS_SECTION);
+        this.showSection(
+          navigation.section ?? 'hero',
+          navigation.info === FOCUS_SECTION,
+          navigation.fragment,
+        );
       },
     });
 
@@ -120,14 +126,25 @@ export class PortfolioLayout {
     this.focusSection(this.activeSection(), false);
   }
 
-  private showSection(section: PortfolioSection, moveFocus: boolean): void {
+  private showSection(
+    section: PortfolioSection,
+    moveFocus: boolean,
+    fragment: string | null = null,
+  ): void {
     const viewport = this.document.defaultView;
-    if (section !== 'hero') {
-      this.viewportScroller.scrollToAnchor(section);
-    } else if (viewport?.scrollY) {
-      this.viewportScroller.scrollToPosition([0, 0]);
+    const target = fragment ? this.document.getElementById(fragment) : null;
+    if (target?.matches('h3') && this.document.getElementById(section)?.contains(target)) {
+      target.setAttribute('tabindex', '-1');
+      this.viewportScroller.scrollToAnchor(target.id);
+      if (moveFocus) target.focus({ preventScroll: true });
+    } else {
+      if (section !== 'hero') {
+        this.viewportScroller.scrollToAnchor(section);
+      } else if (viewport?.scrollY) {
+        this.viewportScroller.scrollToPosition([0, 0]);
+      }
+      if (moveFocus) this.focusSection(section, true);
     }
-    if (moveFocus) this.focusSection(section, true);
     this.lastScrollPosition = viewport?.scrollY ?? 0;
   }
 
