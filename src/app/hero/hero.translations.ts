@@ -4,7 +4,7 @@ export const HERO_TRANSLATIONS = {
     tagline:
       'I’ve built everything from inventory applications to interfaces that display vital signs in real time. I specialize in Angular and TypeScript and have also worked with React and Svelte.',
     experience: '6+ years of software development experience.',
-    caseStudy: 'View case study: Svelte forms',
+    caseStudy: 'How I standardized validations across existing forms',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     email: 'Email',
@@ -17,7 +17,7 @@ export const HERO_TRANSLATIONS = {
     tagline:
       'He desarrollado desde aplicaciones de inventario hasta interfaces que muestran signos vitales en tiempo real. Me especializo en Angular y TypeScript y también he trabajado con React y Svelte.',
     experience: 'Más de 6 años desarrollando software.',
-    caseStudy: 'Ver caso de estudio: formularios en Svelte',
+    caseStudy: 'Cómo unifiqué la validación en formularios existentes',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     email: 'Correo',

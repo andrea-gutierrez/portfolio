@@ -78,7 +78,7 @@ describe('Hero', () => {
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
-      'Ver caso de estudio: formularios en Svelte',
+      'Cómo unifiqué la validación en formularios existentes',
       'LinkedIn',
       'GitHub',
       'Correo',
@@ -97,7 +97,7 @@ describe('Hero', () => {
       'Portrait of Maribel Andrea Gutierrez',
     );
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
-      'View case study: Svelte forms',
+      'How I standardized validations across existing forms',
       'LinkedIn',
       'GitHub',
       'Email',

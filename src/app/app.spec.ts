@@ -25,7 +25,7 @@ describe('App', () => {
     expect(
       hero?.querySelector('a[href="/featured-projects#featured-project-svelte-forms-title"]')
         ?.textContent?.trim(),
-    ).toBe('View case study: Svelte forms');
+    ).toBe('How I standardized validations across existing forms');
     expect(
       hero
         ?.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]')
@@ -54,7 +54,7 @@ describe('App', () => {
       page
         .querySelector('app-hero a[href="/es/featured-projects#featured-project-svelte-forms-title"]')
         ?.textContent?.trim(),
-    ).toBe('Ver caso de estudio: formularios en Svelte');
+    ).toBe('Cómo unifiqué la validación en formularios existentes');
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
