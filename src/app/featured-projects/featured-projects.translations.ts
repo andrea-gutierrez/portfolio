@@ -142,10 +142,10 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         status: 'Prototype',
         role: 'Team project',
         overview:
-          'I built the Flutter app for EIRA, a respiratory support prototype, to turn sensor readings into charts that updated in real time.',
+          'I built the Flutter mobile app for EIRA, a respiratory support prototype. The app displayed live sensor readings in charts.',
         details: [
           {
-            title: 'My contribution',
+            title: 'From sensors to the app',
             text: 'I helped integrate the hardware and software so the app could receive sensor readings. The interface showed when the device was connected and plotted how pressure changed over time.',
             steps: ['Device sensors', 'Mobile app', 'Real-time charts'],
           },
@@ -168,10 +168,10 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         status: 'Prototipo',
         role: 'Proyecto de equipo',
         overview:
-          'Desarrollé con Flutter la aplicación móvil de EIRA, un prototipo de apoyo respiratorio. La app mostraba las lecturas de sus sensores en gráficos que se actualizaban en tiempo real.',
+          'Desarrollé la aplicación móvil en Flutter para EIRA, un prototipo de apoyo respiratorio. La app mostraba las lecturas de los sensores en gráficos en tiempo real.',
         details: [
           {
-            title: 'Mi contribución',
+            title: 'De los sensores a la app',
             text: 'Participé en la integración del hardware y el software para que la aplicación recibiera las lecturas de los sensores. La interfaz indicaba si el equipo estaba conectado y mostraba cómo variaba la presión a lo largo del tiempo.',
             steps: ['Sensores del equipo', 'Aplicación móvil', 'Gráficos en tiempo real'],
           },
@@ -211,12 +211,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         status: 'In development',
         role: 'Frontend contributor',
         overview:
-          'An IoT platform designed to automate measurement capture and centralize data from construction sites.',
+          'I build dashboards with Next.js and TypeScript to manage connected devices and monitor readings. I connect the dashboards to backend services for an IoT platform designed to automate measurement capture and bring construction site data together.',
         details: [
-          {
-            title: 'Frontend contribution',
-            text: 'I build dashboards in Next.js, React, and TypeScript to manage connected devices and monitor readings. I integrate the dashboards with backend services that handle device and measurement data.',
-          },
           {
             title: 'How readings are captured',
             text: 'A Raspberry Pi captures images, YOLOv11 detects the instruments, and optical character recognition (OCR) extracts the readings.',
@@ -228,12 +224,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         status: 'En desarrollo',
         role: 'Colaboradora frontend',
         overview:
-          'Plataforma IoT diseñada para automatizar la captura de mediciones y centralizar los datos de las obras de construcción.',
+          'Desarrollo paneles con Next.js y TypeScript para gestionar dispositivos conectados y consultar mediciones. Conecto los paneles con los servicios del backend de una plataforma IoT diseñada para automatizar la captura de mediciones y centralizar los datos de obra.',
         details: [
-          {
-            title: 'Contribución frontend',
-            text: 'Desarrollo paneles con Next.js, React y TypeScript para gestionar dispositivos conectados y monitorear sus mediciones. Integro los paneles con los servicios backend que gestionan los datos de los dispositivos y sus mediciones.',
-          },
           {
             title: 'Cómo se obtienen las mediciones',
             text: 'Una Raspberry Pi captura imágenes, YOLOv11 detecta los instrumentos y el reconocimiento óptico de caracteres (OCR) extrae las lecturas.',

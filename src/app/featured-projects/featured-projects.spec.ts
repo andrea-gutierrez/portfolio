@@ -41,10 +41,20 @@ describe('FeaturedProjects', () => {
       Array.from(eira?.querySelectorAll('figure img') ?? [], (image) => image.getAttribute('src')),
     ).toEqual(['/featured-projects/eira-mobile-app.jpg', '/featured-projects/eira-prototype.webp']);
     expect(eira?.querySelector('figure figcaption')?.textContent).toContain('presión');
+    expect(eira?.querySelector('.projects__overview')?.textContent).toContain(
+      'Desarrollé la aplicación móvil en Flutter',
+    );
+    expect(smartGlass?.querySelector('.projects__overview')?.textContent).toContain(
+      'Desarrollo paneles con Next.js y TypeScript',
+    );
+    expect(smartGlass?.querySelector('.projects__overview')?.textContent).toContain(
+      'Conecto los paneles con los servicios del backend',
+    );
     const caseStudy = eira?.querySelector<HTMLDetailsElement>('details');
     const caseStudyToggle = caseStudy?.querySelector('summary');
     expect(caseStudyToggle?.textContent?.trim()).toBe('Ver caso de estudio');
     expect(caseStudy?.open).toBe(false);
+    expect(eira?.querySelector('.projects__technologies')?.closest('details')).toBe(caseStudy);
     caseStudyToggle?.click();
     expect(caseStudy?.open).toBe(true);
     expect(caseStudy?.textContent).toContain('Sensores del equipo');
@@ -53,6 +63,9 @@ describe('FeaturedProjects', () => {
     expect(caseStudy?.textContent).not.toContain('Club Rotario');
     const smartGlassCase = smartGlass?.querySelector<HTMLDetailsElement>('details');
     expect(smartGlassCase?.open).toBe(false);
+    expect(smartGlass?.querySelector('.projects__technologies')?.closest('details')).toBe(
+      smartGlassCase,
+    );
     smartGlassCase?.querySelector('summary')?.click();
     expect(smartGlassCase?.open).toBe(true);
     expect(smartGlassCase?.textContent).toContain('Raspberry Pi');
@@ -85,8 +98,17 @@ describe('FeaturedProjects', () => {
       'EIRA · Real-Time Respiratory Monitoring',
       'Smart Glass Construction Monitor',
     ]);
-    const [englishSvelteForms, englishEira] = Array.from(
+    const [englishSvelteForms, englishEira, englishSmartGlass] = Array.from(
       englishSection?.querySelectorAll('article') ?? [],
+    );
+    expect(englishEira?.querySelector('.projects__overview')?.textContent).toContain(
+      'I built the Flutter mobile app',
+    );
+    expect(englishSmartGlass?.querySelector('.projects__overview')?.textContent).toContain(
+      'I build dashboards with Next.js and TypeScript',
+    );
+    expect(englishSmartGlass?.querySelector('.projects__overview')?.textContent).toContain(
+      'I connect the dashboards to backend services',
     );
     expect(englishSvelteForms?.querySelector('details')?.textContent).toContain('Gradual rollout');
     expect(englishEira?.querySelector('summary')?.textContent?.trim()).toBe(
@@ -106,7 +128,7 @@ describe('FeaturedProjects', () => {
     expect(englishSection?.textContent).toContain('ColKoLabs');
     expect(
       Array.from(englishSection?.querySelectorAll('article') ?? [], (article) =>
-        Array.from(article.querySelectorAll('ul li'), (item) => item.textContent?.trim()),
+        Array.from(article.querySelectorAll('details ul li'), (item) => item.textContent?.trim()),
       ),
     ).toEqual([
       [],

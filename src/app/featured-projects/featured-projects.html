@@ -17,17 +17,6 @@
 
     <p class="projects__overview">{{ translation.overview }}</p>
 
-    @if (project.technologies?.length) {
-      <section class="projects__technologies">
-        <h4 class="projects__subtitle">{{ content().technologiesTitle }}</h4>
-        <ul class="projects__list" role="list">
-          @for (technology of project.technologies; track technology) {
-            <li>{{ technology }}</li>
-          }
-        </ul>
-      </section>
-    }
-
     @if (project.images?.length) {
       <div
         class="projects__gallery"
@@ -82,6 +71,16 @@
               <a class="projects__detail-link" [href]="link.href">{{ link.label }}</a>
             </p>
           }
+        </section>
+      }
+      @if (project.technologies?.length) {
+        <section class="projects__technologies">
+          <h4 class="projects__subtitle">{{ content().technologiesTitle }}</h4>
+          <ul class="projects__list" role="list">
+            @for (technology of project.technologies; track technology) {
+              <li>{{ technology }}</li>
+            }
+          </ul>
         </section>
       }
     </details>
