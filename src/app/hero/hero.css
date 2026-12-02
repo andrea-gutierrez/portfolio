@@ -150,6 +150,26 @@
   transition: background-color 160ms ease-out;
 }
 
+.hero__case-study {
+  inline-size: fit-content;
+  max-inline-size: min(100%, 29rem);
+  align-items: center;
+}
+
+.hero__case-study-copy {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+  line-height: 1.3;
+}
+
+.hero__case-study-label {
+  font-size: 0.6875rem;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
 .hero__link--primary:hover,
 .hero__link--primary:focus-visible {
   background: var(--color-action-hover);

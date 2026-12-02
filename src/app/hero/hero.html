@@ -11,13 +11,16 @@
 
       <div class="hero__actions">
         <a
-          class="hero__link hero__link--primary"
+          class="hero__link hero__link--primary hero__case-study"
           [routerLink]="projectsLink()"
           [fragment]="svelteFormsFragment"
           [info]="sectionNavigationInfo()"
           queryParamsHandling="preserve"
         >
-          {{ content().caseStudy }}
+          <span class="hero__case-study-copy">
+            <span class="hero__case-study-label">{{ content().caseStudyType }}</span>
+            <span>{{ content().caseStudy }}</span>
+          </span>
           <svg class="hero__link-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M5 12h14m-6-6 6 6-6 6"
@@ -59,6 +62,26 @@
               <path d="m3 7 9 6 9-6" />
             </svg>
             {{ content().email }}
+          </a>
+          <a
+            class="hero__link hero__link--secondary"
+            href="/cv/Maribel%20Gutierrez%20CV%20Angular.pdf"
+            download="Maribel Gutierrez CV Angular.pdf"
+          >
+            <svg
+              class="hero__link-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+              <path d="M5 17v3h14v-3" />
+            </svg>
+            {{ content().downloadCv }}
           </a>
         </div>
       </div>
