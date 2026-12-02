@@ -13,6 +13,7 @@
 <ng-template #projectPanel let-index>
   @let project = projectPanels()[index];
   @let translation = project.translation;
+  @let technologies = translation.technologies ?? project.technologies;
   <header>
     <h3 class="projects__title" [id]="project.headingId">{{ translation.title }}</h3>
     <p class="projects__meta">
@@ -26,11 +27,13 @@
   </header>
 
   <section class="projects__summary">
-    <h4 class="projects__subtitle">{{ content().contributionTitle }}</h4>
+    <h4 class="projects__subtitle">
+      {{ translation.contributionTitle ?? content().contributionTitle }}
+    </h4>
     <p class="projects__contribution">{{ translation.contribution }}</p>
   </section>
   <section class="projects__summary">
-    <h4 class="projects__subtitle">{{ content().overviewTitle }}</h4>
+    <h4 class="projects__subtitle">{{ translation.overviewTitle ?? content().overviewTitle }}</h4>
     <p class="projects__overview">{{ translation.overview }}</p>
   </section>
   @if (project.slides?.length) {
@@ -39,7 +42,16 @@
   @for (detail of translation.details; track detail.title) {
     <section class="projects__detail">
       <h4 class="projects__subtitle">{{ detail.title }}</h4>
-      <p class="projects__detail-text">{{ detail.text }}</p>
+      @if (detail.text; as text) {
+        <p class="projects__detail-text">{{ text }}</p>
+      }
+      @if (detail.items; as items) {
+        <ul class="projects__detail-text">
+          @for (item of items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
       @if (detail.steps?.length) {
         <ol class="projects__list projects__list--steps" role="list">
           @for (step of detail.steps; track step) {
@@ -59,11 +71,11 @@
       }
     </section>
   }
-  @if (project.technologies?.length) {
+  @if (technologies?.length) {
     <section class="projects__technologies">
-      <h4 class="projects__subtitle">{{ content().technologiesTitle }}</h4>
+      <h4 class="projects__subtitle">{{ translation.technologiesTitle ?? content().technologiesTitle }}</h4>
       <ul class="projects__list" role="list">
-        @for (technology of project.technologies; track technology) {
+        @for (technology of technologies; track technology) {
           <li>{{ technology }}</li>
         }
       </ul>

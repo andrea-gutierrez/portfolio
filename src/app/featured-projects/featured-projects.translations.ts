@@ -17,7 +17,8 @@ interface FeaturedProjectImage {
 
 interface FeaturedProjectDetail {
   readonly title: string;
-  readonly text: string;
+  readonly text?: string;
+  readonly items?: readonly string[];
   readonly steps?: readonly string[];
   readonly link?: {
     readonly href: string;
@@ -29,9 +30,13 @@ interface FeaturedProjectTranslation {
   readonly title: string;
   readonly tabLabel: string;
   readonly role: string;
+  readonly contributionTitle?: string;
   readonly contribution: string;
+  readonly overviewTitle?: string;
   readonly overview: string;
   readonly details: readonly FeaturedProjectDetail[];
+  readonly technologiesTitle?: string;
+  readonly technologies?: readonly string[];
 }
 
 type FeaturedProjectStatus = 'production' | 'prototype' | 'in-development';
@@ -50,53 +55,60 @@ const MIT_EMERGENCY_VENTILATOR_URL = 'https://emergency-vent.mit.edu/';
 export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
     id: SVELTE_FORMS_PROJECT_ID,
-    team: 'SoftwareOne Global',
+    team: 'SoftwareOne',
     status: 'production',
     translations: {
       en: {
-        title: 'How I unified forms in a Svelte application',
+        title: 'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
         tabLabel: 'Svelte',
         role: 'Software Engineer',
-        contribution: 'I unified form presentation and validation with reusable components.',
+        contribution:
+          'I proposed and designed a library of reusable form components and led its adoption in a production application. I got the team lead on board, trained the developers, and migrated about 8 forms without slowing releases for a frontend team of 4 to 5 people.',
+        overviewTitle: 'The problem',
         overview:
-          'Different parts of the application duplicated form code and applied the same validation rules differently.',
+          'The forms had been built by copying and pasting code, so each form effectively had its own implementation. For users, error messages, behavior, and appearance varied from screen to screen. The risk was greater for the team. Every change required a full review of all forms, and if a bug appeared in one field, there was no way to know whether it also affected others.',
         details: [
           {
-            title: 'Shared form design and validation',
-            text: 'I centralized how fields were presented and how common rules were implemented. Each form could use the rules its fields required. I added unit tests for shared validation and integration tests to verify how it worked within forms.',
+            title: 'The solution',
+            text: 'I centralized the appearance and behavior of form fields in reusable components and put common validation rules in one place, so each form uses only the rules it needs. I covered the rules with unit tests and their use in forms with integration tests. That way, a bug only needs to be fixed and tested once.',
           },
           {
-            title: 'Gradual rollout',
-            text: 'I introduced the shared components in new features and migrated existing forms as their features needed changes. This let the team adopt the components while continuing to deliver updates to the production application.',
+            title: 'The key decision: a gradual migration instead of a rewrite',
+            text: 'A full rewrite would have halted releases. My proposal to the team lead was to introduce the components in new features and migrate existing forms only when another change already required updating them. To help the team adopt the components, I ran sessions on how to use them and how to add new validation rules in one place.',
           },
           {
-            title: 'What changed',
-            text: 'Forms that adopted the components had a consistent appearance and reused tested validation rules. Common rules could be updated and tested in one place, reducing repeated implementation, maintenance, and testing work. I later took on code ownership responsibilities and reviewed code alongside the project lead.',
+            title: 'Results',
+            text: 'I migrated about 8 forms with consistent appearance, error messages, and behavior. The validation rules are centralized and tested, so a bug can be fixed in one place. There was less repeated work in implementation, maintenance, and testing. I became a code owner and began reviewing code alongside the project lead.',
           },
         ],
+        technologiesTitle: 'Stack',
+        technologies: ['Svelte', 'Unit testing', 'Integration testing'],
       },
       es: {
-        title: 'Cómo unifiqué los formularios en una aplicación Svelte',
+        title: 'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
         tabLabel: 'Svelte',
         role: 'Ingeniera de Software',
         contribution:
-          'Unifiqué la presentación y la validación de formularios con componentes reutilizables.',
+          'Propuse, diseñé y lideré la adopción de una librería de componentes de formulario reutilizables en una aplicación en producción. Convencí al líder del equipo, capacité a los desarrolladores y migré cerca de 8 formularios sin frenar las entregas de un equipo frontend de 4 a 5 personas.',
+        overviewTitle: 'El problema',
         overview:
-          'Distintas funcionalidades duplicaban código de formularios y aplicaban las mismas reglas de forma diferente.',
+          'Los formularios se habían construido por copy-paste, así que cada uno era en la práctica código distinto. Para el usuario, los mensajes de error, el comportamiento y el aspecto cambiaban según la pantalla. Para el equipo, el riesgo era mayor: había que revisar todos los formularios por completo en cada cambio, y cuando aparecía un bug en un campo no había forma de saber si se repetía en otros.',
         details: [
           {
-            title: 'Presentación y validación compartidas',
-            text: 'Centralicé la presentación de los campos y la implementación de las reglas comunes. Cada formulario podía usar las reglas que requerían sus campos. Añadí pruebas unitarias para verificar las validaciones compartidas y pruebas de integración para comprobar cómo funcionaban dentro de los formularios.',
+            title: 'La solución',
+            text: 'Centralicé el aspecto y el comportamiento de los campos en componentes reutilizables, y las reglas de validación comunes en un único lugar, de modo que cada formulario use solo las que necesita. Cubrí las reglas con pruebas unitarias y su integración en los formularios con pruebas de integración. Así, un bug se corrige y se prueba una sola vez.',
           },
           {
-            title: 'Migración gradual',
-            text: 'Introduje los componentes compartidos en funcionalidades nuevas y migré los formularios existentes cuando surgían cambios en sus respectivas funcionalidades. Así, el equipo pudo adoptar los componentes mientras seguía entregando cambios en una aplicación en producción.',
+            title: 'La decisión clave: migración gradual en lugar de reescritura',
+            text: 'Una reescritura completa habría bloqueado las entregas. Propuse al líder del equipo incorporar los componentes en las funcionalidades nuevas y migrar los formularios existentes solo cuando otro cambio ya exigía tocarlos. Para que el equipo lo adoptara, hice sesiones donde expliqué cómo usar los componentes y cómo agregar nuevas validaciones de forma centralizada.',
           },
           {
-            title: 'Qué cambió',
-            text: 'Los formularios migrados ganaron consistencia visual y reutilizaron validaciones ya probadas. Las reglas comunes podían actualizarse y probarse en un solo lugar, lo que redujo el trabajo repetido de implementación, mantenimiento y pruebas. Más adelante asumí responsabilidades de code owner y revisé código junto con el líder del proyecto.',
+            title: 'Resultado',
+            text: 'Migré cerca de 8 formularios con apariencia, mensajes de error y comportamiento coherentes. Las reglas de validación quedaron centralizadas y probadas, de modo que un bug se corrige en un solo lugar. Se redujo el trabajo repetido de implementación, mantenimiento y pruebas. Pasé a ser code owner y a revisar código junto al líder del proyecto.',
           },
         ],
+        technologiesTitle: 'Stack',
+        technologies: ['Svelte', 'Pruebas unitarias', 'Pruebas de integración'],
       },
     },
   },
@@ -104,7 +116,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     id: 'eira',
     team: 'Dinntec',
     status: 'prototype',
-    technologies: ['Flutter', 'Node.js', 'MySQL', 'C++', 'EAGLE PCB Design'],
+    technologies: ['C++', 'Teensy', 'EAGLE PCB Design', 'Flutter', 'Node.js', 'MySQL'],
     images: [
       {
         src: '/featured-projects/eira-mobile-app.jpg',
@@ -142,63 +154,156 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           },
         },
       },
+      {
+        src: '/featured-projects/eira-respiratory-prototype-interior.jpg',
+        width: 808,
+        height: 1080,
+        translations: {
+          en: {
+            alt: 'Inside the prototype, a blue resuscitation bag sits above a metal lever and motor',
+            title: 'Inside the prototype',
+            caption: 'The motor drove the lever that compressed the resuscitation bag.',
+          },
+          es: {
+            alt: 'Interior del prototipo con una bolsa de resucitación azul sobre una palanca metálica y un motor',
+            title: 'Interior del prototipo',
+            caption: 'El motor accionaba la palanca que comprimía el ambú.',
+          },
+        },
+      },
+      {
+        src: '/featured-projects/eira-hand-soldered-controller-board.jpg',
+        width: 1280,
+        height: 711,
+        translations: {
+          en: {
+            alt: 'Assembled circuit board with controller modules, connectors, and wiring',
+            title: 'Hand soldered control board',
+            caption: 'The components on the control board were soldered by hand at a soldering station.',
+          },
+          es: {
+            alt: 'Placa de circuito montada con módulos controladores, conectores y cables',
+            title: 'Placa de control soldada a mano',
+            caption: 'Los componentes de la placa se soldaron a mano con una estación de soldadura.',
+          },
+        },
+      },
+      {
+        src: '/featured-projects/eira-pressure-sensor-pcb-layout.jpg',
+        width: 625,
+        height: 245,
+        translations: {
+          en: {
+            alt: 'PCB layout with copper traces and two pressure sensor footprints',
+            title: 'Pressure sensor PCB layout',
+            caption: 'This section of the circuit board was designed for the pressure sensors.',
+          },
+          es: {
+            alt: 'Diseño de PCB con pistas de cobre y dos huellas para sensores de presión',
+            title: 'Diseño de PCB para los sensores de presión',
+            caption: 'Esta sección de la placa se diseñó para los sensores de presión del equipo.',
+          },
+        },
+      },
     ],
     translations: {
       en: {
-        title: 'EIRA · Real-Time Respiratory Monitoring',
+        title: 'EIRA · Low-cost respiratory support prototype, from hardware to app',
         tabLabel: 'EIRA',
-        role: 'Team project',
-        contribution: 'I built the Flutter app that displayed sensor readings in real time.',
+        role: 'Multidisciplinary team project',
+        contributionTitle: 'My contribution',
+        contribution:
+          'I designed the hardware, firmware, and mobile app for a low-cost respiratory support prototype built with resources available in Colombia during the COVID-19 equipment shortage.',
+        overviewTitle: 'The challenge',
         overview:
-          'EIRA was a respiratory support prototype that used hardware and software to monitor the device.',
+          'With the borders closed, the device had to be built using tools and components available in Colombia and at the lowest possible cost. Every technical decision had to balance cost, availability, and reliability.',
         details: [
           {
-            title: 'From sensors to the app',
-            text: 'I helped integrate the hardware and software so the app could receive sensor readings. The interface showed when the device was connected and plotted how pressure changed over time.',
-            steps: ['Device sensors', 'Mobile app', 'Real-time charts'],
+            title: 'My role',
+            text: 'I was responsible for the electronics and software from end to end.',
+            items: [
+              'Hardware and PCB design in EAGLE.',
+              'Control firmware in C++ on Teensy. An LCD allowed the pressure applied to the resuscitation bag to be increased or decreased.',
+              'An LED and alarm built into the device activated when readings went outside their limits.',
+              'A Flutter mobile app displayed the pressure chart and connection status in real time, with several readings per second.',
+              'Storage of readings and alarms with Node.js and MySQL.',
+            ],
           },
           {
-            title: 'Backend and data storage',
-            text: 'The project used Node.js for the backend and MySQL to store sensor readings and alarms.',
+            title: 'Design decisions',
+            items: [
+              'I chose Teensy as the controller for its processing speed and compatibility with 3.3 V sensors.',
+              'Serial communication over USB reduced costs and simplified use. Connecting the phone and opening the app was enough, which avoided adding a screen to each device.',
+              'The alarms worked within the device whether or not the app was open. The device’s safety functions operated independently of the app, which served as a visualization layer.',
+            ],
+            steps: ['Sensors', 'Teensy (C++)', 'USB serial', 'Mobile app', 'Real-time chart'],
           },
           {
-            title: 'Engineering to help people',
-            text: 'When respiratory equipment was in short supply during COVID-19, the Dinntec team developed EIRA to explore another way to help people who needed breathing support. The prototype brought electronics and software together around that urgent need.',
+            title: 'Multidisciplinary teamwork',
+            text: 'The team brought together electronics engineers, physicians, mechanical engineering students, and a PhD in quantum physics, among other specialists. I translated clinical requirements into electronics and software decisions, including what needed to be controlled, which values were critical, and when the device needed to issue an alert.',
+          },
+          {
+            title: 'Result',
+            text: 'The prototype passed electrical safety and electromagnetic field tests in accordance with Colombian regulatory requirements (INVIMA). The entire flow, from the sensor to the phone screen, worked in real time.',
+          },
+          {
+            title: 'Context',
             link: {
               href: MIT_EMERGENCY_VENTILATOR_URL,
-              label: 'MIT Emergency Ventilator (E-Vent), an open design from the same period',
+              label: 'The MIT Emergency Ventilator (E-Vent) was an open design from the same period, driven by the same need.',
             },
           },
         ],
+        technologiesTitle: 'Stack',
       },
       es: {
-        title: 'EIRA · Monitorización respiratoria en tiempo real',
+        title: 'EIRA · Prototipo de apoyo respiratorio de bajo coste, del hardware a la app',
         tabLabel: 'EIRA',
-        role: 'Proyecto de equipo',
+        role: 'Proyecto de equipo multidisciplinario',
+        contributionTitle: 'Mi contribución',
         contribution:
-          'Desarrollé en Flutter la app que mostraba las lecturas de los sensores en tiempo real.',
+          'Diseñé el hardware, el firmware y la app móvil de un prototipo de apoyo respiratorio de bajo coste, creado con recursos disponibles en Colombia durante la escasez de equipos por la pandemia de COVID-19.',
+        overviewTitle: 'El reto',
         overview:
-          'EIRA era un prototipo de apoyo respiratorio que integraba hardware y software para monitorizar el equipo.',
+          'Con las fronteras cerradas, el equipo debía construirse con herramientas y componentes disponibles en Colombia y con un coste lo más bajo posible. Cada decisión técnica tenía que equilibrar coste, disponibilidad y fiabilidad.',
         details: [
           {
-            title: 'De los sensores a la app',
-            text: 'Participé en la integración del hardware y el software para que la aplicación recibiera las lecturas de los sensores. La interfaz indicaba si el equipo estaba conectado y mostraba cómo variaba la presión a lo largo del tiempo.',
-            steps: ['Sensores del equipo', 'Aplicación móvil', 'Gráficos en tiempo real'],
+            title: 'Mi aportación',
+            text: 'Fui responsable de la parte electrónica y de software, de punta a punta.',
+            items: [
+              'Hardware y PCB en EAGLE.',
+              'Firmware de control en C++ sobre Teensy. Una pantalla LCD permitía aumentar o reducir la presión aplicada al ambú.',
+              'Sistema de alarmas (LED y alarma) integrado en el propio equipo, activo cuando los valores salían de sus límites.',
+              'App móvil en Flutter que mostraba en tiempo real la gráfica de presión y el estado de conexión, con varias lecturas por segundo.',
+              'Persistencia de lecturas y alarmas con Node.js y MySQL.',
+            ],
           },
           {
-            title: 'Backend y almacenamiento de datos',
-            text: 'El proyecto usó Node.js en el backend y MySQL para almacenar las lecturas de los sensores y las alarmas.',
+            title: 'Decisiones de diseño',
+            items: [
+              'Elegí Teensy como controlador por su velocidad de procesamiento y su compatibilidad con sensores de 3.3 V.',
+              'La comunicación serial por USB reducía costes y simplificaba el uso, ya que bastaba con conectar el celular y abrir la app. Evitó añadir una pantalla a cada equipo.',
+              'Las alarmas funcionaban dentro del equipo, con o sin la app abierta. La app era una capa de visualización y no una dependencia crítica.',
+            ],
+            steps: ['Sensores', 'Teensy (C++)', 'Serial USB', 'App móvil', 'Gráfica en tiempo real'],
           },
           {
-            title: 'Ingeniería al servicio de las personas',
-            text: 'Ante la escasez de equipos respiratorios durante la pandemia de COVID-19, el equipo de Dinntec desarrolló EIRA para explorar una alternativa de apoyo para quienes tenían dificultades para respirar. El prototipo reunió electrónica y software para responder a esa necesidad urgente.',
+            title: 'Trabajo multidisciplinario',
+            text: 'El equipo reunió a ingenieros electrónicos, médicos, estudiantes de ingeniería mecánica y un doctor en física cuántica, entre otras especialidades. Traduje los requisitos clínicos (qué debía poder controlarse, qué valores eran críticos, cuándo debía avisar el equipo) en decisiones de electrónica y software.',
+          },
+          {
+            title: 'Resultado',
+            text: 'El prototipo superó pruebas de seguridad eléctrica y de campos electromagnéticos conforme a requisitos de la regulación colombiana (INVIMA), y el flujo completo, del sensor a la pantalla del celular, funcionó en tiempo real.',
+          },
+          {
+            title: 'Contexto',
             link: {
               href: MIT_EMERGENCY_VENTILATOR_URL,
-              label:
-                'MIT Emergency Ventilator (E-Vent), un diseño abierto de la misma época (en inglés)',
+              label: 'El MIT Emergency Ventilator (E-Vent) fue un diseño abierto de la misma época, motivado por la misma necesidad.',
             },
           },
         ],
+        technologiesTitle: 'Stack',
       },
     },
   },
@@ -213,39 +318,99 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       'Tailwind CSS',
       'FastAPI',
       'PostgreSQL',
-      'YOLOv11',
-      'OCR',
+      'Raspberry Pi',
+      'GitHub Actions',
     ],
     translations: {
       en: {
-        title: 'Smart Glass Construction Monitor',
+        title: 'Smart Glass Construction Monitor · IoT platform for construction site measurements',
         tabLabel: 'Smart Glass',
-        role: 'Frontend contributor',
+        role: 'Frontend, architecture, and engineering practices',
+        contributionTitle: 'My contribution',
         contribution:
-          'I build dashboards with Next.js and TypeScript to manage connected devices and monitor readings, and integrate them with backend services.',
+          'I design the communication architecture, build the frontend, and establish engineering practices for an IoT platform that automates construction site measurements using computer vision. Our team works across Colombia and Australia.',
+        overviewTitle: 'The project',
         overview:
-          'The IoT platform aims to automate measurement capture and centralize construction site data.',
+          'The idea and the computer vision model come from my collaborator. We’re developing the platform together to automate measurement capture and centralize construction site data, reducing reliance on manual records. My contribution covers frontend development, system architecture, backend quality, and the team’s workflow.',
         details: [
           {
-            title: 'How readings are captured',
-            text: 'A Raspberry Pi captures images, YOLOv11 detects the instruments, and optical character recognition (OCR) extracts the readings.',
+            title: 'Architecture decisions',
+            items: [
+              'Frontend and backend contract. I defined how the two layers communicate so the dashboards consume processed data and can evolve independently of the backend.',
+              'Edge processing. The Raspberry Pi runs its own image processing software and sends images and processed results to an API, decoupling the device from the rest of the system.',
+              'Backend structure. I helped organize the folders and keep the FastAPI code clean.',
+              'Hardware. I helped select the capture unit.',
+            ],
+          },
+          {
+            title: 'Engineering practices',
+            text: 'I apply team engineering practices from the prototype stage.',
+            items: [
+              'CI/CD with GitHub Actions for continuous integration and deployment.',
+              'Branch protection and pull requests as the required path for integrating changes.',
+              'Code review as a regular team practice.',
+            ],
+          },
+          {
+            title: 'Frontend',
+            text: 'I build dashboards in Next.js and TypeScript to manage connected devices and view measurements, and integrate the dashboards with backend services.',
+            steps: [
+              'Raspberry Pi (image capture and processing)',
+              'API (FastAPI + PostgreSQL)',
+              'Web dashboards (Next.js)',
+            ],
+          },
+          {
+            title: 'Scope and collaboration',
+            text: 'My collaborator and the backend team are responsible for the vision software (YOLOv11 and OCR). We work remotely across Colombia and Australia and communicate in English.',
           },
         ],
+        technologiesTitle: 'Stack',
       },
       es: {
-        title: 'Smart Glass Construction Monitor',
+        title: 'Smart Glass Construction Monitor · Plataforma IoT para medir en obra',
         tabLabel: 'Smart Glass',
-        role: 'Colaboradora frontend',
+        role: 'Frontend, arquitectura e ingeniería de procesos',
+        contributionTitle: 'Mi contribución',
         contribution:
-          'Desarrollo paneles con Next.js y TypeScript para gestionar dispositivos conectados y consultar mediciones, y los integro con servicios del backend.',
+          'Diseño la arquitectura de comunicación, construyo el frontend y establezco las prácticas de ingeniería de una plataforma IoT que automatiza la captura de mediciones en obra con visión por computador, en un equipo distribuido entre Colombia y Australia.',
+        overviewTitle: 'El proyecto',
         overview:
-          'La plataforma IoT busca automatizar la captura de mediciones y centralizar los datos de obra.',
+          'La idea y el modelo de visión por computador son de mi colaboradora. Juntas desarrollamos la plataforma para automatizar la captura de mediciones y centralizar los datos de obra, reduciendo la dependencia de los registros manuales. Mi contribución abarca el frontend, la arquitectura del sistema, la calidad del backend y el flujo de trabajo del equipo.',
         details: [
           {
-            title: 'Cómo se obtienen las mediciones',
-            text: 'Una Raspberry Pi captura imágenes, YOLOv11 detecta los instrumentos y el reconocimiento óptico de caracteres (OCR) extrae las lecturas.',
+            title: 'Decisiones de arquitectura',
+            items: [
+              'Contrato entre frontend y backend. Definí cómo se comunican ambas capas, de modo que los paneles consuman datos ya procesados y evolucionen de forma independiente.',
+              'Procesamiento en el borde. La Raspberry Pi ejecuta su propio software de procesamiento de imágenes y envía imágenes y resultados ya procesados a una API, lo que desacopla el dispositivo del resto del sistema.',
+              'Estructura del backend. Ayudé a organizar las carpetas y a mantener un código limpio en FastAPI.',
+              'Hardware. Participé en la selección de la unidad de captura.',
+            ],
+          },
+          {
+            title: 'Prácticas de ingeniería',
+            text: 'Aplico prácticas de trabajo en equipo desde la etapa de prototipo.',
+            items: [
+              'CI/CD con GitHub Actions para integración y despliegue continuos.',
+              'Protección de ramas y flujo de pull requests como vía obligatoria para integrar cambios.',
+              'Revisión de código como práctica habitual del equipo.',
+            ],
+          },
+          {
+            title: 'Frontend',
+            text: 'Desarrollo en Next.js y TypeScript los paneles para gestionar los dispositivos conectados y consultar las mediciones, integrados con los servicios del backend.',
+            steps: [
+              'Raspberry Pi (captura y procesamiento de imágenes)',
+              'API (FastAPI + PostgreSQL)',
+              'Paneles web (Next.js)',
+            ],
+          },
+          {
+            title: 'Alcance y colaboración',
+            text: 'El software de visión (YOLOv11 y OCR) está a cargo de mi colaboradora y del equipo de backend. Trabajamos de forma remota entre Colombia y Australia, en inglés.',
           },
         ],
+        technologiesTitle: 'Stack',
       },
     },
   },
@@ -260,7 +425,7 @@ export const FEATURED_PROJECTS_TRANSLATIONS = {
     statuses: {
       production: 'Production application',
       prototype: 'Prototype',
-      'in-development': 'In development',
+      'in-development': 'Prototype in development',
     },
   },
   es: {
@@ -271,7 +436,7 @@ export const FEATURED_PROJECTS_TRANSLATIONS = {
     statuses: {
       production: 'Aplicación en producción',
       prototype: 'Prototipo',
-      'in-development': 'En desarrollo',
+      'in-development': 'Prototipo en desarrollo',
     },
   },
 } satisfies Record<

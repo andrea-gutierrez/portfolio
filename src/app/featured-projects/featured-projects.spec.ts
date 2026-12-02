@@ -9,7 +9,7 @@ describe('FeaturedProjects', () => {
     const page: HTMLElement = fixture.nativeElement;
     const visiblePanel = () => page.querySelector('[role="tabpanel"]:not([hidden])');
     expect(visiblePanel()?.querySelector('h3')?.id).toBe('featured-project-svelte-forms-title');
-    expect(visiblePanel()?.textContent).toContain('Gradual rollout');
+    expect(visiblePanel()?.textContent).toContain('The key decision: a gradual migration instead of a rewrite');
     expect(visiblePanel()?.querySelector('app-image-slider')).toBeNull();
 
     fixture.componentRef.setInput('caseStudyNavigation', {
@@ -25,7 +25,7 @@ describe('FeaturedProjects', () => {
       '/featured-projects/eira-mobile-app.jpg',
     );
     expect(panel?.querySelector('app-image-slider')?.previousElementSibling?.textContent).toContain(
-      'Project context',
+      'The challenge',
     );
     const next = panel?.querySelector<HTMLButtonElement>('app-image-slider button:last-of-type');
     next?.click();
@@ -49,57 +49,69 @@ describe('FeaturedProjects', () => {
         ({ textContent }) => textContent.trim(),
       ),
     ).toEqual([
-      'Cómo unifiqué los formularios en una aplicación Svelte',
-      'EIRA · Monitorización respiratoria en tiempo real',
-      'Smart Glass Construction Monitor',
+      'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
+      'EIRA · Prototipo de apoyo respiratorio de bajo coste, del hardware a la app',
+      'Smart Glass Construction Monitor · Plataforma IoT para medir en obra',
     ]);
     const [svelteForms, eira, smartGlass] = Array.from(
       spanishSection?.querySelectorAll('[role="tabpanel"]') ?? [],
     );
-    for (const panel of [svelteForms, eira, smartGlass]) {
-      expect(
-        Array.from(panel.querySelectorAll('h4'), (heading) => heading.textContent.trim()).slice(
-          0,
-          2,
-        ),
-      ).toEqual(['Mi aportación', 'Contexto del proyecto']);
-    }
+    expect(
+      [svelteForms, eira, smartGlass].map((panel) =>
+        Array.from(panel.querySelectorAll('h4'), (heading) => heading.textContent.trim()).slice(0, 2),
+      ),
+    ).toEqual([
+      ['Mi aportación', 'El problema'],
+      ['Mi contribución', 'El reto'],
+      ['Mi contribución', 'El proyecto'],
+    ]);
     expect(
       [svelteForms, eira, smartGlass].map((article) =>
         article.querySelector('.projects__status')?.textContent?.trim(),
       ),
-    ).toEqual(['Aplicación en producción', 'Prototipo', 'En desarrollo']);
+    ).toEqual(['Aplicación en producción', 'Prototipo', 'Prototipo en desarrollo']);
     expect(
       [svelteForms, eira, smartGlass].map((article) =>
         article.querySelector('.projects__contribution')?.textContent?.trim(),
       ),
     ).toEqual([
-      'Unifiqué la presentación y la validación de formularios con componentes reutilizables.',
-      'Desarrollé en Flutter la app que mostraba las lecturas de los sensores en tiempo real.',
-      'Desarrollo paneles con Next.js y TypeScript para gestionar dispositivos conectados y consultar mediciones, y los integro con servicios del backend.',
+      'Propuse, diseñé y lideré la adopción de una librería de componentes de formulario reutilizables en una aplicación en producción. Convencí al líder del equipo, capacité a los desarrolladores y migré cerca de 8 formularios sin frenar las entregas de un equipo frontend de 4 a 5 personas.',
+      'Diseñé el hardware, el firmware y la app móvil de un prototipo de apoyo respiratorio de bajo coste, creado con recursos disponibles en Colombia durante la escasez de equipos por la pandemia de COVID-19.',
+      'Diseño la arquitectura de comunicación, construyo el frontend y establezco las prácticas de ingeniería de una plataforma IoT que automatiza la captura de mediciones en obra con visión por computador, en un equipo distribuido entre Colombia y Australia.',
     ]);
     expect(svelteForms?.textContent).toContain('SoftwareOne Global');
     expect(svelteForms?.querySelector('p.projects__overview')?.textContent).toContain(
-      'aplicaban las mismas reglas de forma diferente',
+      'Los formularios se habían construido por copy-paste',
     );
-    expect(svelteForms?.textContent).toContain('Migración gradual');
+    expect(svelteForms?.textContent).toContain(
+      'La decisión clave: migración gradual en lugar de reescritura',
+    );
+    expect(svelteForms?.textContent).toContain('capacité a los desarrolladores');
+    expect(svelteForms?.textContent).toContain(
+      'Migré cerca de 8 formularios con apariencia, mensajes de error y comportamiento coherentes',
+    );
+    expect(
+      Array.from(svelteForms?.querySelectorAll('.projects__technologies li') ?? [], (item) =>
+        item.textContent.trim(),
+      ),
+    ).toEqual(['Svelte', 'Pruebas unitarias', 'Pruebas de integración']);
     expect(
       Array.from(eira?.querySelectorAll('figure img') ?? [], (image) => image.getAttribute('src')),
     ).toEqual(['/featured-projects/eira-mobile-app.jpg']);
     expect(eira?.querySelector('figure figcaption')?.textContent).toContain('presión');
     expect(eira?.querySelector('.projects__overview')?.textContent).toContain(
-      'EIRA era un prototipo de apoyo respiratorio',
+      'Con las fronteras cerradas',
     );
     expect(smartGlass?.querySelector('.projects__overview')?.textContent).toContain(
       'automatizar la captura de mediciones y centralizar los datos de obra',
     );
-    expect(eira?.textContent).toContain('Sensores del equipo');
-    expect(eira?.textContent).toContain('Ingeniería al servicio de las personas');
+    expect(eira?.textContent).toContain('Teensy (C++)');
+    expect(eira?.textContent).toContain('Trabajo multidisciplinario');
     expect(eira?.textContent).toContain('COVID-19');
     expect(eira?.textContent).not.toContain('Club Rotario');
     expect(smartGlass?.textContent).toContain('Raspberry Pi');
-    expect(spanishSection?.textContent).toContain('En desarrollo');
-    expect(spanishSection?.textContent).toContain('Colaboradora frontend');
+    expect(spanishSection?.textContent).toContain('Prototipo en desarrollo');
+    expect(spanishSection?.textContent).toContain('Frontend, arquitectura e ingeniería de procesos');
     expect(spanishSection?.textContent).toContain('Raspberry Pi');
 
     page.querySelector<HTMLButtonElement>('#featured-project-smart-glass-tab')!.click();
@@ -115,48 +127,55 @@ describe('FeaturedProjects', () => {
         ({ textContent }) => textContent.trim(),
       ),
     ).toEqual([
-      'How I unified forms in a Svelte application',
-      'EIRA · Real-Time Respiratory Monitoring',
-      'Smart Glass Construction Monitor',
+      'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
+      'EIRA · Low-cost respiratory support prototype, from hardware to app',
+      'Smart Glass Construction Monitor · IoT platform for construction site measurements',
     ]);
     const [englishSvelteForms, englishEira, englishSmartGlass] = Array.from(
       englishSection?.querySelectorAll<HTMLElement>('[role="tabpanel"]') ?? [],
     );
-    for (const panel of [englishSvelteForms, englishEira, englishSmartGlass]) {
-      expect(
-        Array.from(panel.querySelectorAll('h4'), (heading) => heading.textContent.trim()).slice(
-          0,
-          2,
-        ),
-      ).toEqual(['My contribution', 'Project context']);
-    }
+    expect(
+      [englishSvelteForms, englishEira, englishSmartGlass].map((panel) =>
+        Array.from(panel.querySelectorAll('h4'), (heading) => heading.textContent.trim()).slice(0, 2),
+      ),
+    ).toEqual([
+      ['My contribution', 'The problem'],
+      ['My contribution', 'The challenge'],
+      ['My contribution', 'The project'],
+    ]);
     expect(englishSmartGlass?.hidden).toBe(false);
     expect(
       [englishSvelteForms, englishEira, englishSmartGlass].map((article) =>
         article.querySelector('.projects__status')?.textContent?.trim(),
       ),
-    ).toEqual(['Production application', 'Prototype', 'In development']);
+    ).toEqual(['Production application', 'Prototype', 'Prototype in development']);
     expect(
       [englishSvelteForms, englishEira, englishSmartGlass].map((article) =>
         article.querySelector('.projects__contribution')?.textContent?.trim(),
       ),
     ).toEqual([
-      'I unified form presentation and validation with reusable components.',
-      'I built the Flutter app that displayed sensor readings in real time.',
-      'I build dashboards with Next.js and TypeScript to manage connected devices and monitor readings, and integrate them with backend services.',
+      'I proposed and designed a library of reusable form components and led its adoption in a production application. I got the team lead on board, trained the developers, and migrated about 8 forms without slowing releases for a frontend team of 4 to 5 people.',
+      'I designed the hardware, firmware, and mobile app for a low-cost respiratory support prototype built with resources available in Colombia during the COVID-19 equipment shortage.',
+      'I design the communication architecture, build the frontend, and establish engineering practices for an IoT platform that automates construction site measurements using computer vision. Our team works across Colombia and Australia.',
     ]);
     expect(englishEira?.querySelector('.projects__overview')?.textContent).toContain(
-      'EIRA was a respiratory support prototype',
+      'With the borders closed',
     );
     expect(englishSmartGlass?.querySelector('.projects__overview')?.textContent).toContain(
       'automate measurement capture and centralize construction site data',
     );
-    expect(englishSvelteForms?.textContent).toContain('Gradual rollout');
-    expect(englishEira?.textContent).toContain('Device sensors');
+    expect(englishSvelteForms?.textContent).toContain(
+      'The key decision: a gradual migration instead of a rewrite',
+    );
+    expect(englishSvelteForms?.textContent).toContain('trained the developers');
+    expect(englishSvelteForms?.textContent).toContain(
+      'I migrated about 8 forms with consistent appearance, error messages, and behavior',
+    );
+    expect(englishEira?.textContent).toContain('USB serial');
     expect(englishEira?.querySelector('figure figcaption')?.textContent).toContain('pressure');
-    expect(englishEira?.textContent).toContain('Engineering to help people');
-    expect(englishSection?.textContent).toContain('In development');
-    expect(englishSection?.textContent).toContain('Frontend contributor');
+    expect(englishEira?.textContent).toContain('Multidisciplinary teamwork');
+    expect(englishSection?.textContent).toContain('Prototype in development');
+    expect(englishSection?.textContent).toContain('Frontend, architecture, and engineering practices');
     expect(englishSection?.textContent).toContain('ColKoLabs');
     expect(
       Array.from(englishSection?.querySelectorAll('[role="tabpanel"]') ?? [], (panel) =>
@@ -165,9 +184,18 @@ describe('FeaturedProjects', () => {
         ),
       ),
     ).toEqual([
-      [],
-      ['Flutter', 'Node.js', 'MySQL', 'C++', 'EAGLE PCB Design'],
-      ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'YOLOv11', 'OCR'],
+      ['Svelte', 'Unit testing', 'Integration testing'],
+      ['C++', 'Teensy', 'EAGLE PCB Design', 'Flutter', 'Node.js', 'MySQL'],
+      [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'FastAPI',
+        'PostgreSQL',
+        'Raspberry Pi',
+        'GitHub Actions',
+      ],
     ]);
   });
 });
