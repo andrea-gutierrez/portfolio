@@ -2,12 +2,11 @@ export const HERO_TRANSLATIONS = {
   en: {
     role: 'Senior Frontend Engineer',
     tagline:
-      'I’ve built everything from inventory applications to interfaces that display vital signs in real time. I specialize in Angular and TypeScript and have also worked with React and Svelte.',
+      'My experience spans enterprise frontend development, architectural decision-making, and leading technical initiatives. My background in electronic engineering brings a multidisciplinary perspective to software development.',
     experience: '6+ years of software development experience.',
     caseStudyType: 'Featured case study',
     caseStudy: 'How I unified validation in existing forms',
     linkedin: 'LinkedIn',
-    github: 'GitHub',
     email: 'Email',
     downloadCv: 'Download CV (English)',
     portraitAlt: 'Portrait of Maribel Andrea Gutierrez',
@@ -17,12 +16,11 @@ export const HERO_TRANSLATIONS = {
   es: {
     role: 'Ingeniera frontend sénior',
     tagline:
-      'He desarrollado desde aplicaciones de inventario hasta interfaces que muestran signos vitales en tiempo real. Me especializo en Angular y TypeScript y también he trabajado con React y Svelte.',
+      'Mi experiencia abarca el desarrollo frontend de aplicaciones empresariales, la toma de decisiones arquitectónicas y el liderazgo de iniciativas técnicas. Mi formación en ingeniería electrónica aporta una perspectiva multidisciplinaria al desarrollo de software.',
     experience: 'Más de 6 años desarrollando software.',
     caseStudyType: 'Caso de estudio destacado',
     caseStudy: 'Cómo unifiqué la validación en formularios existentes',
     linkedin: 'LinkedIn',
-    github: 'GitHub',
     email: 'Correo',
     downloadCv: 'Descargar CV (en inglés)',
     portraitAlt: 'Retrato de Maribel Andrea Gutierrez',

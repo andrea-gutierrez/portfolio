@@ -30,7 +30,6 @@ export class Hero {
 
   protected readonly name = 'Maribel Andrea Gutierrez';
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
-  protected readonly githubProfileUrl = 'https://github.com/andrea-gutierrez';
   protected readonly emailUrl = 'mailto:maribell426@hotmail.com';
   readonly language = input.required<Language>();
   readonly projectsLink = input.required<string[]>();

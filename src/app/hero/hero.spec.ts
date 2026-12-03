@@ -44,7 +44,7 @@ describe('Hero', () => {
     const tagline = hero.querySelector('.hero__tagline');
     const experience = hero.querySelector('.hero__experience');
     const englishTagline =
-      'I’ve built everything from inventory applications to interfaces that display vital signs in real time. I specialize in Angular and TypeScript and have also worked with React and Svelte.';
+      'My experience spans enterprise frontend development, architectural decision-making, and leading technical initiatives. My background in electronic engineering brings a multidisciplinary perspective to software development.';
     const englishExperience = '6+ years of software development experience.';
 
     expect(hero.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
@@ -56,7 +56,7 @@ describe('Hero', () => {
     hero.querySelector<HTMLButtonElement>('button[lang="es"]')!.click();
     await fixture.whenStable();
     expect(tagline?.textContent?.trim()).toBe(
-      'He desarrollado desde aplicaciones de inventario hasta interfaces que muestran signos vitales en tiempo real. Me especializo en Angular y TypeScript y también he trabajado con React y Svelte.',
+      'Mi experiencia abarca el desarrollo frontend de aplicaciones empresariales, la toma de decisiones arquitectónicas y el liderazgo de iniciativas técnicas. Mi formación en ingeniería electrónica aporta una perspectiva multidisciplinaria al desarrollo de software.',
     );
     expect(experience?.textContent?.trim()).toBe('Más de 6 años desarrollando software.');
     expect(TestBed.inject(Location).path()).toBe('/es');
@@ -80,13 +80,11 @@ describe('Hero', () => {
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
       'Cómo unifiqué la validación en formularios existentes',
       'LinkedIn',
-      'GitHub',
       'Correo',
     ]);
     expect(
       hero.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]'),
     ).toBeTruthy();
-    expect(hero.querySelector('a[href="https://github.com/andrea-gutierrez"]')).toBeTruthy();
     expect(hero.querySelector('a[href="mailto:maribell426@hotmail.com"]')).toBeTruthy();
     expect(hero.querySelectorAll('.hero__links a svg[aria-hidden="true"]')).toHaveLength(3);
 
@@ -99,7 +97,6 @@ describe('Hero', () => {
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
       'How I standardized validations across existing forms',
       'LinkedIn',
-      'GitHub',
       'Email',
     ]);
   });
