@@ -17,18 +17,18 @@
     [projectsLink]="projectsLink()"
     [sectionNavigationInfo]="focusSectionInfo"
   />
-  <app-featured-projects
-    #portfolioSection
-    id="featured-projects"
-    [language]="language()"
-    [caseStudyNavigation]="caseStudyNavigation()"
-  />
   <app-professional-experience
     #portfolioSection
     id="professional-experience"
     [language]="language()"
     [projectsLink]="projectsLink()"
     [sectionNavigationInfo]="focusSectionInfo"
+  />
+  <app-featured-projects
+    #portfolioSection
+    id="featured-projects"
+    [language]="language()"
+    [caseStudyNavigation]="caseStudyNavigation()"
   />
   <app-technical-expertise #portfolioSection id="technical-expertise" [language]="language()" />
   <app-education #portfolioSection id="education" [language]="language()" />

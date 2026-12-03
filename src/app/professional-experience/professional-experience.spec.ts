@@ -30,8 +30,8 @@ describe('ProfessionalExperience', () => {
         Array.from(page.querySelectorAll('app-portfolio-layout main > *'), (element) => element.id),
       ).toEqual([
         'hero',
-        'featured-projects',
         'professional-experience',
+        'featured-projects',
         'technical-expertise',
         'education',
       ]);
@@ -41,17 +41,29 @@ describe('ProfessionalExperience', () => {
       ).toBe(true);
       expect(section?.querySelector('h2')?.textContent?.trim()).toBe(title);
       const entries = Array.from(section?.querySelectorAll('ol > li') ?? []);
+      expect(section?.querySelector('#experience-approach')?.textContent?.trim()).toBe(
+        prefix ? 'Mi forma de hacer ingeniería' : 'How I approach engineering',
+      );
       expect(entries.map((entry) => entry.querySelector('h3')?.textContent?.trim())).toEqual([
         'Anelen Amplify',
         'SoftwareOne',
         'Dinntec',
         'EZ Apps',
       ]);
+      const closing = section?.querySelector('#experience-smart-glass');
+      expect(closing?.textContent?.trim()).toBe('Smart Glass Construction Monitor');
+      expect(section?.querySelector('ol')?.contains(closing ?? null)).toBe(false);
+      expect(closing?.parentElement?.textContent).toContain(
+        prefix ? 'Proyecto colaborativo en desarrollo' : 'Collaborative project in development',
+      );
       expect(entries[1].textContent).toContain(role);
       expect(entries[1].textContent).toMatch(
         /Angular[\s\S]*Nx[\s\S]*RxJS and NgRx|Angular[\s\S]*Nx[\s\S]*RxJS y NgRx/,
       );
-      expect(entries[1].textContent).toContain('Cypress');
+      expect(entries[1].textContent).toContain('TDD');
+      expect(entries[1].textContent).toContain(
+        prefix ? 'migré cerca de ocho formularios' : 'migrated approximately eight forms',
+      );
       expect(Array.from(entries[1].querySelectorAll('time'), (date) => date.dateTime)).toEqual([
         '2021-09',
         '2024-03',
@@ -74,9 +86,13 @@ describe('ProfessionalExperience', () => {
   );
 
   it.each([
-    { prefix: '', label: 'Read the Svelte forms case study' },
-    { prefix: '/es', label: 'Leer el caso de formularios en Svelte' },
-  ])('links from SoftwareOne to the Svelte case for $prefix', async ({ prefix, label }) => {
+    { prefix: '', project: 'svelte-forms', label: 'Read the Svelte forms case study' },
+    { prefix: '/es', project: 'svelte-forms', label: 'Leer el caso de formularios en Svelte' },
+    { prefix: '', project: 'eira', label: 'Explore the EIRA prototype' },
+    { prefix: '/es', project: 'eira', label: 'Explorar el prototipo EIRA' },
+    { prefix: '', project: 'smart-glass', label: 'Explore the Smart Glass project' },
+    { prefix: '/es', project: 'smart-glass', label: 'Explorar el proyecto Smart Glass' },
+  ])('links to the $project case for $prefix', async ({ prefix, project, label }) => {
     const scrollToAnchor = vi
       .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
       .mockImplementation(() => {});
@@ -87,7 +103,7 @@ describe('ProfessionalExperience', () => {
     await fixture.whenStable();
 
     const page: HTMLElement = fixture.nativeElement;
-    const fragment = 'featured-project-svelte-forms-title';
+    const fragment = `featured-project-${project}-title`;
     const destination = `${prefix}/featured-projects?source=portfolio#${fragment}`;
     const link = page.querySelector<HTMLAnchorElement>(
       `#professional-experience a[href$="#${fragment}"]`,

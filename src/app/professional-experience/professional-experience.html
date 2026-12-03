@@ -1,9 +1,12 @@
 <h2 id="professional-experience-title" class="experience__heading section-heading">
   {{ content().title }}
 </h2>
-<p class="experience__introduction">{{ content().introduction }}</p>
+<div class="experience__introduction">
+  <h3 class="experience__company" id="experience-approach">{{ content().approachTitle }}</h3>
+  <p class="experience__summary">{{ content().approach }}</p>
+</div>
 
-<ol class="experience__timeline" role="list">
+<ol class="experience__timeline" role="list" [attr.aria-label]="content().timelineLabel">
   @for (entry of entries(); track entry.id) {
     <li
       class="experience__entry"
@@ -16,28 +19,46 @@
         <time [attr.datetime]="entry.end">{{ entry.endLabel }}</time>
       </p>
       <p class="experience__role">{{ entry.role }}</p>
-      <p class="experience__summary">{{ entry.summary }}</p>
-      @if (entry.contributions.length) {
-        <ul class="experience__contributions">
-          @for (contribution of entry.contributions; track contribution) {
-            <li class="experience__contribution">{{ contribution }}</li>
-          }
-        </ul>
+      @if (entry.takeaway) {
+        <p class="experience__takeaway">{{ entry.takeaway }}</p>
       }
-      @if (entry.id === 'softwareone') {
+      <p class="experience__summary">{{ entry.summary }}</p>
+      @for (detail of entry.details; track detail) {
+        <p class="experience__summary">{{ detail }}</p>
+      }
+      @if (entry.caseFragment; as fragment) {
         <a
           class="experience__case-link"
           [routerLink]="projectsLink()"
-          [fragment]="svelteFormsFragment"
+          [fragment]="fragment"
           [info]="sectionNavigationInfo()"
           queryParamsHandling="preserve"
         >
-          {{ content().svelteCaseStudy }}
+          {{ entry.caseStudy }}
         </a>
       }
     </li>
   }
 </ol>
+
+<div class="experience__closing">
+  <h3 class="experience__company" id="experience-smart-glass">{{ content().smartGlass.title }}</h3>
+  <p class="experience__role">{{ content().smartGlass.status }}</p>
+  <p class="experience__takeaway">{{ content().smartGlass.takeaway }}</p>
+  <p class="experience__summary">{{ content().smartGlass.summary }}</p>
+  @for (detail of content().smartGlass.details; track detail) {
+    <p class="experience__summary">{{ detail }}</p>
+  }
+  <a
+    class="experience__case-link"
+    [routerLink]="projectsLink()"
+    [fragment]="smartGlassFragment"
+    [info]="sectionNavigationInfo()"
+    queryParamsHandling="preserve"
+  >
+    {{ content().smartGlass.caseStudy }}
+  </a>
+</div>
 
 <p class="experience__contact">
   <a class="experience__contact-link" [href]="linkedinProfileUrl">

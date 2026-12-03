@@ -1,6 +1,7 @@
 .experience__heading,
 .experience__introduction,
 .experience__timeline,
+.experience__closing,
 .experience__contact {
   margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
   overflow-wrap: anywhere;
@@ -10,18 +11,23 @@
   margin-block: 0 0.75rem;
 }
 
-.experience__introduction,
 .experience__dates,
 .experience__role,
-.experience__summary,
-.experience__contributions {
+.experience__takeaway,
+.experience__summary {
   max-inline-size: 65ch;
   color: var(--color-text-muted);
   line-height: var(--font-body-leading);
 }
 
 .experience__introduction {
-  margin-block: 0 var(--space-section-heading);
+  margin-block: 1.5rem var(--space-section-heading);
+}
+
+.experience__closing {
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+  padding-block-start: clamp(1.25rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--color-divider);
 }
 
 .experience__timeline {
@@ -110,22 +116,15 @@
   font-weight: 750;
 }
 
-.experience__summary {
+.experience__summary,
+.experience__takeaway {
   margin-block-start: 0.5rem;
 }
 
-.experience__entry--featured .experience__summary {
+.experience__takeaway {
+  margin-block-end: 0;
   color: var(--color-text);
-  font-size: var(--font-title-size);
-}
-
-.experience__contributions {
-  margin-block: 0.75rem 0;
-  padding-inline-start: 1.25rem;
-}
-
-.experience__contribution + .experience__contribution {
-  margin-block-start: 0.5rem;
+  font-weight: var(--font-title-weight);
 }
 
 .experience__case-link {

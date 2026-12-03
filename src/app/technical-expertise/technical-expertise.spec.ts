@@ -41,7 +41,7 @@ describe('TechnicalExpertise', () => {
       await fixture.whenStable();
 
       const page: HTMLElement = fixture.nativeElement;
-      const section = page.querySelector('#professional-experience + #technical-expertise');
+      const section = page.querySelector('#featured-projects + #technical-expertise');
       expect(section?.matches('[role="region"][aria-labelledby="technical-expertise-title"]')).toBe(
         true,
       );

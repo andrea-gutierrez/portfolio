@@ -240,8 +240,8 @@ describe('App', () => {
 
       expect(sections.map((element) => element.id)).toEqual([
         'hero',
-        'featured-projects',
         'professional-experience',
+        'featured-projects',
         'technical-expertise',
         'education',
       ]);
