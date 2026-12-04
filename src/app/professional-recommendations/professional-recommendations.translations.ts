@@ -10,7 +10,6 @@ interface RecommendationTranslation {
 interface ProfessionalRecommendation {
   readonly name: string;
   readonly company: string;
-  readonly year: string;
   readonly translations: Record<Language, RecommendationTranslation>;
 }
 
@@ -31,7 +30,6 @@ export const PROFESSIONAL_RECOMMENDATIONS: readonly ProfessionalRecommendation[]
   {
     name: 'Martin Calderon Cortes',
     company: 'Global SEIS',
-    year: '2024',
     translations: {
       en: {
         topic: 'Engineering practices & mentorship',
@@ -52,7 +50,6 @@ export const PROFESSIONAL_RECOMMENDATIONS: readonly ProfessionalRecommendation[]
   {
     name: 'Frederik Lefèvre',
     company: 'SoftwareOne',
-    year: '2024',
     translations: {
       en: {
         topic: 'Frontend expertise & quality',
@@ -73,7 +70,6 @@ export const PROFESSIONAL_RECOMMENDATIONS: readonly ProfessionalRecommendation[]
   {
     name: 'Guillermo Guirales',
     company: 'Globant',
-    year: '2024',
     translations: {
       en: {
         topic: 'Analytical thinking & problem-solving',

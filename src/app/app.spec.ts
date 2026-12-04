@@ -23,7 +23,8 @@ describe('App', () => {
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
     const hero = page.querySelector('app-hero');
     expect(
-      hero?.querySelector('a[href="/featured-projects#featured-project-svelte-forms-title"]')
+      hero
+        ?.querySelector('a[href="/featured-projects#featured-project-svelte-forms-title"]')
         ?.textContent?.trim(),
     ).toBe('How I standardized validations across existing forms');
     expect(
@@ -52,7 +53,9 @@ describe('App', () => {
     expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
     expect(
       page
-        .querySelector('app-hero a[href="/es/featured-projects#featured-project-svelte-forms-title"]')
+        .querySelector(
+          'app-hero a[href="/es/featured-projects#featured-project-svelte-forms-title"]',
+        )
         ?.textContent?.trim(),
     ).toBe('Cómo unifiqué la validación en formularios existentes');
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
@@ -297,8 +300,11 @@ describe('App', () => {
       'her analytical perspective',
     );
     expect(guillermo?.querySelector('figcaption')?.textContent).toContain('Guillermo Guirales');
-    expect(guillermo?.querySelector('figcaption')?.textContent).toContain('Former Manager at Dinntec');
-    expect(section?.querySelector('time')?.getAttribute('datetime')).toBe('2024');
+    expect(guillermo?.querySelector('figcaption')?.textContent).toContain(
+      'Former Manager at Dinntec',
+    );
+    expect(section?.querySelector('time')).toBeNull();
+    expect(section?.textContent).not.toContain('2024');
     expect(section?.querySelector('a')?.getAttribute('href')).toBe(
       'https://www.linkedin.com/in/maribel-gutierrez/',
     );
@@ -312,8 +318,12 @@ describe('App', () => {
     expect(section?.textContent).toContain('Traducción del original en inglés');
     expect(section?.textContent).toContain('Fue líder técnico en SoftwareOne');
     expect(section?.querySelectorAll('blockquote[lang="es"]')).toHaveLength(3);
-    expect(guillermo?.querySelector('blockquote')?.textContent).toContain('su perspectiva analítica');
-    expect(guillermo?.querySelector('figcaption')?.textContent).toContain('Fue su gerente en Dinntec');
+    expect(guillermo?.querySelector('blockquote')?.textContent).toContain(
+      'su perspectiva analítica',
+    );
+    expect(guillermo?.querySelector('figcaption')?.textContent).toContain(
+      'Fue su gerente en Dinntec',
+    );
   });
 
   it.each(['', '/es'])('redirects the former highlights route in %s', async (prefix) => {
