@@ -164,6 +164,7 @@ describe('App', () => {
       'Experiencia',
       'Habilidades técnicas',
       'Estudios',
+      'Recomendaciones',
     ]);
     expect(nav?.querySelector('[aria-current="location"]')).toBe(links[0]);
     expect(links[1].getAttribute('href')).toBe('/es/featured-projects?source=direct');
@@ -224,7 +225,7 @@ describe('App', () => {
     }
   });
 
-  it.each(['hero', 'featured-projects'])(
+  it.each(['hero', 'featured-projects', 'professional-recommendations'])(
     'keeps all sections in the layout when opening /es/%s',
     async (section) => {
       const scrollToAnchor = vi
@@ -244,6 +245,7 @@ describe('App', () => {
         'featured-projects',
         'technical-expertise',
         'education',
+        'professional-recommendations',
       ]);
       expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
       if (section !== 'hero') expect(scrollToAnchor).toHaveBeenCalledWith(section);
@@ -260,6 +262,59 @@ describe('App', () => {
       expect(scrollToAnchor).toHaveBeenCalledTimes(section === 'hero' ? 0 : 1);
     },
   );
+
+  it('opens the final recommendations section and localizes its quotes and attribution', async () => {
+    vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => {});
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+
+    const page: HTMLElement = fixture.nativeElement;
+    const link = page.querySelector<HTMLAnchorElement>(
+      'nav a[href="/professional-recommendations"]',
+    );
+    expect(link?.textContent?.trim()).toBe('Recommendations');
+    link?.click();
+    await fixture.whenStable();
+
+    const section = page.querySelector('main > :last-child');
+    const heading = section?.querySelector('h2');
+    expect(router.url).toBe('/professional-recommendations');
+    expect(document.activeElement).toBe(heading);
+    expect(heading?.textContent?.trim()).toBe('Professional recommendations');
+    expect(section?.querySelector('blockquote[lang="en"]')?.textContent).toContain(
+      'demonstrates a keen intellect',
+    );
+    expect(section?.querySelector('figcaption')?.textContent).toContain('Martin Calderon Cortes');
+    const guillermo = section?.querySelector('li:nth-child(3) figure');
+    expect(section?.querySelectorAll('blockquote[lang="en"]')).toHaveLength(3);
+    expect(guillermo?.querySelector('h3')?.textContent).toContain(
+      'Analytical thinking & problem-solving',
+    );
+    expect(guillermo?.querySelector('blockquote')?.textContent).toContain(
+      'her analytical perspective',
+    );
+    expect(guillermo?.querySelector('figcaption')?.textContent).toContain('Guillermo Guirales');
+    expect(guillermo?.querySelector('figcaption')?.textContent).toContain('Former Manager at Dinntec');
+    expect(section?.querySelector('time')?.getAttribute('datetime')).toBe('2024');
+    expect(section?.querySelector('a')?.getAttribute('href')).toBe(
+      'https://www.linkedin.com/in/maribel-gutierrez/',
+    );
+
+    page.querySelector<HTMLButtonElement>('button[lang="es"]')?.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/es/professional-recommendations');
+    expect(heading?.textContent?.trim()).toBe('Recomendaciones profesionales');
+    expect(section?.querySelector('blockquote[lang="es"]')?.textContent).toContain('ingenio');
+    expect(section?.textContent).toContain('Traducción del original en inglés');
+    expect(section?.textContent).toContain('Fue líder técnico en SoftwareOne');
+    expect(section?.querySelectorAll('blockquote[lang="es"]')).toHaveLength(3);
+    expect(guillermo?.querySelector('blockquote')?.textContent).toContain('su perspectiva analítica');
+    expect(guillermo?.querySelector('figcaption')?.textContent).toContain('Fue su gerente en Dinntec');
+  });
 
   it.each(['', '/es'])('redirects the former highlights route in %s', async (prefix) => {
     vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => {});

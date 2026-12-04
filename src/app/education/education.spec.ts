@@ -43,7 +43,7 @@ describe('Education', () => {
     await fixture.whenStable();
 
     const page: HTMLElement = fixture.nativeElement;
-    const section = page.querySelector('#technical-expertise + #education:last-child');
+    const section = page.querySelector('#technical-expertise + #education');
     expect(section?.matches('[role="region"][aria-labelledby="education-title"]')).toBe(true);
     expect(section?.querySelector('h2')?.textContent?.trim()).toBe(content.title);
     expect(
@@ -69,7 +69,7 @@ describe('Education', () => {
     expect(scrollToAnchor).toHaveBeenCalledTimes(1);
   });
 
-  it('marks Education active at the bottom and focuses its heading only on link activation', async () => {
+  it('keeps Education navigable from the bottom of the portfolio', async () => {
     vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => {});
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -85,15 +85,19 @@ describe('Education', () => {
     );
     vi.spyOn(window, 'scrollY', 'get').mockReturnValue(500);
     window.dispatchEvent(new Event('scroll'));
-    await vi.waitFor(() => expect(router.url).toBe('/education'));
+    await vi.waitFor(() => expect(router.url).toBe('/professional-recommendations'));
     await fixture.whenStable();
 
-    expect(link?.getAttribute('aria-current')).toBe('location');
+    expect(page.querySelector('nav [aria-current="location"]')?.getAttribute('href')).toBe(
+      '/professional-recommendations',
+    );
     expect(document.activeElement).not.toBe(heading);
 
     link?.click();
     await fixture.whenStable();
 
+    expect(router.url).toBe('/education');
+    expect(link?.getAttribute('aria-current')).toBe('location');
     expect(document.activeElement).toBe(heading);
   });
 });

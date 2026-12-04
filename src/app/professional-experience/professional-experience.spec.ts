@@ -34,6 +34,7 @@ describe('ProfessionalExperience', () => {
         'featured-projects',
         'technical-expertise',
         'education',
+        'professional-recommendations',
       ]);
       const section = page.querySelector('#professional-experience');
       expect(

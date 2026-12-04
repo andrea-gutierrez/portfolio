@@ -1,0 +1,31 @@
+<h2 id="professional-recommendations-title" class="section-heading">
+  {{ content().title }}
+</h2>
+
+@if (content().translation; as translation) {
+  <p class="recommendations__translation">{{ translation }}</p>
+}
+
+<ul class="recommendations__list" role="list">
+  @for (recommendation of recommendations; track recommendation.name) {
+    @let translation = recommendation.translations[language()];
+    <li>
+      <figure class="recommendations__entry">
+        <h3>{{ translation.topic }}</h3>
+        <blockquote [attr.cite]="sourceUrl" [lang]="language()">
+          <p>“{{ translation.quote }}”</p>
+        </blockquote>
+        <figcaption>
+          <strong>{{ recommendation.name }}</strong>
+          <span>{{ translation.role }} · {{ recommendation.company }}</span>
+          <span
+            >{{ translation.relationship }} ·
+            <time [attr.datetime]="recommendation.year">{{ recommendation.year }}</time></span
+          >
+        </figcaption>
+      </figure>
+    </li>
+  }
+</ul>
+
+<a class="recommendations__source" [href]="sourceUrl">{{ content().source }}</a>

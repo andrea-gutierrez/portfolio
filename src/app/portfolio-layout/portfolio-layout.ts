@@ -21,6 +21,7 @@ import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
 import { ProfessionalExperience } from '../professional-experience/professional-experience';
+import { ProfessionalRecommendations } from '../professional-recommendations/professional-recommendations';
 import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
 
 const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
@@ -36,6 +37,7 @@ const FOCUS_SECTION = Symbol('focus portfolio section');
     Navbar,
     TechnicalExpertise,
     Education,
+    ProfessionalRecommendations,
   ],
   templateUrl: './portfolio-layout.html',
 })
