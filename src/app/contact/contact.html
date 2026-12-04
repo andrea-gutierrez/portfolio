@@ -1,0 +1,14 @@
+<h2 class="section-heading" id="contact-title">{{ content().heading }}</h2>
+<p class="contact__invitation">{{ content().invitation }}</p>
+<p class="contact__details">{{ content().details }}</p>
+<ul class="contact__actions">
+  <li>
+    <a class="contact__link contact__link--primary" [href]="emailUrl">{{ content().email }}</a>
+  </li>
+  <li>
+    <a class="contact__link" [href]="linkedinProfileUrl">{{ content().linkedin }}</a>
+  </li>
+  <li>
+    <a class="contact__link" [href]="cvUrl" download>{{ content().downloadCv }}</a>
+  </li>
+</ul>

@@ -16,6 +16,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { Contact } from '../contact/contact';
 import { Navbar } from '../core/navbar/navbar';
 import { PORTFOLIO_SECTIONS, PortfolioSection } from '../core/navbar/navbar.translations';
 import { Education } from '../education/education';
@@ -44,6 +45,7 @@ const NAVBAR_SCROLL_GAP = 8;
     TechnicalExpertise,
     Education,
     ProfessionalRecommendations,
+    Contact,
   ],
   templateUrl: './portfolio-layout.html',
 })

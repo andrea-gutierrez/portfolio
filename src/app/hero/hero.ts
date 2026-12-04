@@ -12,7 +12,12 @@ import {
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Language } from '../language';
-import { LINKEDIN_PROFILE_URL, SVELTE_FORMS_TITLE_ID } from '../portfolio-profile';
+import {
+  LINKEDIN_PROFILE_URL,
+  PORTFOLIO_CV_URL,
+  PORTFOLIO_EMAIL_URL,
+  SVELTE_FORMS_TITLE_ID,
+} from '../portfolio-profile';
 import { HERO_TRANSLATIONS } from './hero.translations';
 
 const PORTFOLIO_CANONICAL_URLS = {
@@ -35,7 +40,8 @@ export class Hero {
 
   protected readonly name = 'Maribel Andrea Gutierrez';
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
-  protected readonly emailUrl = 'mailto:maribell426@hotmail.com';
+  protected readonly emailUrl = PORTFOLIO_EMAIL_URL;
+  protected readonly cvUrl = PORTFOLIO_CV_URL;
   readonly language = input.required<Language>();
   readonly projectsLink = input.required<string[]>();
   readonly sectionNavigationInfo = input.required<symbol>();

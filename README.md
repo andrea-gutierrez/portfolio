@@ -16,6 +16,7 @@ The site presents my profile, selected projects, experience, and technical exper
 | Technical skills | `/technical-expertise` | `/es/technical-expertise` |
 | Education | `/education` | `/es/education` |
 | Professional recommendations | `/professional-recommendations` | `/es/professional-recommendations` |
+| Contact | `/contact` | `/es/contact` |
 
 The former Highlights URLs redirect to Projects in the corresponding language. The language selector preserves the selected section. The navigation bar stays visible as visitors scroll. On smaller screens, the menu opens over the page without shifting its content. Escape closes the menu and returns focus to the menu button.
 

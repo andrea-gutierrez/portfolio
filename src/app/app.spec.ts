@@ -187,6 +187,7 @@ describe('App', () => {
       'Habilidades técnicas',
       'Estudios',
       'Recomendaciones',
+      'Contacto',
     ]);
     expect(nav?.querySelector('[aria-current="location"]')).toBe(links[0]);
     expect(links[1].getAttribute('href')).toBe('/es/featured-projects?source=direct');
@@ -247,7 +248,7 @@ describe('App', () => {
     }
   });
 
-  it.each(['hero', 'featured-projects', 'professional-recommendations'])(
+  it.each(['hero', 'featured-projects', 'professional-recommendations', 'contact'])(
     'keeps all sections in the layout when opening /es/%s',
     async (section) => {
       const scrollToAnchor = vi
@@ -268,6 +269,7 @@ describe('App', () => {
         'technical-expertise',
         'education',
         'professional-recommendations',
+        'contact',
       ]);
       expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
       if (section !== 'hero') expect(scrollToAnchor).toHaveBeenCalledWith(section);
@@ -285,7 +287,7 @@ describe('App', () => {
     },
   );
 
-  it('opens the final recommendations section and localizes its quotes and attribution', async () => {
+  it('opens the recommendations section and localizes its quotes and attribution', async () => {
     vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => {});
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -301,7 +303,7 @@ describe('App', () => {
     link?.click();
     await fixture.whenStable();
 
-    const section = page.querySelector('main > :last-child');
+    const section = page.querySelector('#professional-recommendations');
     const heading = section?.querySelector('h2');
     expect(router.url).toBe('/professional-recommendations');
     expect(document.activeElement).toBe(heading);

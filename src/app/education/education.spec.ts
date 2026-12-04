@@ -85,11 +85,11 @@ describe('Education', () => {
     );
     vi.spyOn(window, 'scrollY', 'get').mockReturnValue(500);
     window.dispatchEvent(new Event('scroll'));
-    await vi.waitFor(() => expect(router.url).toBe('/professional-recommendations'));
+    await vi.waitFor(() => expect(router.url).toBe('/contact'));
     await fixture.whenStable();
 
     expect(page.querySelector('nav [aria-current="location"]')?.getAttribute('href')).toBe(
-      '/professional-recommendations',
+      '/contact',
     );
     expect(document.activeElement).not.toBe(heading);
 

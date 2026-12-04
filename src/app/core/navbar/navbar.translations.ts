@@ -7,6 +7,7 @@ export const PORTFOLIO_SECTIONS = [
   'technical-expertise',
   'education',
   'professional-recommendations',
+  'contact',
 ] as const;
 
 export type PortfolioSection = (typeof PORTFOLIO_SECTIONS)[number];
@@ -39,6 +40,7 @@ export const PORTFOLIO_NAVIGATION_TRANSLATIONS = {
       'technical-expertise': 'Technical skills',
       education: 'Education',
       'professional-recommendations': 'Recommendations',
+      contact: 'Contact',
     },
   },
   es: {
@@ -54,6 +56,7 @@ export const PORTFOLIO_NAVIGATION_TRANSLATIONS = {
       'technical-expertise': 'Habilidades técnicas',
       education: 'Estudios',
       'professional-recommendations': 'Recomendaciones',
+      contact: 'Contacto',
     },
   },
 } satisfies Record<Language, PortfolioNavigationTranslation>;
