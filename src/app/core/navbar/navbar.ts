@@ -6,6 +6,7 @@ import {
   input,
   output,
   signal,
+  ViewEncapsulation,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -20,20 +21,12 @@ import {
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink],
+  encapsulation: ViewEncapsulation.None,
   host: {
     class: 'navbar',
     role: 'banner',
-    style: `
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(var(--size-touch-target), 1fr) minmax(0, auto);
-      align-items: center;
-      column-gap: 1.5rem;
-      margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
-      padding-block: 0.75rem;
-      border-block-end: 1px solid var(--color-divider);
-    `,
     '(keydown.escape)': 'closeFromKeyboard()',
+    '(focusout)': 'closeWhenFocusLeaves($event)',
   },
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
@@ -47,6 +40,7 @@ export class Navbar {
   readonly currentSectionActivated = output<PortfolioSection>();
   readonly skipContent = output<void>();
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
   protected readonly colorTheme = inject(ColorTheme);
   protected readonly isMenuOpen = signal(false);
@@ -62,7 +56,16 @@ export class Navbar {
     if (!this.isMenuOpen()) return;
 
     this.isMenuOpen.set(false);
-    this.menuToggle().nativeElement.focus();
+    this.menuToggle().nativeElement.focus({ preventScroll: true });
+  }
+
+  protected closeWhenFocusLeaves(event: FocusEvent): void {
+    if (
+      !(event.relatedTarget instanceof Node) ||
+      !this.host.nativeElement.contains(event.relatedTarget)
+    ) {
+      this.isMenuOpen.set(false);
+    }
   }
 
   protected activateSection(event: MouseEvent, section: PortfolioSection): void {

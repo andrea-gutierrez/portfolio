@@ -9,6 +9,8 @@ import {
   ErrorHandler,
   inject,
   Injector,
+  signal,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -26,10 +28,14 @@ import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
 
 const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
 const FOCUS_SECTION = Symbol('focus portfolio section');
+const NAVBAR_SCROLL_GAP = 8;
 
 @Component({
   selector: 'app-portfolio-layout',
-  host: { style: 'display: block' },
+  host: {
+    style: 'display: block',
+    '[style.--portfolio-scroll-offset.px]': 'portfolioScrollOffset()',
+  },
   imports: [
     Hero,
     ProfessionalExperience,
@@ -49,6 +55,9 @@ export class PortfolioLayout {
   private readonly errorHandler = inject(ErrorHandler);
   private readonly injector = inject(Injector);
   private readonly viewportScroller = inject(ViewportScroller);
+  private readonly navbar = viewChild.required<unknown, ElementRef<HTMLElement>>('navbar', {
+    read: ElementRef,
+  });
   private readonly sections = viewChildren<unknown, ElementRef<HTMLElement>>('portfolioSection', {
     read: ElementRef,
   });
@@ -84,6 +93,7 @@ export class PortfolioLayout {
     })),
   );
   protected readonly focusSectionInfo = FOCUS_SECTION;
+  protected readonly portfolioScrollOffset = signal(0);
   protected readonly projectsLink = computed(() => this.sectionLink('featured-projects'));
   protected readonly focusHeroHeading: boolean;
 
@@ -94,6 +104,9 @@ export class PortfolioLayout {
       info !== null &&
       'focusHeading' in info &&
       info.focusHeading === true;
+
+    this.viewportScroller.setOffset(() => [0, this.navbarScrollOffset()]);
+    this.destroyRef.onDestroy(() => this.viewportScroller.setOffset([0, 0]));
 
     afterRenderEffect({
       mixedReadWrite: () => {
@@ -108,7 +121,12 @@ export class PortfolioLayout {
       },
     });
 
-    afterNextRender({ read: () => this.observeScroll() });
+    afterNextRender({
+      read: () => {
+        this.observeScroll();
+        this.observeNavbarHeight();
+      },
+    });
   }
 
   protected setLanguage(language: Language): Promise<boolean> {
@@ -128,7 +146,7 @@ export class PortfolioLayout {
   }
 
   protected skipToContent(): void {
-    this.focusSection(this.activeSection(), false);
+    this.showSection(this.activeSection(), true);
   }
 
   private showSection(
@@ -148,17 +166,33 @@ export class PortfolioLayout {
       } else if (viewport?.scrollY) {
         this.viewportScroller.scrollToPosition([0, 0]);
       }
-      if (moveFocus) this.focusSection(section, true);
+      if (moveFocus) this.focusSection(section);
     }
     this.lastScrollPosition = viewport?.scrollY ?? 0;
   }
 
-  private focusSection(section: PortfolioSection, preventScroll: boolean): void {
+  private focusSection(section: PortfolioSection): void {
     const heading = this.document
       .getElementById(section)
       ?.querySelector<HTMLHeadingElement>('h1, h2');
     heading?.setAttribute('tabindex', '-1');
-    heading?.focus({ preventScroll });
+    heading?.focus({ preventScroll: true });
+  }
+
+  private navbarScrollOffset(): number {
+    return (
+      Math.ceil(this.navbar().nativeElement.getBoundingClientRect().height) + NAVBAR_SCROLL_GAP
+    );
+  }
+
+  private observeNavbarHeight(): void {
+    if (typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(() => {
+      this.portfolioScrollOffset.set(this.navbarScrollOffset());
+    });
+    observer.observe(this.navbar().nativeElement, { box: 'border-box' });
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   private observeScroll(): void {
@@ -196,7 +230,7 @@ export class PortfolioLayout {
       return PORTFOLIO_SECTIONS.at(-1) ?? 'hero';
     }
 
-    const activationLine = viewport.innerHeight / 3;
+    const activationLine = Math.max(viewport.innerHeight / 3, this.navbarScrollOffset());
     let active: PortfolioSection = 'hero';
     for (const { nativeElement } of this.sections()) {
       if (nativeElement.getBoundingClientRect().top > activationLine) break;

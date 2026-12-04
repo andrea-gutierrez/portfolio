@@ -89,6 +89,10 @@ app-portfolio-layout main {
   row-gap: var(--space-section-gap);
 }
 
+app-portfolio-layout main :focus {
+  scroll-margin-block-start: var(--portfolio-scroll-offset);
+}
+
 .section-heading {
   color: var(--color-heading);
   font-size: clamp(1.75rem, 3.5vw, 2.75rem);
