@@ -15,6 +15,11 @@ import { Language } from '../language';
 import { LINKEDIN_PROFILE_URL, SVELTE_FORMS_TITLE_ID } from '../portfolio-profile';
 import { HERO_TRANSLATIONS } from './hero.translations';
 
+const PORTFOLIO_CANONICAL_URLS = {
+  en: 'https://www.maribel-gutierrez.dev/',
+  es: 'https://www.maribel-gutierrez.dev/es',
+} as const;
+
 @Component({
   selector: 'app-hero',
   imports: [NgOptimizedImage, RouterLink],
@@ -55,6 +60,16 @@ export class Hero {
         name: 'description',
         content: HERO_TRANSLATIONS[language].description,
       });
+
+      const canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (canonical) {
+        canonical.href = PORTFOLIO_CANONICAL_URLS[language];
+      } else {
+        const link = this.document.createElement('link');
+        link.rel = 'canonical';
+        link.href = PORTFOLIO_CANONICAL_URLS[language];
+        this.document.head.append(link);
+      }
     });
   }
 }

@@ -79,6 +79,25 @@ describe('App', () => {
     );
   });
 
+  it('uses one canonical URL per language for the home and section routes', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+
+    for (const [path, canonical] of [
+      ['/es', 'https://www.maribel-gutierrez.dev/es'],
+      ['/es/featured-projects', 'https://www.maribel-gutierrez.dev/es'],
+      ['/professional-experience', 'https://www.maribel-gutierrez.dev/'],
+    ]) {
+      await router.navigateByUrl(path);
+      await fixture.whenStable();
+
+      const links = document.head.querySelectorAll('link[rel="canonical"]');
+      expect(links).toHaveLength(1);
+      expect(links[0].getAttribute('href')).toBe(canonical);
+    }
+  });
+
   describe('color theme', () => {
     const storageKey = 'portfolio-color-theme';
 
