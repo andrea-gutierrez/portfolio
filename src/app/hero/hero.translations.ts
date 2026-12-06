@@ -1,14 +1,15 @@
+export const HERO_TECHNOLOGIES = ['TypeScript', 'Angular', 'React', 'Next.js'] as const;
+
 export const HERO_TRANSLATIONS = {
   en: {
     role: 'Senior Frontend Engineer',
-    tagline:
-      'My experience spans enterprise frontend development, architectural decision-making, and leading technical initiatives. My background in electronic engineering brings a multidisciplinary perspective to software development.',
-    experience: '6+ years of software development experience.',
-    caseStudyType: 'Featured case study',
-    caseStudy: 'How I unified validation in existing forms',
+    tagline: 'I build frontends designed to evolve and help teams build better software.',
+    experience:
+      'My experience across frontend, backend, and embedded systems brings a broader engineering perspective to the way I design and build frontend applications.',
+    technologiesLabel: 'Primary technologies',
     linkedin: 'LinkedIn',
     email: 'Email',
-    downloadCv: 'Download CV (English)',
+    downloadCv: 'Download CV',
     portraitAlt: 'Portrait of Maribel Andrea Gutierrez',
     description:
       'Maribel Andrea Gutierrez, Senior Frontend Engineer specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
@@ -16,10 +17,10 @@ export const HERO_TRANSLATIONS = {
   es: {
     role: 'Ingeniera frontend sénior',
     tagline:
-      'Mi experiencia abarca el desarrollo frontend de aplicaciones empresariales, la toma de decisiones arquitectónicas y el liderazgo de iniciativas técnicas. Mi formación en ingeniería electrónica aporta una perspectiva multidisciplinaria al desarrollo de software.',
-    experience: 'Más de 6 años desarrollando software.',
-    caseStudyType: 'Caso de estudio destacado',
-    caseStudy: 'Cómo unifiqué la validación en formularios existentes',
+      'Desarrollo interfaces frontend pensadas para evolucionar y ayudo a los equipos a crear mejor software.',
+    experience:
+      'Mi experiencia en frontend, backend y sistemas embebidos me aporta una perspectiva de ingeniería más amplia al diseñar y desarrollar aplicaciones frontend.',
+    technologiesLabel: 'Tecnologías principales',
     linkedin: 'LinkedIn',
     email: 'Correo',
     downloadCv: 'Descargar CV (en inglés)',

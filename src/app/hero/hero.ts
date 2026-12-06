@@ -10,15 +10,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
 import { Language } from '../language';
-import {
-  LINKEDIN_PROFILE_URL,
-  PORTFOLIO_CV_URL,
-  PORTFOLIO_EMAIL_URL,
-  SVELTE_FORMS_TITLE_ID,
-} from '../portfolio-profile';
-import { HERO_TRANSLATIONS } from './hero.translations';
+import { LINKEDIN_PROFILE_URL, PORTFOLIO_CV_URL, PORTFOLIO_EMAIL_URL } from '../portfolio-profile';
+import { HERO_TECHNOLOGIES, HERO_TRANSLATIONS } from './hero.translations';
 
 const PORTFOLIO_CANONICAL_URLS = {
   en: 'https://www.maribel-gutierrez.dev/',
@@ -27,7 +21,7 @@ const PORTFOLIO_CANONICAL_URLS = {
 
 @Component({
   selector: 'app-hero',
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [NgOptimizedImage],
   host: { style: 'display: block' },
   templateUrl: './hero.html',
   styleUrl: './hero.css',
@@ -43,10 +37,8 @@ export class Hero {
   protected readonly emailUrl = PORTFOLIO_EMAIL_URL;
   protected readonly cvUrl = PORTFOLIO_CV_URL;
   readonly language = input.required<Language>();
-  readonly projectsLink = input.required<string[]>();
-  readonly sectionNavigationInfo = input.required<symbol>();
   readonly focusHeading = input(false);
-  protected readonly svelteFormsFragment = SVELTE_FORMS_TITLE_ID;
+  protected readonly technologies = HERO_TECHNOLOGIES;
   protected readonly content = computed(() => HERO_TRANSLATIONS[this.language()]);
 
   constructor() {

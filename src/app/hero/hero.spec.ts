@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Location, ViewportScroller } from '@angular/common';
+import { Location } from '@angular/common';
 import { NavigationEnd, provideRouter, Router } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
 import { App } from '../app';
@@ -38,27 +38,36 @@ describe('Hero', () => {
     expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Ingeniera frontend sénior.');
   });
 
-  it('renders the pitch and experience before the case study in both languages', async () => {
+  it('renders the pitch, experience, and primary technologies in both languages', async () => {
     const fixture = await openHero();
     const hero: HTMLElement = fixture.nativeElement;
     const tagline = hero.querySelector('.hero__tagline');
     const experience = hero.querySelector('.hero__experience');
     const englishTagline =
-      'My experience spans enterprise frontend development, architectural decision-making, and leading technical initiatives. My background in electronic engineering brings a multidisciplinary perspective to software development.';
-    const englishExperience = '6+ years of software development experience.';
+      'I build frontends designed to evolve and help teams build better software.';
+    const englishExperience =
+      'My experience across frontend, backend, and embedded systems brings a broader engineering perspective to the way I design and build frontend applications.';
+    const technologies = hero.querySelector('.hero__technologies');
 
     expect(hero.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
     expect(tagline?.textContent?.trim()).toBe(englishTagline);
     expect(experience?.textContent?.trim()).toBe(englishExperience);
     expect(tagline?.nextElementSibling).toBe(experience);
-    expect(experience?.nextElementSibling?.querySelector('.hero__link--primary')).toBeTruthy();
+    expect(experience?.nextElementSibling).toBe(technologies);
+    expect(technologies?.getAttribute('aria-label')).toBe('Primary technologies');
+    expect(
+      Array.from(technologies?.querySelectorAll('li') ?? [], (item) => item.textContent.trim()),
+    ).toEqual(['TypeScript', 'Angular', 'React', 'Next.js']);
 
     hero.querySelector<HTMLButtonElement>('button[lang="es"]')!.click();
     await fixture.whenStable();
     expect(tagline?.textContent?.trim()).toBe(
-      'Mi experiencia abarca el desarrollo frontend de aplicaciones empresariales, la toma de decisiones arquitectónicas y el liderazgo de iniciativas técnicas. Mi formación en ingeniería electrónica aporta una perspectiva multidisciplinaria al desarrollo de software.',
+      'Desarrollo interfaces frontend pensadas para evolucionar y ayudo a los equipos a crear mejor software.',
     );
-    expect(experience?.textContent?.trim()).toBe('Más de 6 años desarrollando software.');
+    expect(experience?.textContent?.trim()).toBe(
+      'Mi experiencia en frontend, backend y sistemas embebidos me aporta una perspectiva de ingeniería más amplia al diseñar y desarrollar aplicaciones frontend.',
+    );
+    expect(technologies?.getAttribute('aria-label')).toBe('Tecnologías principales');
     expect(TestBed.inject(Location).path()).toBe('/es');
 
     hero.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
@@ -67,7 +76,7 @@ describe('Hero', () => {
     expect(experience?.textContent?.trim()).toBe(englishExperience);
   });
 
-  it('renders the portrait and contact links in the active language', async () => {
+  it('renders the portrait and puts the CV download first in both languages', async () => {
     const fixture = await openHero('/es');
     const hero: HTMLElement = fixture.nativeElement.querySelector('app-hero');
     const portrait = hero.querySelector('img');
@@ -78,15 +87,19 @@ describe('Hero', () => {
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
-      'Cómo unifiqué la validación en formularios existentes',
+      'Descargar CV (en inglés)',
       'LinkedIn',
       'Correo',
     ]);
+    const primaryLink = hero.querySelector('.hero__link--primary');
+    expect(primaryLink).toBe(hero.querySelector('a'));
+    expect(primaryLink?.getAttribute('href')).toBe('/cv/Maribel-Gutierrez-CV-En.pdf');
+    expect(primaryLink?.hasAttribute('download')).toBe(true);
     expect(
       hero.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]'),
     ).toBeTruthy();
     expect(hero.querySelector('a[href="mailto:maribell426@hotmail.com"]')).toBeTruthy();
-    expect(hero.querySelectorAll('.hero__links a svg[aria-hidden="true"]')).toHaveLength(3);
+    expect(hero.querySelectorAll('.hero__actions a svg[aria-hidden="true"]')).toHaveLength(3);
 
     const english: HTMLButtonElement = fixture.nativeElement.querySelector('button[lang="en"]');
     english.click();
@@ -95,38 +108,10 @@ describe('Hero', () => {
       'Portrait of Maribel Andrea Gutierrez',
     );
     expect(Array.from(hero.querySelectorAll('a'), (link) => link.textContent.trim())).toEqual([
-      'How I standardized validations across existing forms',
+      'Download CV',
       'LinkedIn',
       'Email',
     ]);
-  });
-
-  it.each([
-    ['/?source=portfolio', '/featured-projects'],
-    ['/es?source=portfolio', '/es/featured-projects'],
-  ])('opens and focuses the Svelte case from %s', async (home, projects) => {
-    const fixture = await openHero(home);
-    const scrollToAnchor = vi
-      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
-      .mockImplementation(() => {});
-    const page: HTMLElement = fixture.nativeElement;
-    const primaryLink = page.querySelector<HTMLAnchorElement>('app-hero .hero__link--primary');
-    const fragment = 'featured-project-svelte-forms-title';
-    const caseHeading = page.querySelector('#' + fragment);
-    const panel = caseHeading?.closest<HTMLElement>('[role="tabpanel"]');
-    const destination = projects + '?source=portfolio#' + fragment;
-
-    page.querySelector<HTMLButtonElement>('#featured-project-eira-tab')!.click();
-    await fixture.whenStable();
-    expect(panel?.hidden).toBe(true);
-    expect(primaryLink?.getAttribute('href')).toBe(destination);
-    primaryLink?.click();
-    await fixture.whenStable();
-
-    expect(TestBed.inject(Location).path(true)).toBe(destination);
-    expect(panel?.hidden).toBe(false);
-    expect(scrollToAnchor).toHaveBeenCalledExactlyOnceWith(fragment);
-    expect(document.activeElement).toBe(caseHeading);
   });
 
   it('offers the skip action first and moves focus to the hero heading', async () => {

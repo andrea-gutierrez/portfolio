@@ -22,11 +22,7 @@ describe('App', () => {
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
     const hero = page.querySelector('app-hero');
-    expect(
-      hero
-        ?.querySelector('a[href="/featured-projects#featured-project-svelte-forms-title"]')
-        ?.textContent?.trim(),
-    ).toBe('How I standardized validations across existing forms');
+    expect(hero?.querySelector('a[download]')?.textContent?.trim()).toBe('Download CV');
     expect(
       hero
         ?.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]')
@@ -52,12 +48,8 @@ describe('App', () => {
     await fixture.whenStable();
     expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
     expect(
-      page
-        .querySelector(
-          'app-hero a[href="/es/featured-projects#featured-project-svelte-forms-title"]',
-        )
-        ?.textContent?.trim(),
-    ).toBe('Cómo unifiqué la validación en formularios existentes');
+      page.querySelector('app-hero a[download]')?.textContent?.trim(),
+    ).toBe('Descargar CV (en inglés)');
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
