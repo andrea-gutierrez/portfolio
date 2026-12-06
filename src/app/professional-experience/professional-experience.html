@@ -26,12 +26,10 @@
       @for (detail of entry.details; track $index) {
         <p class="experience__summary">{{ detail }}</p>
       }
-      @if (entry.caseFragment; as fragment) {
+      @if (entry.projectLink; as link) {
         <a
           class="experience__case-link"
-          [routerLink]="projectsLink()"
-          [fragment]="fragment"
-          [info]="sectionNavigationInfo()"
+          [routerLink]="link"
           queryParamsHandling="preserve"
         >
           {{ entry.caseStudy }}
@@ -51,9 +49,7 @@
   }
   <a
     class="experience__case-link"
-    [routerLink]="projectsLink()"
-    [fragment]="smartGlassFragment"
-    [info]="sectionNavigationInfo()"
+    [routerLink]="smartGlassLink()"
     queryParamsHandling="preserve"
   >
     {{ content().smartGlass.caseStudy }}

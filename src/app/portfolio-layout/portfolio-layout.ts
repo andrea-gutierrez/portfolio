@@ -21,6 +21,7 @@ import { Navbar } from '../core/navbar/navbar';
 import { PORTFOLIO_SECTIONS, PortfolioSection } from '../core/navbar/navbar.translations';
 import { Education } from '../education/education';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
+import { FOCUS_PROJECTS_SECTION } from '../featured-projects/featured-projects.routes';
 import { Hero } from '../hero/hero';
 import { Language } from '../language';
 import { ProfessionalExperience } from '../professional-experience/professional-experience';
@@ -73,12 +74,6 @@ export class PortfolioLayout {
       })),
     ),
   );
-  protected readonly caseStudyNavigation = computed(() => {
-    const navigation = this.navigation();
-    return navigation?.section === 'featured-projects' && navigation.fragment
-      ? navigation
-      : undefined;
-  });
   private lastScrollPosition = 0;
 
   private readonly segments = toSignal(this.route.url, { requireSync: true });
@@ -96,7 +91,6 @@ export class PortfolioLayout {
   );
   protected readonly focusSectionInfo = FOCUS_SECTION;
   protected readonly portfolioScrollOffset = signal(0);
-  protected readonly projectsLink = computed(() => this.sectionLink('featured-projects'));
   protected readonly focusHeroHeading: boolean;
 
   constructor() {
@@ -117,7 +111,7 @@ export class PortfolioLayout {
 
         this.showSection(
           navigation.section ?? 'hero',
-          navigation.info === FOCUS_SECTION,
+          navigation.info === FOCUS_SECTION || navigation.info === FOCUS_PROJECTS_SECTION,
           navigation.fragment,
         );
       },

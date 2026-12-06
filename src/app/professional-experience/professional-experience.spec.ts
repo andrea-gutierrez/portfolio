@@ -30,8 +30,8 @@ describe('ProfessionalExperience', () => {
         Array.from(page.querySelectorAll('app-portfolio-layout main > *'), (element) => element.id),
       ).toEqual([
         'hero',
-        'professional-experience',
         'featured-projects',
+        'professional-experience',
         'technical-expertise',
         'education',
         'professional-recommendations',
@@ -95,9 +95,9 @@ describe('ProfessionalExperience', () => {
     { prefix: '', project: 'smart-glass', label: 'Explore the Smart Glass project' },
     { prefix: '/es', project: 'smart-glass', label: 'Explorar el proyecto Smart Glass' },
   ])('links to the $project case for $prefix', async ({ prefix, project, label }) => {
-    const scrollToAnchor = vi
-      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
-      .mockImplementation(() => {});
+    const scroller = TestBed.inject(ViewportScroller);
+    vi.spyOn(scroller, 'scrollToAnchor').mockImplementation(() => {});
+    const scrollToPosition = vi.spyOn(scroller, 'scrollToPosition').mockImplementation(() => {});
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const router = TestBed.inject(Router);
@@ -105,10 +105,9 @@ describe('ProfessionalExperience', () => {
     await fixture.whenStable();
 
     const page: HTMLElement = fixture.nativeElement;
-    const fragment = `featured-project-${project}-title`;
-    const destination = `${prefix}/featured-projects?source=portfolio#${fragment}`;
+    const destination = `${prefix}/project/${project}?source=portfolio`;
     const link = page.querySelector<HTMLAnchorElement>(
-      `#professional-experience a[href$="#${fragment}"]`,
+      `#professional-experience a[href="${destination}"]`,
     );
     expect(link?.textContent.trim()).toBe(label);
     expect(link?.getAttribute('href')).toBe(destination);
@@ -116,9 +115,9 @@ describe('ProfessionalExperience', () => {
     await fixture.whenStable();
 
     expect(router.url).toBe(destination);
-    const heading = page.querySelector(`#${fragment}`);
+    const heading = page.querySelector('app-project-detail h1');
     expect(heading).not.toBeNull();
     expect(heading?.ownerDocument.activeElement).toBe(heading);
-    expect(scrollToAnchor).toHaveBeenLastCalledWith(fragment);
+    expect(scrollToPosition).toHaveBeenLastCalledWith([0, 0]);
   });
 });

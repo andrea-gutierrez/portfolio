@@ -28,7 +28,11 @@ interface FeaturedProjectDetail {
 
 interface FeaturedProjectTranslation {
   readonly title: string;
-  readonly tabLabel: string;
+  readonly cardTitle: string;
+  readonly cardSummary: string;
+  readonly cardStack: string;
+  readonly coverCaption: string;
+  readonly coverAlt: string;
   readonly role: string;
   readonly contributionTitle?: string;
   readonly contribution: string;
@@ -60,7 +64,13 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     translations: {
       en: {
         title: 'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
-        tabLabel: 'Svelte',
+        cardTitle: 'Reusable forms without disrupting releases',
+        cardSummary:
+          'Centralized form validation and led the gradual migration of approximately eight forms.',
+        cardStack: 'Svelte - Automated testing',
+        coverCaption: 'Reuse and validation diagram',
+        coverAlt:
+          'Before: each form has its own validation. After: the forms share components and validation.',
         role: 'Software Engineer',
         contribution:
           'I proposed and designed a library of reusable form components and led its adoption in a production application. I got the team lead on board, trained the developers, and migrated about 8 forms without slowing releases for a frontend team of 4 to 5 people.',
@@ -86,7 +96,13 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
       es: {
         title: 'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
-        tabLabel: 'Svelte',
+        cardTitle: 'Formularios reutilizables sin interrumpir las entregas',
+        cardSummary:
+          'Centralicé la validación y lideré la migración gradual de aproximadamente ocho formularios.',
+        cardStack: 'Svelte - Pruebas automatizadas',
+        coverCaption: 'Diagrama de reutilización y validación',
+        coverAlt:
+          'Antes: cada formulario tiene su propia validación. Después: los formularios comparten componentes y validaciones.',
         role: 'Ingeniera de Software',
         contribution:
           'Propuse, diseñé y lideré la adopción de una librería de componentes de formulario reutilizables en una aplicación en producción. Convencí al líder del equipo, capacité a los desarrolladores y migré cerca de 8 formularios sin frenar las entregas de un equipo frontend de 4 a 5 personas.',
@@ -209,7 +225,12 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     translations: {
       en: {
         title: 'EIRA · Low-cost respiratory support prototype, from hardware to app',
-        tabLabel: 'EIRA',
+        cardTitle: 'EIRA — Real-time respiratory monitoring',
+        cardSummary:
+          'Hardware, firmware, mobile development and independent device safety mechanisms.',
+        cardStack: 'Flutter - C++ - Embedded systems',
+        coverCaption: 'Photo of the EIRA prototype',
+        coverAlt: 'Green enclosure with a control panel, a face mask and a breathing tube.',
         role: 'Multidisciplinary team project',
         contributionTitle: 'My contribution',
         contribution:
@@ -258,7 +279,12 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
       es: {
         title: 'EIRA · Prototipo de apoyo respiratorio de bajo coste, del hardware a la app',
-        tabLabel: 'EIRA',
+        cardTitle: 'EIRA — Monitoreo respiratorio en tiempo real',
+        cardSummary:
+          'Hardware, firmware, desarrollo móvil y mecanismos de seguridad que operan de forma independiente en el dispositivo.',
+        cardStack: 'Flutter - C++ - Sistemas embebidos',
+        coverCaption: 'Foto del prototipo EIRA',
+        coverAlt: 'Caja verde con panel de control, mascarilla y tubo respiratorio.',
         role: 'Proyecto de equipo multidisciplinario',
         contributionTitle: 'Mi contribución',
         contribution:
@@ -324,7 +350,13 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     translations: {
       en: {
         title: 'Smart Glass Construction Monitor · IoT platform for construction site measurements',
-        tabLabel: 'Smart Glass',
+        cardTitle: 'Connected systems, independent architectures',
+        cardSummary:
+          'Frontend dashboards, system contracts and engineering practices for a computer vision platform.',
+        cardStack: 'React - Nextjs - IoT',
+        coverCaption: 'Measurement workflow diagram',
+        coverAlt:
+          'The workflow captures an image, detects the instrument, extracts the reading and displays the measurement.',
         role: 'Frontend, architecture, and engineering practices',
         contributionTitle: 'My contribution',
         contribution:
@@ -369,7 +401,13 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
       es: {
         title: 'Smart Glass Construction Monitor · Plataforma IoT para medir en obra',
-        tabLabel: 'Smart Glass',
+        cardTitle: 'Sistemas conectados, arquitecturas independientes',
+        cardSummary:
+          'Paneles frontend, contratos entre sistemas y prácticas de ingeniería para una plataforma de visión por computador.',
+        cardStack: 'React - Nextjs - IoT',
+        coverCaption: 'Diagrama del flujo de medición',
+        coverAlt:
+          'El flujo captura una imagen, detecta el instrumento, extrae la lectura y muestra la medición.',
         role: 'Frontend, arquitectura e ingeniería de procesos',
         contributionTitle: 'Mi contribución',
         contribution:
@@ -419,6 +457,10 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
 export const FEATURED_PROJECTS_TRANSLATIONS = {
   en: {
     title: 'Featured projects',
+    viewProject: 'View project',
+    backToProjects: 'Back to projects',
+    projectNavigation: 'Project navigation',
+    skipToProject: 'Skip to project content',
     contributionTitle: 'My contribution',
     overviewTitle: 'Project context',
     technologiesTitle: 'Technologies',
@@ -430,6 +472,10 @@ export const FEATURED_PROJECTS_TRANSLATIONS = {
   },
   es: {
     title: 'Proyectos destacados',
+    viewProject: 'Ver proyecto',
+    backToProjects: 'Volver a proyectos',
+    projectNavigation: 'Navegación del proyecto',
+    skipToProject: 'Saltar al contenido del proyecto',
     contributionTitle: 'Mi aportación',
     overviewTitle: 'Contexto del proyecto',
     technologiesTitle: 'Tecnologías',
@@ -441,7 +487,17 @@ export const FEATURED_PROJECTS_TRANSLATIONS = {
   },
 } satisfies Record<
   Language,
-  Record<'title' | 'contributionTitle' | 'overviewTitle' | 'technologiesTitle', string> & {
+  Record<
+    | 'title'
+    | 'viewProject'
+    | 'backToProjects'
+    | 'projectNavigation'
+    | 'skipToProject'
+    | 'contributionTitle'
+    | 'overviewTitle'
+    | 'technologiesTitle',
+    string
+  > & {
     statuses: Record<FeaturedProjectStatus, string>;
   }
 >;

@@ -1,0 +1,206 @@
+main,
+.projects__navigation {
+  max-inline-size: 68rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.projects__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.projects__navigation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-block-size: var(--size-touch-target);
+  font-weight: var(--font-title-weight);
+}
+
+.projects__back::before {
+  content: '';
+  inline-size: 0.42em;
+  block-size: 0.42em;
+  border-inline-start: 2px solid;
+  border-block-end: 2px solid;
+  transform: rotate(45deg);
+}
+
+.projects__navigation a,
+.projects__detail-link {
+  color: var(--color-accent);
+  text-underline-offset: var(--underline-offset);
+}
+
+.projects__navigation a:hover,
+.projects__detail-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.projects__skip {
+  position: absolute;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-action-border);
+  border-radius: var(--radius-control);
+  background: var(--color-action-background);
+  color: var(--color-action-text);
+  font: inherit;
+}
+
+.projects__skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.projects__navigation :focus-visible,
+.projects__title:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.projects__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.125rem, 2.5vw, 1.75rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.projects__title,
+.projects__subtitle,
+.projects__meta,
+.projects__figure {
+  margin: 0;
+}
+
+.projects__title {
+  max-inline-size: 31ch;
+  color: var(--color-heading);
+  font-size: clamp(1.75rem, 4.6vw, 3.75rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: var(--font-headline-tracking);
+  text-wrap: balance;
+}
+
+.projects__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.projects__emphasis {
+  color: var(--color-text);
+}
+
+.projects__status {
+  padding: 0.25em 0.6em;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  color: var(--color-subheading);
+  font-size: 0.875rem;
+}
+
+.projects__subtitle {
+  color: var(--color-subheading);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.3;
+}
+
+.projects__overview,
+.projects__contribution,
+.projects__detail-text {
+  margin-block: 0.5rem 0;
+  color: var(--color-text);
+  line-height: var(--font-body-leading);
+}
+
+.projects__contribution {
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  font-weight: var(--font-title-weight);
+}
+
+.projects__figure {
+  align-self: start;
+}
+
+.projects__figure figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.projects__cover {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 0.875rem;
+  filter: brightness(var(--project-cover-brightness, 1));
+}
+
+.projects__detail,
+.projects__technologies {
+  max-inline-size: 65ch;
+  margin: clamp(1.75rem, 4vw, 3rem) auto 0;
+}
+
+.projects__detail + .projects__detail,
+.projects__technologies {
+  padding-block-start: clamp(1.25rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.projects__slider {
+  margin-block-start: clamp(1.75rem, 4vw, 3rem);
+}
+
+ul.projects__detail-text,
+.projects__list--steps {
+  padding-inline-start: 1.5em;
+}
+
+.projects__detail li + li {
+  margin-block-start: 0.5em;
+}
+
+.projects__list {
+  margin-block: 0.75rem 0;
+  color: var(--color-text);
+  line-height: 1.55;
+}
+
+.projects__technologies .projects__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--font-title-weight);
+}
+
+@media (min-width: 58rem) {
+  .projects__header {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .projects__title,
+  .projects__meta {
+    grid-column: 1 / -1;
+  }
+
+  .projects__summary {
+    grid-column: 1;
+  }
+
+  .projects__figure {
+    grid-area: 3 / 2 / span 2;
+  }
+}

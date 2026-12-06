@@ -1,0 +1,107 @@
+<nav class="projects__navigation" [attr.aria-label]="labels().projectNavigation">
+  <button class="projects__skip" type="button" (click)="heading.focus()">
+    {{ labels().skipToProject }}
+  </button>
+  <a
+    class="projects__back"
+    [routerLink]="[language() === 'es' ? '/es' : '/', 'featured-projects']"
+    [info]="returnInfo"
+    queryParamsHandling="preserve"
+  >
+    {{ labels().backToProjects }}
+  </a>
+  <a
+    [routerLink]="alternateLink()"
+    [attr.hreflang]="alternateLanguage()"
+    [attr.lang]="alternateLanguage()"
+    queryParamsHandling="preserve"
+  >
+    {{ alternateLanguageLabel() }}
+  </a>
+</nav>
+<main aria-labelledby="project-title">
+  <article>
+    @let translation = project().translations[language()];
+    @let technologies = translation.technologies ?? project().technologies;
+    <header class="projects__header">
+      <h1 #heading id="project-title" class="projects__title" tabindex="-1">
+        {{ translation.title }}
+      </h1>
+      <p class="projects__meta">
+        <span>
+          <strong class="projects__emphasis">{{ project().team }}</strong> · {{ translation.role }}
+        </span>
+        <span class="projects__status" [attr.data-status]="project().status">
+          {{ labels().statuses[project().status] }}
+        </span>
+      </p>
+      <section class="projects__summary">
+        <h2 class="projects__subtitle">
+          {{ translation.contributionTitle ?? labels().contributionTitle }}
+        </h2>
+        <p class="projects__contribution">{{ translation.contribution }}</p>
+      </section>
+      <section class="projects__summary">
+        <h2 class="projects__subtitle">
+          {{ translation.overviewTitle ?? labels().overviewTitle }}
+        </h2>
+        <p class="projects__overview">{{ translation.overview }}</p>
+      </section>
+      <figure class="projects__figure">
+        <img
+          class="projects__cover"
+          [src]="cover() + '.webp'"
+          width="1200"
+          height="750"
+          [attr.srcset]="cover() + '-small.webp 600w, ' + cover() + '.webp 1200w'"
+          sizes="(min-width: 76rem) 33rem, (min-width: 58rem) 44vw, 88vw"
+          fetchpriority="high"
+          [alt]="translation.coverAlt"
+        />
+        <figcaption>{{ translation.coverCaption }}</figcaption>
+      </figure>
+    </header>
+    @if (slides(); as gallery) {
+      <app-image-slider class="projects__slider" [slides]="gallery" [language]="language()" />
+    }
+    @for (detail of translation.details; track detail.title) {
+      <section class="projects__detail">
+        <h2 class="projects__subtitle">{{ detail.title }}</h2>
+        @if (detail.text; as text) {
+          <p class="projects__detail-text">{{ text }}</p>
+        }
+        @if (detail.items; as items) {
+          <ul class="projects__detail-text">
+            @for (item of items; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+        @if (detail.steps?.length) {
+          <ol class="projects__list projects__list--steps" role="list">
+            @for (step of detail.steps; track $index) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+        }
+        @if (detail.link; as link) {
+          <p class="projects__detail-text">
+            <a class="projects__detail-link" [href]="link.href">{{ link.label }}</a>
+          </p>
+        }
+      </section>
+    }
+    @if (technologies?.length) {
+      <section class="projects__technologies">
+        <h2 class="projects__subtitle">
+          {{ translation.technologiesTitle ?? labels().technologiesTitle }}
+        </h2>
+        <ul class="projects__list" role="list">
+          @for (technology of technologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </article>
+</main>

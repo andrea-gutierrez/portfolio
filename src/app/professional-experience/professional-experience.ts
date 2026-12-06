@@ -1,7 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Language } from '../language';
-import { LINKEDIN_PROFILE_URL, SVELTE_FORMS_TITLE_ID } from '../portfolio-profile';
+import { projectLink } from '../featured-projects/featured-projects.routes';
+import { LINKEDIN_PROFILE_URL, SVELTE_FORMS_PROJECT_ID } from '../portfolio-profile';
 import { PROFESSIONAL_EXPERIENCE_TRANSLATIONS } from './professional-experience.translations';
 
 const EMPLOYMENT_HISTORY = [
@@ -11,14 +12,14 @@ const EMPLOYMENT_HISTORY = [
     company: 'SoftwareOne',
     start: '2021-09',
     end: '2024-03',
-    caseFragment: SVELTE_FORMS_TITLE_ID,
+    projectId: SVELTE_FORMS_PROJECT_ID,
   },
   {
     id: 'dinntec',
     company: 'Dinntec',
     start: '2017-02',
     end: '2021-05',
-    caseFragment: 'featured-project-eira-title',
+    projectId: 'eira',
   },
   { id: 'ez-apps', company: 'EZ Apps', start: '2016-08', end: '2017-02' },
 ] as const;
@@ -38,13 +39,11 @@ const EMPLOYMENT_HISTORY = [
 })
 export class ProfessionalExperience {
   readonly language = input.required<Language>();
-  readonly projectsLink = input.required<string[]>();
-  readonly sectionNavigationInfo = input.required<symbol>();
   protected readonly content = computed(
     () => PROFESSIONAL_EXPERIENCE_TRANSLATIONS[this.language()],
   );
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
-  protected readonly smartGlassFragment = 'featured-project-smart-glass-title';
+  protected readonly smartGlassLink = computed(() => projectLink(this.language(), 'smart-glass'));
   protected readonly entries = computed(() => {
     const formatter = new Intl.DateTimeFormat(this.language(), {
       month: 'short',
@@ -55,7 +54,7 @@ export class ProfessionalExperience {
     return EMPLOYMENT_HISTORY.map((entry) => ({
       ...entry,
       ...this.content().roles[entry.id],
-      caseFragment: 'caseFragment' in entry ? entry.caseFragment : null,
+      projectLink: 'projectId' in entry ? projectLink(this.language(), entry.projectId) : null,
       startLabel: formatter.format(new Date(entry.start)),
       endLabel: formatter.format(new Date(entry.end)),
     }));

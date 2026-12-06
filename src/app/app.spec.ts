@@ -256,8 +256,8 @@ describe('App', () => {
 
       expect(sections.map((element) => element.id)).toEqual([
         'hero',
-        'professional-experience',
         'featured-projects',
+        'professional-experience',
         'technical-expertise',
         'education',
         'professional-recommendations',
@@ -379,7 +379,7 @@ describe('App', () => {
     expect(heading).not.toBeNull();
     expect(scrollToAnchor).toHaveBeenLastCalledWith(fragment);
     if (section.endsWith('/featured-projects')) {
-      expect(heading?.closest<HTMLElement>('[role="tabpanel"]')?.hidden).toBe(false);
+      expect(heading?.closest('li')?.querySelector('a[href*="/project/"]')).not.toBeNull();
     }
   });
 });

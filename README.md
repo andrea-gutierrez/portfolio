@@ -20,6 +20,12 @@ The site presents my profile, selected projects, experience, and technical exper
 
 The former Highlights URLs redirect to Projects in the corresponding language. The language selector preserves the selected section. The navigation bar stays visible as visitors scroll. On smaller screens, the menu opens over the page without shifting its content. Escape closes the menu and returns focus to the menu button.
 
+### Project case studies
+
+Project cards appear between the hero and professional experience. Each card opens a case study at `/project/:id` in English or `/es/project/:id` in Spanish. The current IDs are `svelte-forms`, `eira`, and `smart-glass`.
+
+To add a project, add an entry to [the project catalog](src/app/featured-projects/featured-projects.translations.ts) with a unique URL-friendly ID, organization, and English and Spanish content. The card grid and detail template read the same entry. Add both cover sizes under `public/featured-projects/` and list both localized URLs in `public/sitemap.xml`.
+
 ## Engineering overview
 
 - **Framework:** Angular 22.3 with standalone components and TypeScript.
