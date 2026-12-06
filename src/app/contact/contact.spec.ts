@@ -16,7 +16,8 @@ describe('Contact', () => {
       nav: 'Contact',
       heading: "Let's connect",
       invitation:
-        "Interested in discussing frontend engineering, Angular opportunities, or complex software products? I'd be happy to hear from you.",
+        "Interested in discussing frontend opportunities, engineering challenges, or complex software products? I'd be happy to hear from you.",
+      availability: 'Open to frontend roles',
       details: 'Medellín, Colombia · Spanish & English',
       actions: ['Email me', 'LinkedIn', 'Download CV'],
       nextLanguage: 'es',
@@ -29,7 +30,8 @@ describe('Contact', () => {
       nav: 'Contacto',
       heading: 'Conectemos',
       invitation:
-        '¿Te interesa conversar sobre ingeniería frontend, oportunidades con Angular o productos de software complejos? Me encantaría saber de ti.',
+        '¿Te interesa conversar sobre oportunidades en frontend, retos de ingeniería o productos de software complejos? Me encantaría saber de ti.',
+      availability: 'Abierta a roles de frontend',
       details: 'Medellín, Colombia · Español e inglés',
       actions: ['Escríbeme', 'LinkedIn', 'Descargar CV (en inglés)'],
       nextLanguage: 'en',
@@ -61,6 +63,7 @@ describe('Contact', () => {
     expect(section?.getAttribute('aria-labelledby')).toBe(heading?.id);
     expect(heading?.textContent?.trim()).toBe(content.heading);
     expect(section?.textContent).toContain(content.invitation);
+    expect(section?.textContent).toContain(content.availability);
     expect(section?.textContent).toContain(content.details);
 
     const actions = Array.from(section?.querySelectorAll('a') ?? []);

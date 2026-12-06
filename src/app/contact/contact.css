@@ -1,5 +1,6 @@
 .section-heading,
 .contact__invitation,
+.contact__availability,
 .contact__details,
 .contact__actions {
   margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
@@ -13,6 +14,7 @@
 }
 
 .contact__invitation,
+.contact__availability,
 .contact__details {
   line-height: var(--font-body-leading);
 }
@@ -26,6 +28,12 @@
 .contact__details {
   margin-block: 0;
   color: var(--color-text-muted);
+}
+
+.contact__availability {
+  margin-block: 0;
+  color: var(--color-text);
+  font-weight: 700;
 }
 
 .contact__actions {

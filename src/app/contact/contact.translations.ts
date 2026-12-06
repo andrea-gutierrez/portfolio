@@ -4,7 +4,8 @@ export const CONTACT_TRANSLATIONS = {
   en: {
     heading: "Let's connect",
     invitation:
-      "Interested in discussing frontend engineering, Angular opportunities, or complex software products? I'd be happy to hear from you.",
+      "Interested in discussing frontend opportunities, engineering challenges, or complex software products? I'd be happy to hear from you.",
+    availability: 'Open to frontend roles',
     details: 'Medellín, Colombia · Spanish & English',
     email: 'Email me',
     linkedin: 'LinkedIn',
@@ -13,7 +14,8 @@ export const CONTACT_TRANSLATIONS = {
   es: {
     heading: 'Conectemos',
     invitation:
-      '¿Te interesa conversar sobre ingeniería frontend, oportunidades con Angular o productos de software complejos? Me encantaría saber de ti.',
+      '¿Te interesa conversar sobre oportunidades en frontend, retos de ingeniería o productos de software complejos? Me encantaría saber de ti.',
+    availability: 'Abierta a roles de frontend',
     details: 'Medellín, Colombia · Español e inglés',
     email: 'Escríbeme',
     linkedin: 'LinkedIn',
@@ -24,6 +26,7 @@ export const CONTACT_TRANSLATIONS = {
   {
     heading: string;
     invitation: string;
+    availability: string;
     details: string;
     email: string;
     linkedin: string;
