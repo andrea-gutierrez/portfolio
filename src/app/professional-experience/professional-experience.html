@@ -23,7 +23,7 @@
         <p class="experience__takeaway">{{ entry.takeaway }}</p>
       }
       <p class="experience__summary">{{ entry.summary }}</p>
-      @for (detail of entry.details; track detail) {
+      @for (detail of entry.details; track $index) {
         <p class="experience__summary">{{ detail }}</p>
       }
       @if (entry.caseFragment; as fragment) {
@@ -46,7 +46,7 @@
   <p class="experience__role">{{ content().smartGlass.status }}</p>
   <p class="experience__takeaway">{{ content().smartGlass.takeaway }}</p>
   <p class="experience__summary">{{ content().smartGlass.summary }}</p>
-  @for (detail of content().smartGlass.details; track detail) {
+  @for (detail of content().smartGlass.details; track $index) {
     <p class="experience__summary">{{ detail }}</p>
   }
   <a

@@ -47,14 +47,14 @@
       }
       @if (detail.items; as items) {
         <ul class="projects__detail-text">
-          @for (item of items; track item) {
+          @for (item of items; track $index) {
             <li>{{ item }}</li>
           }
         </ul>
       }
       @if (detail.steps?.length) {
         <ol class="projects__list projects__list--steps" role="list">
-          @for (step of detail.steps; track step) {
+          @for (step of detail.steps; track $index) {
             <li>
               @if (!$first) {
                 <span class="projects__step-arrow" aria-hidden="true">→</span>
