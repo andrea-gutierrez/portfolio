@@ -1,9 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Language } from '../language';
-import {
-  ANGULAR_TECHNOLOGIES,
-  TECHNICAL_EXPERTISE_TRANSLATIONS,
-} from './technical-expertise.translations';
+import { TECHNICAL_EXPERTISE_TRANSLATIONS } from './technical-expertise.translations';
 import type { TechnicalExpertiseCategoryIcon } from './technical-expertise.translations';
 
 const TECHNICAL_EXPERTISE_CATEGORY_ICONS: Record<TechnicalExpertiseCategoryIcon, string> = {
@@ -35,6 +32,5 @@ const TECHNICAL_EXPERTISE_CATEGORY_ICONS: Record<TechnicalExpertiseCategoryIcon,
 export class TechnicalExpertise {
   readonly language = input.required<Language>();
   protected readonly content = computed(() => TECHNICAL_EXPERTISE_TRANSLATIONS[this.language()]);
-  protected readonly angularTechnologies = ANGULAR_TECHNOLOGIES;
   protected readonly categoryIcons = TECHNICAL_EXPERTISE_CATEGORY_ICONS;
 }
