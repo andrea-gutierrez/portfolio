@@ -44,7 +44,9 @@ describe('ProfessionalExperience', () => {
       expect(section?.querySelector('h2')?.textContent?.trim()).toBe(title);
       const entries = Array.from(section?.querySelectorAll('ol > li') ?? []);
       expect(section?.querySelector('#experience-approach')?.textContent?.trim()).toBe(
-        prefix ? 'Mi forma de hacer ingeniería' : 'How I approach engineering',
+        prefix
+          ? 'Distintos sistemas. Una misma forma de hacer ingeniería.'
+          : 'Different systems. A consistent engineering mindset.',
       );
       expect(entries.map((entry) => entry.querySelector('h3')?.textContent?.trim())).toEqual([
         'Anelen Amplify',
@@ -55,26 +57,77 @@ describe('ProfessionalExperience', () => {
       const closing = section?.querySelector('#experience-smart-glass');
       expect(closing?.textContent?.trim()).toBe('Smart Glass Construction Monitor');
       expect(section?.querySelector('ol')?.contains(closing ?? null)).toBe(false);
-      expect(closing?.parentElement?.textContent).toContain(
-        prefix ? 'Proyecto colaborativo en desarrollo' : 'Collaborative project in development',
+      const currentWork = closing?.closest('section');
+      expect(currentWork?.querySelector('h3')?.textContent?.trim()).toBe(
+        prefix ? 'Trabajo actual' : 'Current Work',
       );
+      expect(currentWork?.textContent).toContain(
+        prefix ? 'ColKoLabs · Colombia y Australia' : 'ColKoLabs · Colombia & Australia',
+      );
+      expect(currentWork?.textContent).toContain(
+        prefix ? 'Prototipo en desarrollo' : 'Prototype in development',
+      );
+      const diagram = currentWork?.querySelector('img');
+      expect(diagram?.getAttribute('src')).toBe('/featured-projects/smart-glass-cover.webp');
+      expect(diagram?.alt).toMatch(prefix ? /medición/ : /measurement/);
+      expect(diagram?.getAttribute('loading')).toBe('lazy');
       expect(entries[1].textContent).toContain(role);
-      expect(entries[1].textContent).toMatch(
-        /Angular[\s\S]*Nx[\s\S]*RxJS and NgRx|Angular[\s\S]*Nx[\s\S]*RxJS y NgRx/,
+      expect(entries.map((entry) => entry.querySelector('h4')?.textContent?.trim())).toEqual(
+        prefix
+          ? [
+              'Asumir la responsabilidad del frontend desde el inicio',
+              'Construir software mantenible más allá de cada funcionalidad',
+              'Pensar más allá de la interfaz',
+              'Sentar las bases en la entrega de software',
+            ]
+          : [
+              'Taking ownership of a frontend from the ground up',
+              'Building maintainable software beyond individual features',
+              'Thinking beyond the user interface',
+              'Building my foundations in software delivery',
+            ],
       );
-      expect(entries[1].textContent).toContain('TDD');
+      expect(entries[0].querySelector('strong')?.textContent).toContain(
+        prefix ? 'desde la arquitectura' : 'from architecture',
+      );
+      expect(entries[1].textContent).toMatch(/Angular[\s\S]*Nx[\s\S]*RxJS (and|y) NgRx/);
+      expect(entries[1].textContent).toContain(
+        prefix ? 'pruebas automatizadas' : 'automated tests',
+      );
       expect(entries[1].textContent).toContain(
         prefix ? 'migré cerca de ocho formularios' : 'migrated approximately eight forms',
       );
-      expect(Array.from(entries[1].querySelectorAll('time'), (date) => date.dateTime)).toEqual([
-        '2021-09',
-        '2024-03',
+      expect(
+        entries.map((entry) => Array.from(entry.querySelectorAll('time'), (date) => date.dateTime)),
+      ).toEqual([
+        ['2025-02', '2025-12'],
+        ['2021-09', '2024-03'],
+        ['2017-02', '2021-05'],
+        ['2016-08', '2017-02'],
       ]);
-      const contact = section?.querySelector('a[href^="https://www.linkedin.com/"]');
-      expect(contact?.textContent?.trim()).toBe(
-        prefix ? 'Conversemos por LinkedIn' : 'Let’s connect on LinkedIn',
-      );
-      expect(contact?.getAttribute('href')).toBe('https://www.linkedin.com/in/maribel-gutierrez/');
+      for (const [index, expectedRole] of (prefix
+        ? ['Desarrolladora Frontend Senior', role, 'Desarrolladora Full-Stack', role]
+        : ['Senior Frontend Developer', role, 'Full-Stack Developer', role]
+      ).entries()) {
+        expect(entries[index].textContent).toContain(expectedRole);
+      }
+      expect(entries.every((entry) => entry.firstElementChild?.querySelector('time'))).toBe(true);
+      const technologyLabel = prefix ? 'Tecnologías utilizadas' : 'Technologies used';
+      expect(
+        entries.map((entry) => {
+          const list = entry.querySelector(`ul[aria-label="${technologyLabel}"]`);
+          return list ? Array.from(list.children, (item) => item.textContent.trim()) : null;
+        }),
+      ).toEqual([
+        ['React', 'TypeScript', 'Sanity CMS', prefix ? 'APIs REST' : 'REST APIs'],
+        ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Nx', 'Svelte'],
+        ['Python', 'Flutter', prefix ? 'Sistemas embebidos' : 'Embedded systems'],
+        null,
+      ]);
+      expect(entries.map((entry) => entry.querySelectorAll('a').length)).toEqual([0, 1, 1, 0]);
+      expect(section?.querySelector('a[href^="https://www.linkedin.com/"]')).toBeNull();
+      expect(page.querySelector('#hero a[href^="https://www.linkedin.com/"]')).not.toBeNull();
+      expect(page.querySelector('#contact a[href^="https://www.linkedin.com/"]')).not.toBeNull();
       expect(scrollToAnchor).toHaveBeenCalledWith('professional-experience');
 
       page.querySelector<HTMLButtonElement>(`button[lang="${next}"]`)?.click();

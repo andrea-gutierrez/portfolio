@@ -2,36 +2,48 @@
   {{ content().title }}
 </h2>
 <div class="experience__introduction">
-  <h3 class="experience__company" id="experience-approach">{{ content().approachTitle }}</h3>
+  <h3 class="experience__editorial-title" id="experience-approach">
+    {{ content().approachTitle }}
+  </h3>
   <p class="experience__summary">{{ content().approach }}</p>
 </div>
 
 <ol class="experience__timeline" role="list" [attr.aria-label]="content().timelineLabel">
   @for (entry of entries(); track entry.id) {
-    <li
-      class="experience__entry"
-      [class.experience__entry--featured]="entry.id === 'softwareone'"
-    >
-      <h3 class="experience__company" [id]="'experience-' + entry.id">{{ entry.company }}</h3>
+    <li class="experience__entry">
       <p class="experience__dates">
         <time [attr.datetime]="entry.start">{{ entry.startLabel }}</time>
         –
         <time [attr.datetime]="entry.end">{{ entry.endLabel }}</time>
       </p>
+      <h3 class="experience__company" [id]="'experience-' + entry.id">{{ entry.company }}</h3>
       <p class="experience__role">{{ entry.role }}</p>
-      @if (entry.takeaway) {
-        <p class="experience__takeaway">{{ entry.takeaway }}</p>
-      }
-      <p class="experience__summary">{{ entry.summary }}</p>
+      <h4 class="experience__narrative-title">{{ entry.headline }}</h4>
+      <p class="experience__summary">
+        @if (entry.emphasis) {
+          <strong>{{ entry.emphasis }}</strong>{{ ' ' }}
+        }
+        {{ entry.summary }}
+      </p>
       @for (detail of entry.details; track $index) {
         <p class="experience__summary">{{ detail }}</p>
       }
-      @if (entry.projectLink; as link) {
-        <a
-          class="experience__case-link"
-          [routerLink]="link"
-          queryParamsHandling="preserve"
+      @if ('contribution' in entry) {
+        <p class="experience__summary experience__contribution">{{ entry.contribution }}</p>
+      }
+      @if (entry.technologies.length) {
+        <ul
+          class="experience__technologies"
+          role="list"
+          [attr.aria-label]="content().technologiesLabel"
         >
+          @for (technology of entry.technologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
+      }
+      @if (entry.projectLink; as link) {
+        <a class="experience__case-link" [routerLink]="link" queryParamsHandling="preserve">
           {{ entry.caseStudy }}
         </a>
       }
@@ -39,25 +51,35 @@
   }
 </ol>
 
-<div class="experience__closing">
-  <h3 class="experience__company" id="experience-smart-glass">{{ content().smartGlass.title }}</h3>
-  <p class="experience__role">{{ content().smartGlass.status }}</p>
-  <p class="experience__takeaway">{{ content().smartGlass.takeaway }}</p>
-  <p class="experience__summary">{{ content().smartGlass.summary }}</p>
-  @for (detail of content().smartGlass.details; track $index) {
-    <p class="experience__summary">{{ detail }}</p>
-  }
-  <a
-    class="experience__case-link"
-    [routerLink]="smartGlassLink()"
-    queryParamsHandling="preserve"
-  >
-    {{ content().smartGlass.caseStudy }}
-  </a>
-</div>
-
-<p class="experience__contact">
-  <a class="experience__contact-link" [href]="linkedinProfileUrl">
-    {{ content().contact }}
-  </a>
-</p>
+<section class="experience__closing" aria-labelledby="experience-current-work">
+  <div>
+    <h3 class="experience__company" id="experience-current-work">
+      {{ content().smartGlass.sectionTitle }}
+    </h3>
+    <p class="experience__editorial-title">{{ content().smartGlass.headline }}</p>
+    <h4 class="experience__narrative-title" id="experience-smart-glass">
+      {{ content().smartGlass.title }}
+    </h4>
+    <p class="experience__role">{{ content().smartGlass.team }}</p>
+    <p class="experience__status">{{ content().smartGlass.status }}</p>
+    <p class="experience__summary">{{ content().smartGlass.summary }}</p>
+    <p class="experience__summary">{{ content().smartGlass.collaboration }}</p>
+    <a class="experience__case-link" [routerLink]="smartGlassLink()" queryParamsHandling="preserve">
+      {{ content().smartGlass.caseStudy }}
+    </a>
+  </div>
+  <img
+    class="experience__diagram"
+    ngSrc="/featured-projects/smart-glass-cover.webp"
+    srcset="
+      /featured-projects/smart-glass-cover-small.webp  600w,
+      /featured-projects/smart-glass-cover.webp       1200w
+    "
+    sizes="(min-width: 85rem) 31rem, (min-width: 64rem) 40vw, 88vw"
+    width="1200"
+    height="750"
+    loading="lazy"
+    disableOptimizedSrcset
+    [alt]="content().smartGlass.diagramAlt"
+  />
+</section>
