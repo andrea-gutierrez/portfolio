@@ -381,5 +381,14 @@ describe('App', () => {
     if (section.endsWith('/featured-projects')) {
       expect(heading?.closest('li')?.querySelector('a[href*="/project/"]')).not.toBeNull();
     }
+
+    const isSpanish = section.startsWith('/es/');
+    const alternateSection = isSpanish ? section.slice(3) : `/es${section}`;
+    const alternateLanguage = isSpanish ? 'en' : 'es';
+    page.querySelector<HTMLButtonElement>(`button[lang="${alternateLanguage}"]`)?.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe(`${alternateSection}?source=direct#${fragment}`);
+    expect(scrollToAnchor).toHaveBeenCalledTimes(1);
   });
 });

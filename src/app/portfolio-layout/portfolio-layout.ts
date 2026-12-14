@@ -18,7 +18,6 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Contact } from '../contact/contact';
 import { Navbar } from '../core/navbar/navbar';
-import { PORTFOLIO_SECTIONS, PortfolioSection } from '../core/navbar/navbar.translations';
 import { Education } from '../education/education';
 import { FeaturedProjects } from '../featured-projects/featured-projects';
 import { FOCUS_PROJECTS_SECTION } from '../featured-projects/featured-projects.routes';
@@ -27,6 +26,12 @@ import { Language } from '../language';
 import { ProfessionalExperience } from '../professional-experience/professional-experience';
 import { ProfessionalRecommendations } from '../professional-recommendations/professional-recommendations';
 import { TechnicalExpertise } from '../technical-expertise/technical-expertise';
+import {
+  PORTFOLIO_SECTIONS,
+  portfolioSectionLink,
+  readPortfolioPath,
+  type PortfolioSection,
+} from './portfolio-navigation';
 
 const PRESERVE_SCROLL = Symbol('preserve portfolio scroll');
 const FOCUS_SECTION = Symbol('focus portfolio section');
@@ -77,16 +82,14 @@ export class PortfolioLayout {
   private lastScrollPosition = 0;
 
   private readonly segments = toSignal(this.route.url, { requireSync: true });
-  protected readonly language = computed(() => (this.segments()[0]?.path === 'es' ? 'es' : 'en'));
-  private readonly routeSection = computed(() => {
-    const path = this.segments()[this.language() === 'es' ? 1 : 0]?.path;
-    return PORTFOLIO_SECTIONS.find((section) => section === path) ?? null;
-  });
+  private readonly portfolioPath = computed(() => readPortfolioPath(this.segments()));
+  protected readonly language = computed(() => this.portfolioPath()?.language ?? 'en');
+  private readonly routeSection = computed(() => this.portfolioPath()?.section ?? null);
   protected readonly activeSection = computed(() => this.routeSection() ?? 'hero');
   protected readonly sectionLinks = computed(() =>
     PORTFOLIO_SECTIONS.map((section) => ({
       section,
-      commands: this.sectionLink(section === 'hero' ? null : section),
+      commands: portfolioSectionLink(this.language(), section === 'hero' ? null : section),
     })),
   );
   protected readonly focusSectionInfo = FOCUS_SECTION;
@@ -127,11 +130,6 @@ export class PortfolioLayout {
 
   protected setLanguage(language: Language): Promise<boolean> {
     return this.navigate(language, this.routeSection());
-  }
-
-  private sectionLink(section: PortfolioSection | null, language = this.language()): string[] {
-    const prefix = language === 'es' ? '/es' : '/';
-    return section ? [prefix, section] : [prefix];
   }
 
   protected revisitSection(section: PortfolioSection): void {
@@ -240,7 +238,7 @@ export class PortfolioLayout {
     section: PortfolioSection | null,
     replaceUrl = false,
   ): Promise<boolean> {
-    return this.router.navigate(this.sectionLink(section, language), {
+    return this.router.navigate(portfolioSectionLink(language, section), {
       queryParamsHandling: 'preserve',
       preserveFragment: true,
       replaceUrl,

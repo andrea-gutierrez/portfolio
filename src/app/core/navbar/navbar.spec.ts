@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { routes } from '../../app.routes';
 import { Navbar } from './navbar';
-import { PORTFOLIO_SECTIONS } from './navbar.translations';
+import { PORTFOLIO_SECTIONS } from '../../portfolio-layout/portfolio-navigation';
 
 @Component({
   imports: [Navbar],

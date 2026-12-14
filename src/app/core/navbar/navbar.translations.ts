@@ -1,16 +1,5 @@
 import { Language } from '../../language';
-
-export const PORTFOLIO_SECTIONS = [
-  'hero',
-  'featured-projects',
-  'professional-experience',
-  'technical-expertise',
-  'education',
-  'professional-recommendations',
-  'contact',
-] as const;
-
-export type PortfolioSection = (typeof PORTFOLIO_SECTIONS)[number];
+import type { PortfolioSection } from '../../portfolio-layout/portfolio-navigation';
 
 export const PORTFOLIO_LANGUAGE_LABELS = {
   en: { short: 'EN', name: 'English' },

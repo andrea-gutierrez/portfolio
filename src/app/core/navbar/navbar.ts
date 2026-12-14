@@ -11,11 +11,11 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Language } from '../../language';
+import type { PortfolioSection } from '../../portfolio-layout/portfolio-navigation';
 import { ColorTheme } from '../color-theme';
 import {
   PORTFOLIO_LANGUAGE_LABELS,
   PORTFOLIO_NAVIGATION_TRANSLATIONS,
-  PortfolioSection,
 } from './navbar.translations';
 
 @Component({
