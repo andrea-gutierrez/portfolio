@@ -2,8 +2,10 @@
   {{ content().title }}
 </h2>
 
-@if (content().translation; as translation) {
-  <p class="recommendations__translation">{{ translation }}</p>
+<p class="recommendations__introduction">{{ content().introduction }}</p>
+
+@if (content().translationNote; as translationNote) {
+  <p class="recommendations__translation-note">{{ translationNote }}</p>
 }
 
 <ul class="recommendations__list" role="list">
@@ -12,12 +14,11 @@
     <li>
       <figure class="recommendations__entry">
         <h3>{{ translation.topic }}</h3>
-        <blockquote [attr.cite]="sourceUrl" [lang]="language()">
-          <p>“{{ translation.quote }}”</p>
+        <blockquote [lang]="language()">
+          <p>{{ translation.quote }}</p>
         </blockquote>
         <figcaption>
           <strong>{{ recommendation.name }}</strong>
-          <span>{{ translation.role }} · {{ recommendation.company }}</span>
           <span>{{ translation.relationship }}</span>
         </figcaption>
       </figure>

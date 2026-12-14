@@ -299,7 +299,7 @@ describe('App', () => {
     const heading = section?.querySelector('h2');
     expect(router.url).toBe('/professional-recommendations');
     expect(document.activeElement).toBe(heading);
-    expect(heading?.textContent?.trim()).toBe('Professional recommendations');
+    expect(heading?.textContent?.trim()).toBe('Professional Recommendations');
     expect(section?.querySelector('blockquote[lang="en"]')?.textContent).toContain(
       'demonstrates a keen intellect',
     );
@@ -328,7 +328,12 @@ describe('App', () => {
     expect(router.url).toBe('/es/professional-recommendations');
     expect(heading?.textContent?.trim()).toBe('Recomendaciones profesionales');
     expect(section?.querySelector('blockquote[lang="es"]')?.textContent).toContain('ingenio');
-    expect(section?.textContent).toContain('Traducción del original en inglés');
+    expect(section?.textContent).toContain(
+      'Perspectivas de las personas con quienes he trabajado.',
+    );
+    expect(section?.textContent).toContain(
+      'Traducción de las recomendaciones originales en inglés',
+    );
     expect(section?.textContent).toContain('Fue líder técnico en SoftwareOne');
     expect(section?.querySelectorAll('blockquote[lang="es"]')).toHaveLength(3);
     expect(guillermo?.querySelector('blockquote')?.textContent).toContain(

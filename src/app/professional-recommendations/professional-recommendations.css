@@ -1,5 +1,6 @@
 .section-heading,
-.recommendations__translation,
+.recommendations__introduction,
+.recommendations__translation-note,
 .recommendations__list,
 .recommendations__source {
   margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
@@ -7,12 +8,19 @@
 }
 
 .section-heading {
-  margin-block: 0 var(--space-section-heading);
+  margin-block: 0 0.75rem;
 }
 
-.recommendations__translation {
-  margin-block: 0 0.75rem;
+.recommendations__introduction {
+  margin-block: 0 var(--space-section-heading);
   color: var(--color-text-muted);
+  line-height: var(--font-body-leading);
+}
+
+.recommendations__translation-note {
+  margin-block: calc(-1 * var(--space-section-heading) + 0.75rem) 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
 }
 
 .recommendations__list {
@@ -36,6 +44,10 @@
   line-height: var(--font-body-leading);
 }
 
+.recommendations__list > li {
+  min-inline-size: 0;
+}
+
 .recommendations__entry h3 {
   margin: 0;
   color: var(--color-subheading);
@@ -47,6 +59,10 @@
 .recommendations__entry blockquote,
 .recommendations__entry p {
   margin: 0;
+}
+
+.recommendations__entry blockquote {
+  font-weight: 400;
 }
 
 .recommendations__entry figcaption {
