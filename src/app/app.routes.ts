@@ -1,5 +1,4 @@
-import { inject } from '@angular/core';
-import { RedirectFunction, Router, Routes, UrlMatcher } from '@angular/router';
+import { Routes, UrlMatcher } from '@angular/router';
 import { PROJECT_ROUTES } from './featured-projects/featured-projects.routes';
 import { PortfolioLayout } from './portfolio-layout/portfolio-layout';
 import { portfolioSectionLink, readPortfolioPath } from './portfolio-layout/portfolio-navigation';

@@ -346,22 +346,6 @@ describe('App', () => {
     );
   });
 
-  it.each(['', '/es'])('redirects the former highlights route in %s', async (prefix) => {
-    vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => {});
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const router = TestBed.inject(Router);
-    await router.navigateByUrl(`${prefix}/professional-highlights?source=direct`);
-    await fixture.whenStable();
-    const page: HTMLElement = fixture.nativeElement;
-
-    expect(router.url).toBe(`${prefix}/featured-projects?source=direct`);
-    expect(page.querySelector('#professional-highlights')).toBeNull();
-    expect(page.querySelector('nav [aria-current="location"]')?.getAttribute('href')).toBe(
-      router.url,
-    );
-  });
-
   it.each([
     ['/professional-experience', 'experience-softwareone'],
     ['/es/professional-experience', 'experience-softwareone'],

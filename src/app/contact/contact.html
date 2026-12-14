@@ -9,7 +9,7 @@
     <a class="contact__link" [href]="linkedinProfileUrl">{{ content().linkedin }}</a>
   </li>
   <li>
-    <a class="contact__link" [href]="cvUrl" download>{{ content().downloadCv }}</a>
+    <a class="contact__link" [href]="cvUrl" [download]="cvFilename">{{ content().downloadCv }}</a>
   </li>
 </ul>
 <p class="contact__email">{{ emailAddress }}</p>

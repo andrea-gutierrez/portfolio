@@ -116,7 +116,9 @@ describe('Hero', () => {
     const primaryLink = hero.querySelector('.hero__link--primary');
     expect(primaryLink).toBe(hero.querySelector('a'));
     expect(primaryLink?.getAttribute('href')).toBe('/cv/Maribel-Gutierrez-CV-En.pdf');
-    expect(primaryLink?.hasAttribute('download')).toBe(true);
+    expect(primaryLink?.getAttribute('download')).toBe(
+      'Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',
+    );
     expect(
       hero.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]'),
     ).toBeTruthy();
@@ -126,6 +128,9 @@ describe('Hero', () => {
     const english: HTMLButtonElement = fixture.nativeElement.querySelector('button[lang="en"]');
     english.click();
     await fixture.whenStable();
+    expect(primaryLink?.getAttribute('download')).toBe(
+      'Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',
+    );
     expect(hero.querySelector('img')?.getAttribute('alt')).toBe(
       'Portrait of Maribel Andrea Gutierrez',
     );

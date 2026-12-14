@@ -11,7 +11,12 @@ import {
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Language } from '../language';
-import { LINKEDIN_PROFILE_URL, PORTFOLIO_CV_URL, PORTFOLIO_EMAIL_URL } from '../portfolio-profile';
+import {
+  LINKEDIN_PROFILE_URL,
+  PORTFOLIO_CV_FILENAME,
+  PORTFOLIO_CV_URL,
+  PORTFOLIO_EMAIL_URL,
+} from '../portfolio-profile';
 import { HERO_TECHNOLOGIES, HERO_TRANSLATIONS } from './hero.translations';
 
 const PORTFOLIO_CANONICAL_URLS = {
@@ -36,6 +41,7 @@ export class Hero {
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
   protected readonly emailUrl = PORTFOLIO_EMAIL_URL;
   protected readonly cvUrl = PORTFOLIO_CV_URL;
+  protected readonly cvFilename = PORTFOLIO_CV_FILENAME;
   readonly language = input.required<Language>();
   readonly focusHeading = input(false);
   protected readonly technologies = HERO_TECHNOLOGIES;

@@ -76,7 +76,9 @@ describe('Contact', () => {
       'https://www.linkedin.com/in/maribel-gutierrez/',
       '/cv/Maribel-Gutierrez-CV-En.pdf',
     ]);
-    expect(actions[2].hasAttribute('download')).toBe(true);
+    expect(actions[2].getAttribute('download')).toBe(
+      'Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',
+    );
     expect(section?.querySelector('.contact__email')?.textContent?.trim()).toBe(
       'maribel.gutierrez.dev@gmail.com',
     );

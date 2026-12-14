@@ -1,6 +1,11 @@
 import { Component, computed, input } from '@angular/core';
 import { Language } from '../language';
-import { LINKEDIN_PROFILE_URL, PORTFOLIO_CV_URL, PORTFOLIO_EMAIL_URL } from '../portfolio-profile';
+import {
+  LINKEDIN_PROFILE_URL,
+  PORTFOLIO_CV_FILENAME,
+  PORTFOLIO_CV_URL,
+  PORTFOLIO_EMAIL_URL,
+} from '../portfolio-profile';
 import { CONTACT_TRANSLATIONS } from './contact.translations';
 
 @Component({
@@ -22,4 +27,5 @@ export class Contact {
   protected readonly emailAddress = PORTFOLIO_EMAIL_URL.slice('mailto:'.length);
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
   protected readonly cvUrl = PORTFOLIO_CV_URL;
+  protected readonly cvFilename = PORTFOLIO_CV_FILENAME;
 }
