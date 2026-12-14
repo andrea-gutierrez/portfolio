@@ -62,7 +62,19 @@
 }
 
 .recommendations__entry blockquote {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
   font-weight: 400;
+}
+
+.recommendations__quote-icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block-start: 0.2em;
+  color: var(--color-accent);
+  fill: currentColor;
 }
 
 .recommendations__entry figcaption {

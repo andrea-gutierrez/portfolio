@@ -301,7 +301,7 @@ describe('App', () => {
     expect(document.activeElement).toBe(heading);
     expect(heading?.textContent?.trim()).toBe('Professional Recommendations');
     expect(section?.querySelector('blockquote[lang="en"]')?.textContent).toContain(
-      'demonstrates a keen intellect',
+      'willingness to mentor others',
     );
     expect(section?.querySelector('figcaption')?.textContent).toContain('Martin Calderon Cortes');
     const guillermo = section?.querySelector('li:nth-child(3) figure');
@@ -327,7 +327,9 @@ describe('App', () => {
 
     expect(router.url).toBe('/es/professional-recommendations');
     expect(heading?.textContent?.trim()).toBe('Recomendaciones profesionales');
-    expect(section?.querySelector('blockquote[lang="es"]')?.textContent).toContain('ingenio');
+    expect(section?.querySelector('blockquote[lang="es"]')?.textContent).toContain(
+      'disposición para orientar',
+    );
     expect(section?.textContent).toContain(
       'Perspectivas de las personas con quienes he trabajado.',
     );
