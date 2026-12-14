@@ -1,19 +1,35 @@
+.contact__identity,
 .section-heading,
 .contact__invitation,
+.contact__email,
 .contact__availability,
 .contact__details,
 .contact__actions {
-  margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
+  inline-size: min(100% - 2 * var(--layout-gutter), 42rem);
+  margin-inline: auto;
   overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.contact__identity {
+  margin-block: 0 0.5rem;
+  padding-block-start: var(--space-section-heading);
+  border-block-start: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: var(--font-body-leading);
 }
 
 .section-heading {
   margin-block: 0 1rem;
-  padding-block-start: var(--space-section-heading);
-  border-block-start: 1px solid var(--color-divider);
+}
+
+.section-heading::before {
+  content: none;
 }
 
 .contact__invitation,
+.contact__email,
 .contact__availability,
 .contact__details {
   line-height: var(--font-body-leading);
@@ -21,28 +37,37 @@
 
 .contact__invitation {
   max-inline-size: 65ch;
-  margin-block: 0 0.75rem;
+  margin-block: 0;
   color: var(--color-text);
 }
 
+.contact__email,
+.contact__availability,
 .contact__details {
-  margin-block: 0;
   color: var(--color-text-muted);
+}
+
+.contact__email {
+  margin-block: 0.5rem 1.5rem;
 }
 
 .contact__availability {
   margin-block: 0;
-  color: var(--color-text);
-  font-weight: 700;
+}
+
+.contact__details {
+  margin-block: 0;
+  padding-block-end: var(--space-section-heading);
 }
 
 .contact__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
   margin-block: 1.5rem 0;
-  padding: 0 0 var(--space-section-gap);
-  list-style: '';
+  padding: 0;
+  list-style: none;
 }
 
 .contact__actions li {
@@ -52,13 +77,15 @@
 .contact__link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: var(--size-touch-target);
   color: var(--color-accent);
   font-weight: 700;
   text-underline-offset: var(--underline-offset);
 }
 
-.contact__link:hover {
+.contact__link:hover,
+.contact__link:active {
   color: var(--color-accent-hover);
 }
 
@@ -72,6 +99,7 @@
 }
 
 .contact__link--primary:hover,
+.contact__link--primary:active,
 .contact__link--primary:focus-visible {
   background: var(--color-action-hover);
   color: var(--color-action-text);

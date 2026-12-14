@@ -8,7 +8,7 @@ import { CONTACT_TRANSLATIONS } from './contact.translations';
   standalone: true,
   host: {
     class: 'contact',
-    style: 'display: block',
+    style: 'display: block; margin-block-start: calc(-0.5 * var(--space-section-gap))',
     role: 'region',
     'aria-labelledby': 'contact-title',
   },
@@ -19,6 +19,7 @@ export class Contact {
   readonly language = input.required<Language>();
   protected readonly content = computed(() => CONTACT_TRANSLATIONS[this.language()]);
   protected readonly emailUrl = PORTFOLIO_EMAIL_URL;
+  protected readonly emailAddress = PORTFOLIO_EMAIL_URL.slice('mailto:'.length);
   protected readonly linkedinProfileUrl = LINKEDIN_PROFILE_URL;
   protected readonly cvUrl = PORTFOLIO_CV_URL;
 }

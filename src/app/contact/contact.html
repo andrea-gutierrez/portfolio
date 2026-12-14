@@ -1,8 +1,7 @@
+<p class="contact__identity">{{ content().identity }}</p>
 <h2 class="section-heading" id="contact-title">{{ content().heading }}</h2>
 <p class="contact__invitation">{{ content().invitation }}</p>
-<p class="contact__availability">{{ content().availability }}</p>
-<p class="contact__details">{{ content().details }}</p>
-<ul class="contact__actions">
+<ul class="contact__actions" role="list">
   <li>
     <a class="contact__link contact__link--primary" [href]="emailUrl">{{ content().email }}</a>
   </li>
@@ -13,3 +12,6 @@
     <a class="contact__link" [href]="cvUrl" download>{{ content().downloadCv }}</a>
   </li>
 </ul>
+<p class="contact__email">{{ emailAddress }}</p>
+<p class="contact__availability">{{ content().availability }}</p>
+<p class="contact__details">{{ content().details }}</p>

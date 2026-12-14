@@ -120,7 +120,7 @@ describe('Hero', () => {
     expect(
       hero.querySelector('a[href="https://www.linkedin.com/in/maribel-gutierrez/"]'),
     ).toBeTruthy();
-    expect(hero.querySelector('a[href="mailto:maribell426@hotmail.com"]')).toBeTruthy();
+    expect(hero.querySelector('a[href="mailto:maribel.gutierrez.dev@gmail.com"]')).toBeTruthy();
     expect(hero.querySelectorAll('.hero__actions a svg[aria-hidden="true"]')).toHaveLength(3);
 
     const english: HTMLButtonElement = fixture.nativeElement.querySelector('button[lang="en"]');

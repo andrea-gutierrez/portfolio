@@ -1,29 +1,34 @@
 import { Language } from '../language';
 
+const CONTACT_LOCATION = 'Medellín, Colombia · UTC−5';
+
 export const CONTACT_TRANSLATIONS = {
   en: {
-    heading: "Let's connect",
+    identity: "Let's Connect",
+    heading: "Let's build better software together.",
     invitation:
-      "Interested in discussing frontend opportunities, engineering challenges, or complex software products? I'd be happy to hear from you.",
-    availability: 'Open to frontend roles',
-    details: 'Medellín, Colombia · Spanish & English',
+      "I'm open to frontend engineering opportunities, technical collaboration, and conversations about challenging software products.",
+    availability: 'Open to opportunities · Remote, hybrid & on-site',
+    details: CONTACT_LOCATION,
     email: 'Email me',
     linkedin: 'LinkedIn',
     downloadCv: 'Download CV',
   },
   es: {
-    heading: 'Conectemos',
+    identity: 'Conectemos',
+    heading: 'Construyamos mejor software juntos.',
     invitation:
-      '¿Te interesa conversar sobre oportunidades en frontend, retos de ingeniería o productos de software complejos? Me encantaría saber de ti.',
-    availability: 'Abierta a roles de frontend',
-    details: 'Medellín, Colombia · Español e inglés',
-    email: 'Escríbeme',
+      'Estoy abierta a oportunidades en ingeniería frontend, colaboraciones técnicas y conversaciones sobre productos de software que planteen nuevos desafíos.',
+    availability: 'Abierta a oportunidades · Remoto, híbrido y presencial',
+    details: CONTACT_LOCATION,
+    email: 'Enviar correo',
     linkedin: 'LinkedIn',
     downloadCv: 'Descargar CV (en inglés)',
   },
 } satisfies Record<
   Language,
   {
+    identity: string;
     heading: string;
     invitation: string;
     availability: string;

@@ -14,29 +14,31 @@ describe('Contact', () => {
       home: '/',
       path: '/contact',
       nav: 'Contact',
-      heading: "Let's connect",
+      identity: "Let's Connect",
+      heading: "Let's build better software together.",
       invitation:
-        "Interested in discussing frontend opportunities, engineering challenges, or complex software products? I'd be happy to hear from you.",
-      availability: 'Open to frontend roles',
-      details: 'Medellín, Colombia · Spanish & English',
+        "I'm open to frontend engineering opportunities, technical collaboration, and conversations about challenging software products.",
+      availability: 'Open to opportunities · Remote, hybrid & on-site',
+      details: 'Medellín, Colombia · UTC−5',
       actions: ['Email me', 'LinkedIn', 'Download CV'],
       nextLanguage: 'es',
       nextPath: '/es/contact',
-      nextHeading: 'Conectemos',
+      nextHeading: 'Construyamos mejor software juntos.',
     },
     {
       home: '/es',
       path: '/es/contact',
       nav: 'Contacto',
-      heading: 'Conectemos',
+      identity: 'Conectemos',
+      heading: 'Construyamos mejor software juntos.',
       invitation:
-        '¿Te interesa conversar sobre oportunidades en frontend, retos de ingeniería o productos de software complejos? Me encantaría saber de ti.',
-      availability: 'Abierta a roles de frontend',
-      details: 'Medellín, Colombia · Español e inglés',
-      actions: ['Escríbeme', 'LinkedIn', 'Descargar CV (en inglés)'],
+        'Estoy abierta a oportunidades en ingeniería frontend, colaboraciones técnicas y conversaciones sobre productos de software que planteen nuevos desafíos.',
+      availability: 'Abierta a oportunidades · Remoto, híbrido y presencial',
+      details: 'Medellín, Colombia · UTC−5',
+      actions: ['Enviar correo', 'LinkedIn', 'Descargar CV (en inglés)'],
       nextLanguage: 'en',
       nextPath: '/contact',
-      nextHeading: "Let's connect",
+      nextHeading: "Let's build better software together.",
     },
   ])('offers localized contact actions on $path', async (content) => {
     const scrollToAnchor = vi
@@ -62,6 +64,7 @@ describe('Contact', () => {
     expect(document.activeElement).toBe(heading);
     expect(section?.getAttribute('aria-labelledby')).toBe(heading?.id);
     expect(heading?.textContent?.trim()).toBe(content.heading);
+    expect(section?.textContent).toContain(content.identity);
     expect(section?.textContent).toContain(content.invitation);
     expect(section?.textContent).toContain(content.availability);
     expect(section?.textContent).toContain(content.details);
@@ -69,11 +72,18 @@ describe('Contact', () => {
     const actions = Array.from(section?.querySelectorAll('a') ?? []);
     expect(actions.map((link) => link.textContent?.trim())).toEqual(content.actions);
     expect(actions.map((link) => link.getAttribute('href'))).toEqual([
-      'mailto:maribell426@hotmail.com',
+      'mailto:maribel.gutierrez.dev@gmail.com',
       'https://www.linkedin.com/in/maribel-gutierrez/',
       '/cv/Maribel-Gutierrez-CV-En.pdf',
     ]);
     expect(actions[2].hasAttribute('download')).toBe(true);
+    expect(section?.querySelector('.contact__email')?.textContent?.trim()).toBe(
+      'maribel.gutierrez.dev@gmail.com',
+    );
+    expect(section?.querySelector('.contact__email')?.closest('a')).toBeNull();
+    expect(
+      actions[2].compareDocumentPosition(section!.querySelector('.contact__availability')!),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
 
     page.querySelector<HTMLButtonElement>(`button[lang="${content.nextLanguage}"]`)?.click();
     await fixture.whenStable();
