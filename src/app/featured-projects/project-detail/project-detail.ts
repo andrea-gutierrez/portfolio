@@ -11,6 +11,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Footer } from '../../core/footer/footer';
 import { PORTFOLIO_LANGUAGE_LABELS } from '../../core/navbar/navbar.translations';
 import { Language } from '../../language';
 import { FOCUS_PROJECTS_SECTION, projectLink } from '../featured-projects.routes';
@@ -24,8 +25,8 @@ const PORTFOLIO_ORIGIN = 'https://www.maribel-gutierrez.dev';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink, ImageSlider],
-  host: { style: 'display: block; padding: 0 var(--layout-gutter) var(--space-section-gap)' },
+  imports: [RouterLink, ImageSlider, Footer],
+  host: { style: 'display: block; padding-inline: var(--layout-gutter)' },
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.css',
 })

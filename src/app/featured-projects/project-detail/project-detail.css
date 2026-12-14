@@ -1,8 +1,14 @@
 main,
-.projects__navigation {
+.projects__navigation,
+footer[app-footer] {
   max-inline-size: 68rem;
   margin-inline: auto;
   overflow-wrap: anywhere;
+}
+
+footer[app-footer] {
+  --footer-gutter: 0rem;
+  margin-block-start: var(--space-section-gap);
 }
 
 .projects__navigation {
