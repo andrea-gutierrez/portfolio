@@ -1,10 +1,18 @@
 .projects__heading,
+.projects__intro,
 .projects__grid {
   margin-inline: max(var(--layout-gutter), (100% - var(--layout-width)) / 2);
 }
 
 .projects__heading {
-  margin-block: 0 var(--space-section-heading);
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.projects__intro {
+  margin-block: 1rem calc(var(--space-section-heading) * 0.65);
+  color: var(--color-text-muted);
+  line-height: var(--font-body-leading);
 }
 
 .projects__grid {
@@ -49,13 +57,15 @@
 }
 
 .projects__title {
-  color: var(--color-heading);
+  color: var(--color-text);
   font-size: var(--font-title-size);
   line-height: 1.28;
 }
 
 .projects__team {
   color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .projects__summary {
@@ -65,7 +75,7 @@
 }
 
 .projects__stack {
-  color: var(--color-subheading);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: var(--font-title-weight);
   line-height: 1.4;

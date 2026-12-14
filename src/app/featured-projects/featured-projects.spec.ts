@@ -13,88 +13,152 @@ describe('Featured projects', () => {
   });
 
   it.each([
-    ['', 'Featured projects', 'View project'],
-    ['/es', 'Proyectos destacados', 'Ver proyecto'],
-  ])('links every project card to its detail page in %s', async (prefix, title, action) => {
+    [
+      '',
+      'Featured Projects',
+      'Selected work in frontend architecture, maintainability, and connected systems.',
+      'View case study',
+    ],
+    [
+      '/es',
+      'Proyectos destacados',
+      'Una selección de proyectos centrados en arquitectura frontend, mantenibilidad y sistemas conectados.',
+      'Ver caso de estudio',
+    ],
+  ])(
+    'renders localized projects and links to their case studies in %s',
+    async (prefix, title, introduction, action) => {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const router = TestBed.inject(Router);
+      await router.navigateByUrl(`${prefix || '/'}?source=portfolio`);
+      await fixture.whenStable();
+      const page: HTMLElement = fixture.nativeElement;
+      const projects = page.querySelector('#featured-projects')!;
+      expect(projects.previousElementSibling?.id).toBe('hero');
+      expect(projects.nextElementSibling?.id).toBe('professional-experience');
+      expect(projects.querySelector('h2')?.textContent?.trim()).toBe(title);
+      expect(projects.querySelector('h2 + p')?.textContent?.trim()).toBe(introduction);
+      expect(projects.querySelectorAll('img[src$="-cover.webp"]')).toHaveLength(3);
+      expect(projects.querySelector('.projects__cover-caption')).toBeNull();
+      const cards = projects.querySelectorAll('.projects__card');
+      expect(
+        Array.from(cards, (card) =>
+          Array.from(card.querySelectorAll('h3, p'), (element) => element.textContent.trim()),
+        ),
+      ).toEqual(
+        prefix
+          ? [
+              [
+                'Smart Glass — Arquitectura frontend desacoplada',
+                'ColKoLabs · En desarrollo',
+                'Desarrollo los paneles y defino el contrato con el backend de una plataforma de visión por computador para que los paneles muestren mediciones procesadas de obra y puedan evolucionar de forma independiente.',
+                'React · Next.js · TypeScript · IoT',
+              ],
+              [
+                'Formularios reutilizables sin interrumpir las entregas',
+                'SoftwareOne · Aplicación en producción',
+                'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Acompañé al equipo en la migración gradual mientras continuaban las entregas.',
+                'Svelte · Pruebas automatizadas',
+              ],
+              [
+                'EIRA — Monitoreo respiratorio en tiempo real',
+                'Dinntec · Prototipo de ingeniería',
+                'Desarrollé una app móvil para mostrar en tiempo real las lecturas de un prototipo de soporte respiratorio y firmware con alarmas que funcionaban independientemente de la app.',
+                'Flutter · C++ · Sistemas embebidos',
+              ],
+            ]
+          : [
+              [
+                'Smart Glass — Decoupled frontend architecture',
+                'ColKoLabs · In development',
+                'I build the dashboards and define the backend contract for a computer vision platform so the dashboards can display processed construction site measurements and evolve independently.',
+                'React · Next.js · TypeScript · IoT',
+              ],
+              [
+                'Reusable forms without disrupting releases',
+                'SoftwareOne · Production application',
+                'I introduced reusable components and shared validation to standardize form behavior, then helped the team migrate existing forms gradually while releases continued.',
+                'Svelte · Automated testing',
+              ],
+              [
+                'EIRA — Real-time respiratory monitoring',
+                'Dinntec · Engineering prototype',
+                'I built a mobile app to display readings in real time for a respiratory support prototype and wrote firmware with alarms that operated independently of the app.',
+                'Flutter · C++ · Embedded systems',
+              ],
+            ],
+      );
+      for (const [index, id, imageDescription] of [
+        [0, 'smart-glass', prefix ? 'extrae la lectura' : 'extracts the reading'],
+        [1, 'svelte-forms', prefix ? 'comparten componentes' : 'share components'],
+        [2, 'eira', prefix ? 'panel de control' : 'control panel'],
+      ] as const) {
+        const card = cards[index];
+        const link = card.querySelector('a')!;
+        const image = card.querySelector('img')!;
+        expect(image.alt).toContain(imageDescription);
+        expect(image.getAttribute('loading')).toBe('lazy');
+        expect(image.getAttribute('fetchpriority')).toBe('auto');
+        expect(image.getAttribute('srcset')).toBe(
+          `/featured-projects/${id}-cover-small.webp 600w, /featured-projects/${id}-cover.webp 1200w`,
+        );
+        expect([image.width, image.height]).toEqual([1200, 750]);
+        expect(card.querySelectorAll('a')).toHaveLength(1);
+        expect(link.textContent.trim()).toBe(action);
+        const name = link
+          .getAttribute('aria-labelledby')
+          ?.split(' ')
+          .map((id) => page.querySelector(`#${id}`)?.textContent?.trim());
+        expect(name).toEqual([action, card.querySelector('h3')?.textContent?.trim()]);
+        expect(link.getAttribute('href')).toBe(`${prefix}/project/${id}?source=portfolio`);
+      }
+      cards[2].querySelector('a')!.click();
+      await fixture.whenStable();
+      expect(router.url).toBe(`${prefix}/project/eira?source=portfolio`);
+      expect(document.activeElement).toBe(page.querySelector('main h1'));
+      page
+        .querySelector<HTMLAnchorElement>(`a[href="${prefix}/featured-projects?source=portfolio"]`)!
+        .click();
+      await fixture.whenStable();
+      expect(router.url).toBe(`${prefix}/featured-projects?source=portfolio`);
+      expect(TestBed.inject(ViewportScroller).scrollToAnchor).toHaveBeenLastCalledWith(
+        'featured-projects',
+      );
+      expect(document.activeElement).toBe(page.querySelector('#featured-projects-title'));
+
+      const alternateLanguage = prefix ? 'en' : 'es';
+      const alternatePrefix = prefix ? '' : '/es';
+      page.querySelector<HTMLButtonElement>(`button[lang="${alternateLanguage}"]`)!.click();
+      await fixture.whenStable();
+      expect(document.documentElement.lang).toBe(alternateLanguage);
+      expect(router.url).toBe(`${alternatePrefix}/featured-projects?source=portfolio`);
+      expect(page.querySelector('#featured-projects h2 + p')?.textContent.trim()).toBe(
+        prefix
+          ? 'Selected work in frontend architecture, maintainability, and connected systems.'
+          : 'Una selección de proyectos centrados en arquitectura frontend, mantenibilidad y sistemas conectados.',
+      );
+    },
+  );
+
+  it.each(['', '/es'])('prioritizes visible covers on direct entry at %s', async (prefix) => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const router = TestBed.inject(Router);
-    await router.navigateByUrl(`${prefix || '/'}?source=portfolio`);
+    await TestBed.inject(Router).navigateByUrl(`${prefix}/featured-projects?source=portfolio`);
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
-    const projects = page.querySelector('#featured-projects')!;
-    expect(projects.previousElementSibling?.id).toBe('hero');
-    expect(projects.nextElementSibling?.id).toBe('professional-experience');
-    expect(projects.querySelector('h2')?.textContent?.trim()).toBe(title);
-    expect(projects.querySelectorAll('img[src$="-cover.webp"]')).toHaveLength(3);
-    expect(projects.querySelector('.projects__cover-caption')).toBeNull();
-    const cards = projects.querySelectorAll('.projects__card');
+    const images = page.querySelectorAll<HTMLImageElement>('#featured-projects img');
     expect(
-      Array.from(cards, (card) =>
-        ['h3', '.projects__summary', '.projects__stack'].map((selector) =>
-          card.querySelector(selector)?.textContent.trim(),
-        ),
-      ),
-    ).toEqual(
-      prefix
-        ? [
-            [
-              'Formularios reutilizables sin interrumpir las entregas',
-              'Centralicé la validación y lideré la migración gradual de aproximadamente ocho formularios.',
-              'Svelte - Pruebas automatizadas',
-            ],
-            [
-              'EIRA — Monitoreo respiratorio en tiempo real',
-              'Hardware, firmware, desarrollo móvil y mecanismos de seguridad que operan de forma independiente en el dispositivo.',
-              'Flutter - C++ - Sistemas embebidos',
-            ],
-            [
-              'Sistemas conectados, arquitecturas independientes',
-              'Paneles frontend, contratos entre sistemas y prácticas de ingeniería para una plataforma de visión por computador.',
-              'React - Nextjs - IoT',
-            ],
-          ]
-        : [
-            [
-              'Reusable forms without disrupting releases',
-              'Centralized form validation and led the gradual migration of approximately eight forms.',
-              'Svelte - Automated testing',
-            ],
-            [
-              'EIRA — Real-time respiratory monitoring',
-              'Hardware, firmware, mobile development and independent device safety mechanisms.',
-              'Flutter - C++ - Embedded systems',
-            ],
-            [
-              'Connected systems, independent architectures',
-              'Frontend dashboards, system contracts and engineering practices for a computer vision platform.',
-              'React - Nextjs - IoT',
-            ],
-          ],
-    );
-    for (const [index, id, team] of [
-      [0, 'svelte-forms', 'SoftwareOne'],
-      [1, 'eira', 'Dinntec'],
-      [2, 'smart-glass', 'ColKoLabs'],
-    ] as const) {
-      expect(cards[index].textContent).toContain(team);
-      const link = cards[index].querySelector('a')!;
-      expect(link.textContent).toContain(action);
-      expect(link.getAttribute('href')).toBe(`${prefix}/project/${id}?source=portfolio`);
-    }
-    cards[1].querySelector('a')!.click();
-    await fixture.whenStable();
-    expect(router.url).toBe(`${prefix}/project/eira?source=portfolio`);
-    expect(document.activeElement).toBe(page.querySelector('main h1'));
-    page
-      .querySelector<HTMLAnchorElement>(`a[href="${prefix}/featured-projects?source=portfolio"]`)!
-      .click();
-    await fixture.whenStable();
-    expect(router.url).toBe(`${prefix}/featured-projects?source=portfolio`);
-    expect(TestBed.inject(ViewportScroller).scrollToAnchor).toHaveBeenLastCalledWith(
-      'featured-projects',
-    );
-    expect(document.activeElement).toBe(page.querySelector('#featured-projects-title'));
+      Array.from(images, (image) => [
+        image.getAttribute('loading'),
+        image.getAttribute('fetchpriority'),
+      ]),
+    ).toEqual([
+      ['eager', 'high'],
+      ['eager', 'high'],
+      ['lazy', 'auto'],
+    ]);
   });
 
   it('preserves the case and localizes its content, gallery and metadata', async () => {

@@ -1,5 +1,6 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { NgOptimizedImage } from '@angular/common';
+import { Component, computed, inject, input } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Language } from '../language';
 import { projectLink } from './featured-projects.routes';
 import {
@@ -9,7 +10,7 @@ import {
 
 @Component({
   selector: 'app-featured-projects',
-  imports: [RouterLink],
+  imports: [NgOptimizedImage, RouterLink],
   host: {
     style: 'display: block',
     role: 'region',
@@ -20,14 +21,19 @@ import {
 })
 export class FeaturedProjects {
   readonly language = input.required<Language>();
+  // The portfolio layout stays mounted when visitors scroll or switch languages.
+  protected readonly isProjectsEntry =
+    inject(ActivatedRoute).snapshot.url.at(-1)?.path === 'featured-projects';
   protected readonly content = computed(() => FEATURED_PROJECTS_TRANSLATIONS[this.language()]);
   protected readonly cards = computed(() => {
     const language = this.language();
-    return FEATURED_PROJECTS.map(({ id, team, translations }) => {
-      const { cardTitle, cardSummary, cardStack, coverAlt } = translations[language];
+    const { statuses } = this.content();
+    return FEATURED_PROJECTS.map(({ id, team, status, translations }) => {
+      const { cardTitle, cardSummary, cardStack, cardStatus, coverAlt } = translations[language];
       return {
         id,
         team,
+        status: cardStatus ?? statuses[status],
         title: cardTitle,
         summary: cardSummary,
         stack: cardStack,

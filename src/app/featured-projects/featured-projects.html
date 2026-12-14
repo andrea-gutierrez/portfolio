@@ -1,25 +1,27 @@
 <h2 class="projects__heading section-heading" id="featured-projects-title">
   {{ content().title }}
 </h2>
+<p class="projects__intro">{{ content().introduction }}</p>
 <ul class="projects__grid" role="list">
   @for (card of cards(); track card.id) {
     <li class="projects__card">
       <img
         class="projects__image"
-        [src]="card.cover + '.webp'"
+        [ngSrc]="card.cover + '.webp'"
         [srcset]="card.cover + '-small.webp 600w, ' + card.cover + '.webp 1200w'"
         sizes="(min-width: 68rem) 28vw, (min-width: 44rem) 43vw, 88vw"
+        disableOptimizedSrcset
         [alt]="card.coverAlt"
         width="1200"
         height="750"
-        [loading]="$index < 3 ? 'eager' : 'lazy'"
+        [priority]="isProjectsEntry && $index < 2"
         decoding="async"
       />
       <div class="projects__card-body">
         <h3 class="projects__title" [id]="'featured-project-' + card.id + '-title'">
           {{ card.title }}
         </h3>
-        <p class="projects__team">{{ card.team }}</p>
+        <p class="projects__team">{{ card.team }} · {{ card.status }}</p>
         <p class="projects__summary">{{ card.summary }}</p>
         <p class="projects__stack">{{ card.stack }}</p>
         <a
@@ -30,7 +32,7 @@
             'project-action-' + card.id + ' featured-project-' + card.id + '-title'
           "
         >
-          <span [id]="'project-action-' + card.id">{{ content().viewProject }}</span>
+          <span [id]="'project-action-' + card.id">{{ content().viewCaseStudy }}</span>
           <span class="projects__arrow" aria-hidden="true"></span>
         </a>
       </div>

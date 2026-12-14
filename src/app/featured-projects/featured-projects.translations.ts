@@ -31,6 +31,7 @@ interface FeaturedProjectTranslation {
   readonly cardTitle: string;
   readonly cardSummary: string;
   readonly cardStack: string;
+  readonly cardStatus?: string;
   readonly coverCaption: string;
   readonly coverAlt: string;
   readonly role: string;
@@ -58,6 +59,127 @@ const MIT_EMERGENCY_VENTILATOR_URL = 'https://emergency-vent.mit.edu/';
 
 export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
+    id: 'smart-glass',
+    team: 'ColKoLabs',
+    status: 'in-development',
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'FastAPI',
+      'PostgreSQL',
+      'Raspberry Pi',
+      'GitHub Actions',
+    ],
+    translations: {
+      en: {
+        title: 'Smart Glass Construction Monitor · IoT platform for construction site measurements',
+        cardTitle: 'Smart Glass — Decoupled frontend architecture',
+        cardSummary:
+          'I build the dashboards and define the backend contract for a computer vision platform so the dashboards can display processed construction site measurements and evolve independently.',
+        cardStack: 'React · Next.js · TypeScript · IoT',
+        cardStatus: 'In development',
+        coverCaption: 'Measurement workflow diagram',
+        coverAlt:
+          'The workflow captures an image, detects the instrument, extracts the reading and displays the measurement.',
+        role: 'Frontend, architecture, and engineering practices',
+        contributionTitle: 'My contribution',
+        contribution:
+          'I design the communication architecture, build the frontend, and establish engineering practices for an IoT platform that automates construction site measurements using computer vision. Our team works across Colombia and Australia.',
+        overviewTitle: 'The project',
+        overview:
+          'The idea and the computer vision model come from my collaborator. We’re developing the platform together to automate measurement capture and centralize construction site data, reducing reliance on manual records. My contribution covers frontend development, system architecture, backend quality, and the team’s workflow.',
+        details: [
+          {
+            title: 'Architecture decisions',
+            items: [
+              'Frontend and backend contract. I defined how the two layers communicate so the dashboards consume processed data and can evolve independently of the backend.',
+              'Edge processing. The Raspberry Pi runs its own image processing software and sends images and processed results to an API, decoupling the device from the rest of the system.',
+              'Backend structure. I helped organize the folders and keep the FastAPI code clean.',
+              'Hardware. I helped select the capture unit.',
+            ],
+          },
+          {
+            title: 'Engineering practices',
+            text: 'I apply team engineering practices from the prototype stage.',
+            items: [
+              'CI/CD with GitHub Actions for continuous integration and deployment.',
+              'Branch protection and pull requests as the required path for integrating changes.',
+              'Code review as a regular team practice.',
+            ],
+          },
+          {
+            title: 'Frontend',
+            text: 'I build dashboards in Next.js and TypeScript to manage connected devices and view measurements, and integrate the dashboards with backend services.',
+            steps: [
+              'Raspberry Pi (image capture and processing)',
+              'API (FastAPI + PostgreSQL)',
+              'Web dashboards (Next.js)',
+            ],
+          },
+          {
+            title: 'Scope and collaboration',
+            text: 'My collaborator and the backend team are responsible for the vision software (YOLOv11 and OCR). We work remotely across Colombia and Australia and communicate in English.',
+          },
+        ],
+        technologiesTitle: 'Stack',
+      },
+      es: {
+        title: 'Smart Glass Construction Monitor · Plataforma IoT para medir en obra',
+        cardTitle: 'Smart Glass — Arquitectura frontend desacoplada',
+        cardSummary:
+          'Desarrollo los paneles y defino el contrato con el backend de una plataforma de visión por computador para que los paneles muestren mediciones procesadas de obra y puedan evolucionar de forma independiente.',
+        cardStack: 'React · Next.js · TypeScript · IoT',
+        cardStatus: 'En desarrollo',
+        coverCaption: 'Diagrama del flujo de medición',
+        coverAlt:
+          'El flujo captura una imagen, detecta el instrumento, extrae la lectura y muestra la medición.',
+        role: 'Frontend, arquitectura e ingeniería de procesos',
+        contributionTitle: 'Mi contribución',
+        contribution:
+          'Diseño la arquitectura de comunicación, construyo el frontend y establezco las prácticas de ingeniería de una plataforma IoT que automatiza la captura de mediciones en obra con visión por computador, en un equipo distribuido entre Colombia y Australia.',
+        overviewTitle: 'El proyecto',
+        overview:
+          'La idea y el modelo de visión por computador son de mi colaboradora. Juntas desarrollamos la plataforma para automatizar la captura de mediciones y centralizar los datos de obra, reduciendo la dependencia de los registros manuales. Mi contribución abarca el frontend, la arquitectura del sistema, la calidad del backend y el flujo de trabajo del equipo.',
+        details: [
+          {
+            title: 'Decisiones de arquitectura',
+            items: [
+              'Contrato entre frontend y backend. Definí cómo se comunican ambas capas, de modo que los paneles consuman datos ya procesados y evolucionen de forma independiente.',
+              'Procesamiento en el borde. La Raspberry Pi ejecuta su propio software de procesamiento de imágenes y envía imágenes y resultados ya procesados a una API, lo que desacopla el dispositivo del resto del sistema.',
+              'Estructura del backend. Ayudé a organizar las carpetas y a mantener un código limpio en FastAPI.',
+              'Hardware. Participé en la selección de la unidad de captura.',
+            ],
+          },
+          {
+            title: 'Prácticas de ingeniería',
+            text: 'Aplico prácticas de trabajo en equipo desde la etapa de prototipo.',
+            items: [
+              'CI/CD con GitHub Actions para integración y despliegue continuos.',
+              'Protección de ramas y flujo de pull requests como vía obligatoria para integrar cambios.',
+              'Revisión de código como práctica habitual del equipo.',
+            ],
+          },
+          {
+            title: 'Frontend',
+            text: 'Desarrollo en Next.js y TypeScript los paneles para gestionar los dispositivos conectados y consultar las mediciones, integrados con los servicios del backend.',
+            steps: [
+              'Raspberry Pi (captura y procesamiento de imágenes)',
+              'API (FastAPI + PostgreSQL)',
+              'Paneles web (Next.js)',
+            ],
+          },
+          {
+            title: 'Alcance y colaboración',
+            text: 'El software de visión (YOLOv11 y OCR) está a cargo de mi colaboradora y del equipo de backend. Trabajamos de forma remota entre Colombia y Australia, en inglés.',
+          },
+        ],
+        technologiesTitle: 'Stack',
+      },
+    },
+  },
+  {
     id: SVELTE_FORMS_PROJECT_ID,
     team: 'SoftwareOne',
     status: 'production',
@@ -66,8 +188,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
         cardTitle: 'Reusable forms without disrupting releases',
         cardSummary:
-          'Centralized form validation and led the gradual migration of approximately eight forms.',
-        cardStack: 'Svelte - Automated testing',
+          'I introduced reusable components and shared validation to standardize form behavior, then helped the team migrate existing forms gradually while releases continued.',
+        cardStack: 'Svelte · Automated testing',
         coverCaption: 'Reuse and validation diagram',
         coverAlt:
           'Before: each form has its own validation. After: the forms share components and validation.',
@@ -98,8 +220,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
         cardTitle: 'Formularios reutilizables sin interrumpir las entregas',
         cardSummary:
-          'Centralicé la validación y lideré la migración gradual de aproximadamente ocho formularios.',
-        cardStack: 'Svelte - Pruebas automatizadas',
+          'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Acompañé al equipo en la migración gradual mientras continuaban las entregas.',
+        cardStack: 'Svelte · Pruebas automatizadas',
         coverCaption: 'Diagrama de reutilización y validación',
         coverAlt:
           'Antes: cada formulario tiene su propia validación. Después: los formularios comparten componentes y validaciones.',
@@ -227,8 +349,9 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'EIRA · Low-cost respiratory support prototype, from hardware to app',
         cardTitle: 'EIRA — Real-time respiratory monitoring',
         cardSummary:
-          'Hardware, firmware, mobile development and independent device safety mechanisms.',
-        cardStack: 'Flutter - C++ - Embedded systems',
+          'I built a mobile app to display readings in real time for a respiratory support prototype and wrote firmware with alarms that operated independently of the app.',
+        cardStack: 'Flutter · C++ · Embedded systems',
+        cardStatus: 'Engineering prototype',
         coverCaption: 'Photo of the EIRA prototype',
         coverAlt: 'Green enclosure with a control panel, a face mask and a breathing tube.',
         role: 'Multidisciplinary team project',
@@ -281,8 +404,9 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'EIRA · Prototipo de apoyo respiratorio de bajo coste, del hardware a la app',
         cardTitle: 'EIRA — Monitoreo respiratorio en tiempo real',
         cardSummary:
-          'Hardware, firmware, desarrollo móvil y mecanismos de seguridad que operan de forma independiente en el dispositivo.',
-        cardStack: 'Flutter - C++ - Sistemas embebidos',
+          'Desarrollé una app móvil para mostrar en tiempo real las lecturas de un prototipo de soporte respiratorio y firmware con alarmas que funcionaban independientemente de la app.',
+        cardStack: 'Flutter · C++ · Sistemas embebidos',
+        cardStatus: 'Prototipo de ingeniería',
         coverCaption: 'Foto del prototipo EIRA',
         coverAlt: 'Caja verde con panel de control, mascarilla y tubo respiratorio.',
         role: 'Proyecto de equipo multidisciplinario',
@@ -333,131 +457,13 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       },
     },
   },
-  {
-    id: 'smart-glass',
-    team: 'ColKoLabs',
-    status: 'in-development',
-    technologies: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'FastAPI',
-      'PostgreSQL',
-      'Raspberry Pi',
-      'GitHub Actions',
-    ],
-    translations: {
-      en: {
-        title: 'Smart Glass Construction Monitor · IoT platform for construction site measurements',
-        cardTitle: 'Connected systems, independent architectures',
-        cardSummary:
-          'Frontend dashboards, system contracts and engineering practices for a computer vision platform.',
-        cardStack: 'React - Nextjs - IoT',
-        coverCaption: 'Measurement workflow diagram',
-        coverAlt:
-          'The workflow captures an image, detects the instrument, extracts the reading and displays the measurement.',
-        role: 'Frontend, architecture, and engineering practices',
-        contributionTitle: 'My contribution',
-        contribution:
-          'I design the communication architecture, build the frontend, and establish engineering practices for an IoT platform that automates construction site measurements using computer vision. Our team works across Colombia and Australia.',
-        overviewTitle: 'The project',
-        overview:
-          'The idea and the computer vision model come from my collaborator. We’re developing the platform together to automate measurement capture and centralize construction site data, reducing reliance on manual records. My contribution covers frontend development, system architecture, backend quality, and the team’s workflow.',
-        details: [
-          {
-            title: 'Architecture decisions',
-            items: [
-              'Frontend and backend contract. I defined how the two layers communicate so the dashboards consume processed data and can evolve independently of the backend.',
-              'Edge processing. The Raspberry Pi runs its own image processing software and sends images and processed results to an API, decoupling the device from the rest of the system.',
-              'Backend structure. I helped organize the folders and keep the FastAPI code clean.',
-              'Hardware. I helped select the capture unit.',
-            ],
-          },
-          {
-            title: 'Engineering practices',
-            text: 'I apply team engineering practices from the prototype stage.',
-            items: [
-              'CI/CD with GitHub Actions for continuous integration and deployment.',
-              'Branch protection and pull requests as the required path for integrating changes.',
-              'Code review as a regular team practice.',
-            ],
-          },
-          {
-            title: 'Frontend',
-            text: 'I build dashboards in Next.js and TypeScript to manage connected devices and view measurements, and integrate the dashboards with backend services.',
-            steps: [
-              'Raspberry Pi (image capture and processing)',
-              'API (FastAPI + PostgreSQL)',
-              'Web dashboards (Next.js)',
-            ],
-          },
-          {
-            title: 'Scope and collaboration',
-            text: 'My collaborator and the backend team are responsible for the vision software (YOLOv11 and OCR). We work remotely across Colombia and Australia and communicate in English.',
-          },
-        ],
-        technologiesTitle: 'Stack',
-      },
-      es: {
-        title: 'Smart Glass Construction Monitor · Plataforma IoT para medir en obra',
-        cardTitle: 'Sistemas conectados, arquitecturas independientes',
-        cardSummary:
-          'Paneles frontend, contratos entre sistemas y prácticas de ingeniería para una plataforma de visión por computador.',
-        cardStack: 'React - Nextjs - IoT',
-        coverCaption: 'Diagrama del flujo de medición',
-        coverAlt:
-          'El flujo captura una imagen, detecta el instrumento, extrae la lectura y muestra la medición.',
-        role: 'Frontend, arquitectura e ingeniería de procesos',
-        contributionTitle: 'Mi contribución',
-        contribution:
-          'Diseño la arquitectura de comunicación, construyo el frontend y establezco las prácticas de ingeniería de una plataforma IoT que automatiza la captura de mediciones en obra con visión por computador, en un equipo distribuido entre Colombia y Australia.',
-        overviewTitle: 'El proyecto',
-        overview:
-          'La idea y el modelo de visión por computador son de mi colaboradora. Juntas desarrollamos la plataforma para automatizar la captura de mediciones y centralizar los datos de obra, reduciendo la dependencia de los registros manuales. Mi contribución abarca el frontend, la arquitectura del sistema, la calidad del backend y el flujo de trabajo del equipo.',
-        details: [
-          {
-            title: 'Decisiones de arquitectura',
-            items: [
-              'Contrato entre frontend y backend. Definí cómo se comunican ambas capas, de modo que los paneles consuman datos ya procesados y evolucionen de forma independiente.',
-              'Procesamiento en el borde. La Raspberry Pi ejecuta su propio software de procesamiento de imágenes y envía imágenes y resultados ya procesados a una API, lo que desacopla el dispositivo del resto del sistema.',
-              'Estructura del backend. Ayudé a organizar las carpetas y a mantener un código limpio en FastAPI.',
-              'Hardware. Participé en la selección de la unidad de captura.',
-            ],
-          },
-          {
-            title: 'Prácticas de ingeniería',
-            text: 'Aplico prácticas de trabajo en equipo desde la etapa de prototipo.',
-            items: [
-              'CI/CD con GitHub Actions para integración y despliegue continuos.',
-              'Protección de ramas y flujo de pull requests como vía obligatoria para integrar cambios.',
-              'Revisión de código como práctica habitual del equipo.',
-            ],
-          },
-          {
-            title: 'Frontend',
-            text: 'Desarrollo en Next.js y TypeScript los paneles para gestionar los dispositivos conectados y consultar las mediciones, integrados con los servicios del backend.',
-            steps: [
-              'Raspberry Pi (captura y procesamiento de imágenes)',
-              'API (FastAPI + PostgreSQL)',
-              'Paneles web (Next.js)',
-            ],
-          },
-          {
-            title: 'Alcance y colaboración',
-            text: 'El software de visión (YOLOv11 y OCR) está a cargo de mi colaboradora y del equipo de backend. Trabajamos de forma remota entre Colombia y Australia, en inglés.',
-          },
-        ],
-        technologiesTitle: 'Stack',
-      },
-    },
-  },
 ];
 
 export const FEATURED_PROJECTS_TRANSLATIONS = {
   en: {
-    title: 'Featured projects',
-    viewProject: 'View project',
+    title: 'Featured Projects',
+    introduction: 'Selected work in frontend architecture, maintainability, and connected systems.',
+    viewCaseStudy: 'View case study',
     backToProjects: 'Back to projects',
     projectNavigation: 'Project navigation',
     skipToProject: 'Skip to project content',
@@ -472,7 +478,9 @@ export const FEATURED_PROJECTS_TRANSLATIONS = {
   },
   es: {
     title: 'Proyectos destacados',
-    viewProject: 'Ver proyecto',
+    introduction:
+      'Una selección de proyectos centrados en arquitectura frontend, mantenibilidad y sistemas conectados.',
+    viewCaseStudy: 'Ver caso de estudio',
     backToProjects: 'Volver a proyectos',
     projectNavigation: 'Navegación del proyecto',
     skipToProject: 'Saltar al contenido del proyecto',
@@ -489,7 +497,8 @@ export const FEATURED_PROJECTS_TRANSLATIONS = {
   Language,
   Record<
     | 'title'
-    | 'viewProject'
+    | 'introduction'
+    | 'viewCaseStudy'
     | 'backToProjects'
     | 'projectNavigation'
     | 'skipToProject'
