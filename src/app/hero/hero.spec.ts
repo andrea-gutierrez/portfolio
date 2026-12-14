@@ -21,12 +21,14 @@ describe('Hero', () => {
     const fixture = await openHero('/es');
     const page: HTMLElement = fixture.nativeElement;
     const location = TestBed.inject(Location);
-    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Ingeniera frontend sénior.');
+    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe(
+      'Ingeniera frontend sénior.',
+    );
 
     page.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
     await fixture.whenStable();
     expect(location.path() || '/').toBe('/');
-    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Senior Frontend Engineer.');
+    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Senior Frontend Engineer');
 
     const navigation = firstValueFrom(
       TestBed.inject(Router).events.pipe(filter((event) => event instanceof NavigationEnd)),
@@ -35,7 +37,9 @@ describe('Hero', () => {
     await navigation;
     await fixture.whenStable();
     expect(location.path()).toBe('/es');
-    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe('Ingeniera frontend sénior.');
+    expect(page.querySelector('.hero__role')?.textContent?.trim()).toBe(
+      'Ingeniera frontend sénior.',
+    );
   });
 
   it('renders the pitch, experience, and primary technologies in both languages', async () => {
@@ -46,18 +50,29 @@ describe('Hero', () => {
     const englishTagline =
       'I build frontends designed to evolve and help teams build better software.';
     const englishExperience =
-      'My experience across frontend, backend, and embedded systems brings a broader engineering perspective to the way I design and build frontend applications.';
+      'Experienced in enterprise applications, frontend architecture, and technical leadership, with a broader engineering perspective shaped by backend development and embedded systems.';
     const technologies = hero.querySelector('.hero__technologies');
+    const profile = hero.querySelector('.hero__profile');
 
     expect(hero.querySelector('h1')?.textContent?.trim()).toBe('Maribel Andrea Gutierrez');
     expect(tagline?.textContent?.trim()).toBe(englishTagline);
     expect(experience?.textContent?.trim()).toBe(englishExperience);
     expect(tagline?.nextElementSibling).toBe(experience);
     expect(experience?.nextElementSibling).toBe(technologies);
-    expect(technologies?.getAttribute('aria-label')).toBe('Primary technologies');
+    expect(technologies?.nextElementSibling).toBe(profile);
+    expect(profile?.nextElementSibling?.classList.contains('hero__actions')).toBe(true);
+    expect(profile?.querySelectorAll('li > svg[aria-hidden="true"]')).toHaveLength(3);
+    expect(technologies?.getAttribute('aria-label')).toBe('Core technologies');
     expect(
       Array.from(technologies?.querySelectorAll('li') ?? [], (item) => item.textContent.trim()),
-    ).toEqual(['TypeScript', 'Angular', 'React', 'Next.js']);
+    ).toEqual(['TypeScript', 'Angular', 'React', 'Next.js', 'RxJS', 'NgRx']);
+    expect(
+      Array.from(profile?.querySelectorAll('li') ?? [], (item) => item.textContent.trim()),
+    ).toEqual([
+      'Medellín, Colombia · UTC−5',
+      '6+ years of engineering experience · International teams',
+      'Open to opportunities · Remote, hybrid & on-site',
+    ]);
 
     hero.querySelector<HTMLButtonElement>('button[lang="es"]')!.click();
     await fixture.whenStable();
@@ -65,8 +80,15 @@ describe('Hero', () => {
       'Desarrollo interfaces frontend pensadas para evolucionar y ayudo a los equipos a crear mejor software.',
     );
     expect(experience?.textContent?.trim()).toBe(
-      'Mi experiencia en frontend, backend y sistemas embebidos me aporta una perspectiva de ingeniería más amplia al diseñar y desarrollar aplicaciones frontend.',
+      'Tengo experiencia en aplicaciones empresariales, arquitectura frontend y liderazgo técnico, con una perspectiva de ingeniería más amplia gracias a mi trayectoria en backend y sistemas embebidos.',
     );
+    expect(
+      Array.from(profile?.querySelectorAll('li') ?? [], (item) => item.textContent.trim()),
+    ).toEqual([
+      'Medellín, Colombia · UTC−5',
+      'Más de 6 años de experiencia en ingeniería · Equipos internacionales',
+      'Abierta a oportunidades · Remoto, híbrido y presencial',
+    ]);
     expect(technologies?.getAttribute('aria-label')).toBe('Tecnologías principales');
     expect(TestBed.inject(Location).path()).toBe('/es');
 

@@ -22,7 +22,7 @@ const PORTFOLIO_CANONICAL_URLS = {
 @Component({
   selector: 'app-hero',
   imports: [NgOptimizedImage],
-  host: { style: 'display: block' },
+  host: { style: 'display: block; max-inline-size: 100vi' },
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
