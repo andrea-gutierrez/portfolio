@@ -47,9 +47,9 @@ describe('App', () => {
     spanish.click();
     await fixture.whenStable();
     expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
-    expect(
-      page.querySelector('app-hero a[download]')?.textContent?.trim(),
-    ).toBe('Descargar CV (en inglés)');
+    expect(page.querySelector('app-hero a[download]')?.textContent?.trim()).toBe(
+      'Descargar CV (en inglés)',
+    );
     expect(spanish.getAttribute('aria-pressed')).toBe('true');
     expect(english.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.lang).toBe('es');
@@ -275,7 +275,9 @@ describe('App', () => {
         'education',
         'contact',
       ]);
-      expect(Array.from(page.querySelectorAll('nav a'), (link) => link.getAttribute('href'))).toEqual(
+      expect(
+        Array.from(page.querySelectorAll('nav a'), (link) => link.getAttribute('href')),
+      ).toEqual(
         sections.map((element) =>
           element.id === 'hero' ? '/es?source=direct' : `/es/${element.id}?source=direct`,
         ),

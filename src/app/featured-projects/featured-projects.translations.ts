@@ -185,7 +185,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     status: 'production',
     translations: {
       en: {
-        title: 'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
+        title:
+          'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
         cardTitle: 'Reusable forms without disrupting releases',
         cardSummary:
           'I introduced reusable components and shared validation to standardize form behavior, then led adoption and gradually migrated all existing forms without interrupting releases.',
@@ -217,7 +218,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         technologies: ['Svelte', 'Unit testing', 'Integration testing'],
       },
       es: {
-        title: 'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
+        title:
+          'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
         cardTitle: 'Formularios reutilizables sin interrumpir las entregas',
         cardSummary:
           'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Lideré su adopción y migré gradualmente todos los formularios existentes sin interrumpir las entregas.',
@@ -317,12 +319,14 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           en: {
             alt: 'Assembled circuit board with controller modules, connectors, and wiring',
             title: 'Hand soldered control board',
-            caption: 'The components on the control board were soldered by hand at a soldering station.',
+            caption:
+              'The components on the control board were soldered by hand at a soldering station.',
           },
           es: {
             alt: 'Placa de circuito montada con módulos controladores, conectores y cables',
             title: 'Placa de control soldada a mano',
-            caption: 'Los componentes de la placa se soldaron a mano con una estación de soldadura.',
+            caption:
+              'Los componentes de la placa se soldaron a mano con una estación de soldadura.',
           },
         },
       },
@@ -394,7 +398,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
             title: 'Context',
             link: {
               href: MIT_EMERGENCY_VENTILATOR_URL,
-              label: 'The MIT Emergency Ventilator (E-Vent) was an open design from the same period, driven by the same need.',
+              label:
+                'The MIT Emergency Ventilator (E-Vent) was an open design from the same period, driven by the same need.',
             },
           },
         ],
@@ -435,7 +440,13 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
               'La comunicación serial por USB reducía costes y simplificaba el uso, ya que bastaba con conectar el celular y abrir la app. Evitó añadir una pantalla a cada equipo.',
               'Las alarmas funcionaban dentro del equipo, con o sin la app abierta. La app era una capa de visualización y no una dependencia crítica.',
             ],
-            steps: ['Sensores', 'Teensy (C++)', 'Serial USB', 'App móvil', 'Gráfica en tiempo real'],
+            steps: [
+              'Sensores',
+              'Teensy (C++)',
+              'Serial USB',
+              'App móvil',
+              'Gráfica en tiempo real',
+            ],
           },
           {
             title: 'Trabajo multidisciplinario',
@@ -449,7 +460,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
             title: 'Contexto',
             link: {
               href: MIT_EMERGENCY_VENTILATOR_URL,
-              label: 'El MIT Emergency Ventilator (E-Vent) fue un diseño abierto de la misma época, motivado por la misma necesidad.',
+              label:
+                'El MIT Emergency Ventilator (E-Vent) fue un diseño abierto de la misma época, motivado por la misma necesidad.',
             },
           },
         ],
