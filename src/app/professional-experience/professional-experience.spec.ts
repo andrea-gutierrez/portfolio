@@ -32,9 +32,9 @@ describe('ProfessionalExperience', () => {
         'hero',
         'featured-projects',
         'professional-experience',
+        'professional-recommendations',
         'technical-expertise',
         'education',
-        'professional-recommendations',
         'contact',
       ]);
       const section = page.querySelector('#professional-experience');

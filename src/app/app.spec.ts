@@ -176,9 +176,9 @@ describe('App', () => {
       'Inicio',
       'Proyectos',
       'Experiencia',
+      'Recomendaciones',
       'Habilidades técnicas',
       'Estudios',
-      'Recomendaciones',
       'Contacto',
     ]);
     expect(nav?.querySelector('[aria-current="location"]')).toBe(links[0]);
@@ -258,11 +258,16 @@ describe('App', () => {
         'hero',
         'featured-projects',
         'professional-experience',
+        'professional-recommendations',
         'technical-expertise',
         'education',
-        'professional-recommendations',
         'contact',
       ]);
+      expect(Array.from(page.querySelectorAll('nav a'), (link) => link.getAttribute('href'))).toEqual(
+        sections.map((element) =>
+          element.id === 'hero' ? '/es?source=direct' : `/es/${element.id}?source=direct`,
+        ),
+      );
       expect(page.querySelector('.hero__role')?.textContent).toContain('Ingeniera frontend sénior');
       if (section !== 'hero') expect(scrollToAnchor).toHaveBeenCalledWith(section);
       expect(page.querySelector('nav [aria-current="location"]')?.getAttribute('href')).toBe(

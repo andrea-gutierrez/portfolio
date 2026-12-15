@@ -5,9 +5,9 @@ export const PORTFOLIO_SECTIONS = [
   'hero',
   'featured-projects',
   'professional-experience',
+  'professional-recommendations',
   'technical-expertise',
   'education',
-  'professional-recommendations',
   'contact',
 ] as const;
 
