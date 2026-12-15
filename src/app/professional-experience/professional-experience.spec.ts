@@ -95,8 +95,24 @@ describe('ProfessionalExperience', () => {
         prefix ? 'pruebas automatizadas' : 'automated tests',
       );
       expect(entries[1].textContent).toContain(
-        prefix ? 'migré cerca de ocho formularios' : 'migrated approximately eight forms',
+        prefix
+          ? 'todos los formularios existentes, cerca de ocho en total'
+          : 'all existing forms, approximately eight in total',
       );
+      expect(entries[1].textContent).toContain(prefix ? 'lideré la adopción' : 'led the adoption');
+      expect(entries[1].textContent).toContain(
+        prefix ? 'desarrollo guiado por pruebas' : 'test-driven development',
+      );
+      expect(entries[2].textContent).toContain(prefix ? 'Angular y Python' : 'Angular and Python');
+      expect(entries[2].textContent).toContain(
+        prefix
+          ? 'alarmas funcionaban de manera independiente'
+          : 'device handled alarms independently',
+      );
+      expect(currentWork?.textContent).toContain(
+        prefix ? 'El objetivo del panel' : 'The dashboard is intended',
+      );
+      expect(currentWork?.textContent).toContain('GitHub Actions');
       expect(
         entries.map((entry) => Array.from(entry.querySelectorAll('time'), (date) => date.dateTime)),
       ).toEqual([
@@ -119,9 +135,9 @@ describe('ProfessionalExperience', () => {
           return list ? Array.from(list.children, (item) => item.textContent.trim()) : null;
         }),
       ).toEqual([
-        ['React', 'TypeScript', 'Sanity CMS', prefix ? 'APIs REST' : 'REST APIs'],
+        ['Next.js', 'React', 'TypeScript', 'Sanity CMS', prefix ? 'APIs REST' : 'REST APIs'],
         ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Nx', 'Svelte'],
-        ['Python', 'Flutter', prefix ? 'Sistemas embebidos' : 'Embedded systems'],
+        ['Angular', 'Python', 'Flutter', prefix ? 'Sistemas embebidos' : 'Embedded systems'],
         null,
       ]);
       expect(entries.map((entry) => entry.querySelectorAll('a').length)).toEqual([0, 1, 1, 0]);

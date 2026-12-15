@@ -77,16 +77,16 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'Smart Glass Construction Monitor · IoT platform for construction site measurements',
         cardTitle: 'Smart Glass — Decoupled frontend architecture',
         cardSummary:
-          'I build the dashboards and define the backend contract for a computer vision platform so the dashboards can display processed construction site measurements and evolve independently.',
+          'I design the frontend architecture and define communication contracts for a collaborative IoT prototype. I’m developing a dashboard intended to display processed construction-site measurements.',
         cardStack: 'React · Next.js · TypeScript · IoT',
         cardStatus: 'In development',
         coverCaption: 'Measurement workflow diagram',
         coverAlt:
-          'The workflow captures an image, detects the instrument, extracts the reading and displays the measurement.',
+          'The planned workflow captures an image, detects the instrument, extracts the reading and displays the measurement.',
         role: 'Frontend, architecture, and engineering practices',
         contributionTitle: 'My contribution',
         contribution:
-          'I design the communication architecture, build the frontend, and establish engineering practices for an IoT platform that automates construction site measurements using computer vision. Our team works across Colombia and Australia.',
+          'I design the communication architecture, build the frontend, and establish engineering practices for an IoT prototype designed to automate construction site measurements using computer vision. Our team works across Colombia and Australia.',
         overviewTitle: 'The project',
         overview:
           'The idea and the computer vision model come from my collaborator. We’re developing the platform together to automate measurement capture and centralize construction site data, reducing reliance on manual records. My contribution covers frontend development, system architecture, backend quality, and the team’s workflow.',
@@ -94,7 +94,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           {
             title: 'Architecture decisions',
             items: [
-              'Frontend and backend contract. I defined how the two layers communicate so the dashboards consume processed data and can evolve independently of the backend.',
+              'Frontend and backend contract. I defined how the two layers communicate so the dashboard can consume processed data and evolve independently of the backend.',
               'Edge processing. The Raspberry Pi runs its own image processing software and sends images and processed results to an API, decoupling the device from the rest of the system.',
               'Backend structure. I helped organize the folders and keep the FastAPI code clean.',
               'Hardware. I helped select the capture unit.',
@@ -104,18 +104,18 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
             title: 'Engineering practices',
             text: 'I apply team engineering practices from the prototype stage.',
             items: [
-              'CI/CD with GitHub Actions for continuous integration and deployment.',
+              'Continuous integration with GitHub Actions.',
               'Branch protection and pull requests as the required path for integrating changes.',
               'Code review as a regular team practice.',
             ],
           },
           {
             title: 'Frontend',
-            text: 'I build dashboards in Next.js and TypeScript to manage connected devices and view measurements, and integrate the dashboards with backend services.',
+            text: 'I’m developing the dashboard with Next.js and TypeScript. The planned interface will allow users to manage connected devices and view measurements processed by backend services.',
             steps: [
               'Raspberry Pi (image capture and processing)',
               'API (FastAPI + PostgreSQL)',
-              'Web dashboards (Next.js)',
+              'Planned web dashboard (Next.js)',
             ],
           },
           {
@@ -129,16 +129,16 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'Smart Glass Construction Monitor · Plataforma IoT para medir en obra',
         cardTitle: 'Smart Glass — Arquitectura frontend desacoplada',
         cardSummary:
-          'Desarrollo los paneles y defino el contrato con el backend de una plataforma de visión por computador para que los paneles muestren mediciones procesadas de obra y puedan evolucionar de forma independiente.',
+          'Diseño la arquitectura frontend y defino los contratos de comunicación de un prototipo colaborativo de IoT. Estoy desarrollando un panel para visualizar las mediciones procesadas de obras de construcción.',
         cardStack: 'React · Next.js · TypeScript · IoT',
         cardStatus: 'En desarrollo',
         coverCaption: 'Diagrama del flujo de medición',
         coverAlt:
-          'El flujo captura una imagen, detecta el instrumento, extrae la lectura y muestra la medición.',
+          'El flujo previsto captura una imagen, detecta el instrumento, extrae la lectura y muestra la medición.',
         role: 'Frontend, arquitectura e ingeniería de procesos',
         contributionTitle: 'Mi contribución',
         contribution:
-          'Diseño la arquitectura de comunicación, construyo el frontend y establezco las prácticas de ingeniería de una plataforma IoT que automatiza la captura de mediciones en obra con visión por computador, en un equipo distribuido entre Colombia y Australia.',
+          'Diseño la arquitectura de comunicación, construyo el frontend y establezco las prácticas de ingeniería de un prototipo IoT diseñado para automatizar la captura de mediciones en obra con visión por computador, en un equipo distribuido entre Colombia y Australia.',
         overviewTitle: 'El proyecto',
         overview:
           'La idea y el modelo de visión por computador son de mi colaboradora. Juntas desarrollamos la plataforma para automatizar la captura de mediciones y centralizar los datos de obra, reduciendo la dependencia de los registros manuales. Mi contribución abarca el frontend, la arquitectura del sistema, la calidad del backend y el flujo de trabajo del equipo.',
@@ -146,7 +146,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           {
             title: 'Decisiones de arquitectura',
             items: [
-              'Contrato entre frontend y backend. Definí cómo se comunican ambas capas, de modo que los paneles consuman datos ya procesados y evolucionen de forma independiente.',
+              'Contrato entre frontend y backend. Definí cómo se comunican ambas capas, para que el panel pueda consumir datos ya procesados y evolucionar de forma independiente.',
               'Procesamiento en el borde. La Raspberry Pi ejecuta su propio software de procesamiento de imágenes y envía imágenes y resultados ya procesados a una API, lo que desacopla el dispositivo del resto del sistema.',
               'Estructura del backend. Ayudé a organizar las carpetas y a mantener un código limpio en FastAPI.',
               'Hardware. Participé en la selección de la unidad de captura.',
@@ -156,18 +156,18 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
             title: 'Prácticas de ingeniería',
             text: 'Aplico prácticas de trabajo en equipo desde la etapa de prototipo.',
             items: [
-              'CI/CD con GitHub Actions para integración y despliegue continuos.',
+              'Integración continua con GitHub Actions.',
               'Protección de ramas y flujo de pull requests como vía obligatoria para integrar cambios.',
               'Revisión de código como práctica habitual del equipo.',
             ],
           },
           {
             title: 'Frontend',
-            text: 'Desarrollo en Next.js y TypeScript los paneles para gestionar los dispositivos conectados y consultar las mediciones, integrados con los servicios del backend.',
+            text: 'Estoy desarrollando el panel con Next.js y TypeScript. La interfaz está diseñada para permitir la gestión de dispositivos conectados y la consulta de mediciones procesadas por los servicios backend.',
             steps: [
               'Raspberry Pi (captura y procesamiento de imágenes)',
               'API (FastAPI + PostgreSQL)',
-              'Paneles web (Next.js)',
+              'Panel web previsto (Next.js)',
             ],
           },
           {
@@ -188,14 +188,14 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'How I eliminated duplicated form code and validation in a Svelte app without interrupting the team’s releases',
         cardTitle: 'Reusable forms without disrupting releases',
         cardSummary:
-          'I introduced reusable components and shared validation to standardize form behavior, then helped the team migrate existing forms gradually while releases continued.',
+          'I introduced reusable components and shared validation to standardize form behavior, then led adoption and gradually migrated all existing forms without interrupting releases.',
         cardStack: 'Svelte · Automated testing',
         coverCaption: 'Reuse and validation diagram',
         coverAlt:
           'Before: each form has its own validation. After: the forms share components and validation.',
         role: 'Software Engineer',
         contribution:
-          'I proposed and designed a library of reusable form components and led its adoption in a production application. I got the team lead on board, trained the developers, and migrated about 8 forms without slowing releases for a frontend team of 4 to 5 people.',
+          'I proposed and designed a library of reusable form components and led its adoption in a production application. I got the team lead on board, trained the developers, and migrated all existing forms, approximately eight in total, without interrupting releases for a frontend team of about four to five people.',
         overviewTitle: 'The problem',
         overview:
           'The forms had been built by copying and pasting code, so each form effectively had its own implementation. For users, error messages, behavior, and appearance varied from screen to screen. The risk was greater for the team. Every change required a full review of all forms, and if a bug appeared in one field, there was no way to know whether it also affected others.',
@@ -210,7 +210,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           },
           {
             title: 'Results',
-            text: 'I migrated about 8 forms with consistent appearance, error messages, and behavior. The validation rules are centralized and tested, so a bug can be fixed in one place. There was less repeated work in implementation, maintenance, and testing. I became a code owner and began reviewing code alongside the project lead.',
+            text: 'I migrated all existing forms, approximately eight in total. They now share a consistent appearance, error messages, and behavior. The validation rules are centralized and tested, so a bug can be fixed in one place. There was less repeated work in implementation, maintenance, and testing. I became a code owner and began reviewing code alongside the project lead.',
           },
         ],
         technologiesTitle: 'Stack',
@@ -220,14 +220,14 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
         title: 'Cómo eliminé la duplicación de formularios y validaciones en una app Svelte sin detener las entregas del equipo',
         cardTitle: 'Formularios reutilizables sin interrumpir las entregas',
         cardSummary:
-          'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Acompañé al equipo en la migración gradual mientras continuaban las entregas.',
+          'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Lideré su adopción y migré gradualmente todos los formularios existentes sin interrumpir las entregas.',
         cardStack: 'Svelte · Pruebas automatizadas',
         coverCaption: 'Diagrama de reutilización y validación',
         coverAlt:
           'Antes: cada formulario tiene su propia validación. Después: los formularios comparten componentes y validaciones.',
         role: 'Ingeniera de Software',
         contribution:
-          'Propuse, diseñé y lideré la adopción de una librería de componentes de formulario reutilizables en una aplicación en producción. Convencí al líder del equipo, capacité a los desarrolladores y migré cerca de 8 formularios sin frenar las entregas de un equipo frontend de 4 a 5 personas.',
+          'Propuse, diseñé y lideré la adopción de una librería de componentes de formulario reutilizables en una aplicación en producción. Convencí al líder del equipo, capacité a los desarrolladores y migré todos los formularios existentes, cerca de ocho en total, sin interrumpir las entregas de un equipo frontend de unas cuatro a cinco personas.',
         overviewTitle: 'El problema',
         overview:
           'Los formularios se habían construido por copy-paste, así que cada uno era en la práctica código distinto. Para el usuario, los mensajes de error, el comportamiento y el aspecto cambiaban según la pantalla. Para el equipo, el riesgo era mayor: había que revisar todos los formularios por completo en cada cambio, y cuando aparecía un bug en un campo no había forma de saber si se repetía en otros.',
@@ -242,7 +242,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           },
           {
             title: 'Resultado',
-            text: 'Migré cerca de 8 formularios con apariencia, mensajes de error y comportamiento coherentes. Las reglas de validación quedaron centralizadas y probadas, de modo que un bug se corrige en un solo lugar. Se redujo el trabajo repetido de implementación, mantenimiento y pruebas. Pasé a ser code owner y a revisar código junto al líder del proyecto.',
+            text: 'Migré todos los formularios existentes, cerca de ocho en total. Quedaron unificados la apariencia, los mensajes de error y el comportamiento. Las reglas de validación quedaron centralizadas y probadas, de modo que un bug se corrige en un solo lugar. Se redujo el trabajo repetido de implementación, mantenimiento y pruebas. Pasé a ser code owner y a revisar código junto al líder del proyecto.',
           },
         ],
         technologiesTitle: 'Stack',
@@ -388,7 +388,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           },
           {
             title: 'Result',
-            text: 'The prototype passed electrical safety and electromagnetic field tests in accordance with Colombian regulatory requirements (INVIMA). The entire flow, from the sensor to the phone screen, worked in real time.',
+            text: 'The prototype displayed sensor readings on the mobile application in real time. Device-level alarms operated independently of the application.',
           },
           {
             title: 'Context',
@@ -443,7 +443,7 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
           },
           {
             title: 'Resultado',
-            text: 'El prototipo superó pruebas de seguridad eléctrica y de campos electromagnéticos conforme a requisitos de la regulación colombiana (INVIMA), y el flujo completo, del sensor a la pantalla del celular, funcionó en tiempo real.',
+            text: 'El prototipo mostraba las lecturas de los sensores en la aplicación móvil en tiempo real. Las alarmas del dispositivo funcionaban de manera independiente de la aplicación.',
           },
           {
             title: 'Contexto',

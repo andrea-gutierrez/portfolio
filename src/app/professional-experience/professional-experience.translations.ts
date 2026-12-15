@@ -3,7 +3,7 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
     title: 'Professional Experience',
     approachTitle: 'Different systems. A consistent engineering mindset.',
     approach:
-      'From software delivery and embedded systems to enterprise frontend architecture and technical ownership, each stage has shaped how I build software today.',
+      'Across embedded systems, full-stack applications, and enterprise frontends, I’ve learned to identify what should be reusable, define where responsibilities belong, and make technical decisions that help software and teams evolve.',
     timelineLabel: 'My career, from most recent to earliest',
     technologiesLabel: 'Technologies used',
     roles: {
@@ -12,9 +12,9 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Taking ownership of a frontend from the ground up',
         emphasis: 'I took responsibility for the frontend from architecture to implementation.',
         summary:
-          'As the sole frontend developer on a remote Australian team, I defined the project structure, development conventions, and reusable component patterns for a React and TypeScript platform.',
+          'As the sole frontend developer, I designed the frontend architecture for a platform built with Next.js, React, and TypeScript. I defined the project structure, development conventions, and reusable component patterns while working remotely with an Australian team.',
         details: [
-          'I integrated Sanity CMS for content publishing and connected the frontend to Python services through REST APIs.',
+          'I integrated Sanity CMS for content publishing and connected the frontend to Python-based services through REST APIs.',
         ],
         localizedTechnologies: ['REST APIs'],
         caseStudy: null,
@@ -24,12 +24,12 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Building maintainable software beyond individual features',
         emphasis: null,
         summary:
-          'I built Angular dashboards for the electricity sector and reusable components for internal applications. I contributed to Nx microfrontends and used RxJS and NgRx to manage reactive application state.',
+          'I developed enterprise applications for the electricity sector using Angular and TypeScript, including dashboards, complex forms, and reusable component libraries. I contributed to microfrontend architectures with Nx and implemented reactive state management with RxJS and NgRx.',
         details: [
-          'As a code owner, I reviewed pull requests alongside the project lead and shared knowledge with junior developers. I used automated tests to support ongoing changes.',
+          'I optimized frontend performance, refactored existing code, implemented automated tests, and contributed to the adoption of test-driven development. I also supported junior developers and, as a code owner, reviewed pull requests alongside the project lead.',
         ],
         contribution:
-          'In a separate Svelte application, I introduced reusable form components to standardize behavior and centralize validation. I added unit and integration tests, helped developers adopt the components, and migrated approximately eight forms while releases continued.',
+          'In a separate Svelte application, I proposed and designed reusable form components with centralized validation. I trained developers, led the adoption of the components, and gradually migrated all existing forms, approximately eight in total, without interrupting ongoing releases.',
         localizedTechnologies: [],
         caseStudy: 'Read the Svelte forms case study',
       },
@@ -38,9 +38,10 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Thinking beyond the user interface',
         emphasis: null,
         summary:
-          'At Dinntec, I built full-stack applications and monitoring interfaces that displayed vital signs and alarms from specialized equipment. Working across software and hardware made reliability and system boundaries part of my frontend decisions.',
+          'I developed full-stack applications with Angular and Python on projects independent of hardware integration. I also built monitoring and control interfaces for medical, industrial, and laboratory equipment.',
         details: [
-          'For EIRA, a team prototype for respiratory support, I developed the Flutter app that displayed readings in real time. I learned to think about what data the interface needs from a device and how to make those readings useful to people.',
+          'For EIRA, a collaborative respiratory support prototype, I was responsible for the electronics, firmware, and Flutter mobile application. The app displayed readings in real time, while the device handled alarms independently.',
+          'Working across these systems shaped how I approach frontend architecture today. I consider which responsibilities belong to the interface, which belong to other parts of the system, and how those boundaries affect reliability.',
         ],
         localizedTechnologies: ['Embedded systems'],
         caseStudy: 'Explore the EIRA prototype',
@@ -50,7 +51,7 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Building my foundations in software delivery',
         emphasis: null,
         summary:
-          'I contributed to frontend and backend development, application implementation, and quality assurance. Working across those stages gave me a practical understanding of how a feature moves from development through testing to delivery.',
+          'I contributed to frontend and backend development, application implementation, and quality assurance, working across the development and testing stages of software delivery.',
         details: [],
         localizedTechnologies: [],
         caseStudy: null,
@@ -58,16 +59,16 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
     },
     smartGlass: {
       sectionTitle: 'Current Work',
-      headline: 'Bringing it all together',
+      headline: 'Designing a frontend for connected systems',
       title: 'Smart Glass Construction Monitor',
       team: 'ColKoLabs · Colombia & Australia',
       status: 'Prototype in development',
       summary:
-        'I build dashboards in Next.js and TypeScript for a collaborative IoT platform that uses computer vision to capture measurements on construction sites. The dashboards let us manage connected devices and view their readings.',
+        'I’m responsible for the frontend architecture of Smart Glass, a collaborative IoT prototype in development with a team across Colombia and Australia. I’m developing the dashboard with Next.js and TypeScript and defining how the frontend, backend, and connected devices communicate.',
       collaboration:
-        'I integrate the dashboards with backend services so the frontend can work with processed measurements. That work makes the boundary between device processing and the web interface concrete as we develop the prototype together.',
+        'The dashboard is intended to support device management and display processed construction-site measurements. I’m also establishing engineering practices with the team, including continuous integration with GitHub Actions, branch protection, pull requests, and code reviews.',
       diagramAlt:
-        'Measurement workflow: capture an image, detect the instrument, extract the reading, and display the measurement.',
+        'Planned measurement workflow: capture an image, detect the instrument, extract the reading, and display the measurement.',
       caseStudy: 'Explore the Smart Glass project',
     },
   },
@@ -75,7 +76,7 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
     title: 'Experiencia profesional',
     approachTitle: 'Distintos sistemas. Una misma forma de hacer ingeniería.',
     approach:
-      'Desde el desarrollo y la entrega de software hasta los sistemas embebidos, la arquitectura frontend empresarial y la responsabilidad técnica, cada etapa ha definido mi forma de construir software.',
+      'Mi experiencia en sistemas embebidos, aplicaciones full-stack y soluciones frontend empresariales me ha enseñado a identificar qué conviene reutilizar, definir dónde corresponde cada responsabilidad y tomar decisiones técnicas que permitan evolucionar tanto al software como a los equipos.',
     timelineLabel: 'Mi trayectoria, de la experiencia más reciente a la más antigua',
     technologiesLabel: 'Tecnologías utilizadas',
     roles: {
@@ -85,9 +86,9 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         emphasis:
           'Asumí la responsabilidad del frontend desde la arquitectura hasta la implementación.',
         summary:
-          'Como única desarrolladora frontend de un equipo remoto en Australia, definí la estructura del proyecto, las convenciones de desarrollo y los patrones de componentes reutilizables para una plataforma con React y TypeScript.',
+          'Como única desarrolladora frontend, diseñé la arquitectura frontend de una plataforma con Next.js, React y TypeScript. Definí la estructura del proyecto, las convenciones de desarrollo y los patrones de componentes reutilizables en colaboración remota con un equipo australiano.',
         details: [
-          'Integré Sanity CMS para la publicación de contenidos y conecté el frontend con servicios en Python mediante APIs REST.',
+          'Integré Sanity CMS para la publicación de contenidos y conecté el frontend con servicios desarrollados en Python mediante APIs REST.',
         ],
         localizedTechnologies: ['APIs REST'],
         caseStudy: null,
@@ -97,12 +98,12 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Construir software mantenible más allá de cada funcionalidad',
         emphasis: null,
         summary:
-          'Desarrollé paneles en Angular para el sector eléctrico y componentes reutilizables para aplicaciones internas. Contribuí a la arquitectura de microfrontends con Nx y usé RxJS y NgRx para gestionar el estado reactivo de las aplicaciones.',
+          'Desarrollé aplicaciones empresariales para el sector eléctrico con Angular y TypeScript, incluidos paneles de control, formularios complejos y bibliotecas de componentes reutilizables. Contribuí a la implementación de arquitecturas de microfrontends con Nx e implementé la gestión reactiva del estado con RxJS y NgRx.',
         details: [
-          'Como responsable del código, revisé pull requests junto con el líder del proyecto y compartí conocimientos con desarrolladores junior. Usé pruebas automatizadas para respaldar los cambios en las aplicaciones.',
+          'Optimicé el rendimiento del frontend, refactoricé código existente, implementé pruebas automatizadas y contribuí a la adopción del desarrollo guiado por pruebas (TDD). También acompañé a desarrolladores junior y, como responsable del código, revisé pull requests junto con el líder del proyecto.',
         ],
         contribution:
-          'En otra aplicación, desarrollada con Svelte, introduje componentes de formulario reutilizables para unificar el comportamiento y centralizar la validación. Añadí pruebas unitarias y de integración, acompañé al equipo en la adopción y migré cerca de ocho formularios mientras continuaban las entregas.',
+          'En otra aplicación, desarrollada con Svelte, propuse y diseñé componentes de formulario reutilizables con validaciones centralizadas. Capacité a los desarrolladores, lideré la adopción de los componentes y migré gradualmente todos los formularios existentes, cerca de ocho en total, sin interrumpir las entregas en curso.',
         localizedTechnologies: [],
         caseStudy: 'Leer el caso de formularios en Svelte',
       },
@@ -111,9 +112,10 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Pensar más allá de la interfaz',
         emphasis: null,
         summary:
-          'En Dinntec desarrollé aplicaciones full-stack e interfaces de monitoreo que mostraban signos vitales y alarmas de equipos especializados. Trabajar con software y hardware me enseñó a tener en cuenta la confiabilidad y los límites del sistema al tomar decisiones de frontend.',
+          'Desarrollé aplicaciones full-stack con Angular y Python en proyectos independientes de la integración con hardware. También construí interfaces de monitoreo y control para equipos médicos, industriales y de laboratorio.',
         details: [
-          'Para EIRA, un prototipo de soporte respiratorio desarrollado en equipo, construí la aplicación en Flutter que mostraba las lecturas en tiempo real. Aprendí a identificar qué datos necesita la interfaz del dispositivo y cómo mostrar esas lecturas de forma útil para las personas.',
+          'En EIRA, un prototipo colaborativo de soporte respiratorio, fui responsable de la electrónica, el firmware y la aplicación móvil en Flutter. La aplicación mostraba las lecturas en tiempo real, mientras que las alarmas funcionaban de manera independiente en el dispositivo.',
+          'Trabajar con estos sistemas definió mi forma de abordar la arquitectura frontend. Analizo qué responsabilidades corresponden a la interfaz, cuáles pertenecen a otras partes del sistema y cómo esa separación influye en la confiabilidad.',
         ],
         localizedTechnologies: ['Sistemas embebidos'],
         caseStudy: 'Explorar el prototipo EIRA',
@@ -123,7 +125,7 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
         headline: 'Sentar las bases en la entrega de software',
         emphasis: null,
         summary:
-          'Contribuí al desarrollo frontend y backend, la implementación de aplicaciones y el aseguramiento de la calidad. Trabajar en esas etapas me dio una visión práctica de cómo una funcionalidad pasa del desarrollo a las pruebas y la entrega.',
+          'Contribuí al desarrollo frontend y backend, la implementación de aplicaciones y el aseguramiento de la calidad durante las etapas de desarrollo y pruebas de software.',
         details: [],
         localizedTechnologies: [],
         caseStudy: null,
@@ -131,16 +133,16 @@ export const PROFESSIONAL_EXPERIENCE_TRANSLATIONS = {
     },
     smartGlass: {
       sectionTitle: 'Trabajo actual',
-      headline: 'Una trayectoria que converge',
+      headline: 'Diseñar un frontend para sistemas conectados',
       title: 'Smart Glass Construction Monitor',
       team: 'ColKoLabs · Colombia y Australia',
       status: 'Prototipo en desarrollo',
       summary:
-        'Desarrollo paneles con Next.js y TypeScript para una plataforma IoT colaborativa que usa visión por computador para capturar mediciones en obras de construcción. Los paneles permiten gestionar dispositivos conectados y consultar sus lecturas.',
+        'Soy responsable de la arquitectura frontend de Smart Glass, un prototipo colaborativo de IoT en desarrollo con un equipo distribuido entre Colombia y Australia. Estoy desarrollando el panel con Next.js y TypeScript y definiendo cómo se comunican el frontend, el backend y los dispositivos conectados.',
       collaboration:
-        'Integro los paneles con los servicios backend para que el frontend reciba las mediciones procesadas. Esta integración ayuda a definir la separación entre el procesamiento en los dispositivos y la interfaz web mientras desarrollamos el prototipo en equipo.',
+        'El objetivo del panel es permitir la gestión de dispositivos conectados y la visualización de mediciones procesadas de obras de construcción. También estoy estableciendo prácticas de ingeniería con el equipo, entre ellas la integración continua con GitHub Actions, la protección de ramas, los pull requests y las revisiones de código.',
       diagramAlt:
-        'Proceso de medición: capturar una imagen, detectar el instrumento, extraer la lectura y mostrar la medición.',
+        'Proceso de medición previsto: capturar una imagen, detectar el instrumento, extraer la lectura y mostrar la medición.',
       caseStudy: 'Explorar el proyecto Smart Glass',
     },
   },

@@ -12,7 +12,7 @@ const EMPLOYMENT_HISTORY = [
     company: 'Anelen Amplify',
     start: '2025-02',
     end: '2025-12',
-    technologies: ['React', 'TypeScript', 'Sanity CMS'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Sanity CMS'],
   },
   {
     id: 'softwareone',
@@ -28,7 +28,7 @@ const EMPLOYMENT_HISTORY = [
     start: '2017-02',
     end: '2021-05',
     projectId: 'eira',
-    technologies: ['Python', 'Flutter'],
+    technologies: ['Angular', 'Python', 'Flutter'],
   },
   { id: 'ez-apps', company: 'EZ Apps', start: '2016-08', end: '2017-02', technologies: [] },
 ] as const;

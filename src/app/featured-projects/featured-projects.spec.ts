@@ -52,13 +52,13 @@ describe('Featured projects', () => {
               [
                 'Smart Glass — Arquitectura frontend desacoplada',
                 'ColKoLabs · En desarrollo',
-                'Desarrollo los paneles y defino el contrato con el backend de una plataforma de visión por computador para que los paneles muestren mediciones procesadas de obra y puedan evolucionar de forma independiente.',
+                'Diseño la arquitectura frontend y defino los contratos de comunicación de un prototipo colaborativo de IoT. Estoy desarrollando un panel para visualizar las mediciones procesadas de obras de construcción.',
                 'React · Next.js · TypeScript · IoT',
               ],
               [
                 'Formularios reutilizables sin interrumpir las entregas',
                 'SoftwareOne · Aplicación en producción',
-                'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Acompañé al equipo en la migración gradual mientras continuaban las entregas.',
+                'Introduje componentes reutilizables y validaciones compartidas para unificar el comportamiento de los formularios. Lideré su adopción y migré gradualmente todos los formularios existentes sin interrumpir las entregas.',
                 'Svelte · Pruebas automatizadas',
               ],
               [
@@ -72,13 +72,13 @@ describe('Featured projects', () => {
               [
                 'Smart Glass — Decoupled frontend architecture',
                 'ColKoLabs · In development',
-                'I build the dashboards and define the backend contract for a computer vision platform so the dashboards can display processed construction site measurements and evolve independently.',
+                'I design the frontend architecture and define communication contracts for a collaborative IoT prototype. I’m developing a dashboard intended to display processed construction-site measurements.',
                 'React · Next.js · TypeScript · IoT',
               ],
               [
                 'Reusable forms without disrupting releases',
                 'SoftwareOne · Production application',
-                'I introduced reusable components and shared validation to standardize form behavior, then helped the team migrate existing forms gradually while releases continued.',
+                'I introduced reusable components and shared validation to standardize form behavior, then led adoption and gradually migrated all existing forms without interrupting releases.',
                 'Svelte · Automated testing',
               ],
               [
@@ -159,6 +159,29 @@ describe('Featured projects', () => {
       ['eager', 'high'],
       ['lazy', 'auto'],
     ]);
+  });
+
+  it.each(['', '/es'])('describes verified project scope in %s case studies', async (prefix) => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const page: HTMLElement = fixture.nativeElement;
+    const readCase = async (id: string) => {
+      await router.navigateByUrl(`${prefix}/project/${id}`);
+      await fixture.whenStable();
+      return page.querySelector('main')!.textContent;
+    };
+
+    const smartGlass = await readCase('smart-glass');
+    expect(smartGlass).toContain(prefix ? 'La interfaz está diseñada' : 'The planned interface');
+    expect(smartGlass).toContain(prefix ? 'Integración continua' : 'Continuous integration');
+    expect(smartGlass).not.toMatch(/CI\/CD|deployment|despliegue/i);
+    expect(await readCase('svelte-forms')).toContain(
+      prefix ? 'todos los formularios existentes' : 'all existing forms',
+    );
+    const eira = await readCase('eira');
+    expect(eira).toContain(prefix ? 'Las alarmas del dispositivo' : 'Device-level alarms');
+    expect(eira).not.toContain('INVIMA');
   });
 
   it('preserves the case and localizes its content, gallery and metadata', async () => {
