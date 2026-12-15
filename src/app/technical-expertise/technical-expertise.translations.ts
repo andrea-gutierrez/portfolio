@@ -1,7 +1,7 @@
 import { Language } from '../language';
 
 export type TechnicalExpertiseCategoryIcon =
-  'frontend' | 'architecture' | 'ui' | 'quality' | 'backend' | 'tooling' | 'engineering' | 'ai';
+  'frontend' | 'architecture' | 'ui' | 'quality' | 'backend' | 'tooling' | 'engineering';
 
 interface TechnicalExpertiseTranslation {
   readonly title: string;
@@ -16,16 +16,16 @@ interface TechnicalExpertiseTranslation {
   }[];
 }
 
-const FRONTEND_SKILLS = [
-  'TypeScript',
+const FRONTEND_SKILLS = ['TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3'] as const;
+const ANGULAR_SKILLS = [
   'Angular',
-  'React',
-  'Next.js',
-  'JavaScript (ES6+)',
-  'HTML5',
-  'CSS3',
+  'RxJS',
+  'NgRx',
+  'Angular Signals',
+  'Angular Material',
+  'PrimeNG',
 ] as const;
-const UI_SKILLS = ['Angular Material', 'PrimeNG', 'Tailwind CSS', 'Headless UI'] as const;
+const UI_SKILLS = ['Tailwind CSS', 'Headless UI'] as const;
 const CLOUD_AND_TOOLING_SKILLS = [
   'Git',
   'GitHub Actions',
@@ -45,26 +45,44 @@ export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
         categories: [
           {
             title: 'Frontend Development',
-            skills: FRONTEND_SKILLS,
+            skills: [
+              ...FRONTEND_SKILLS,
+              'Complex forms',
+              ...UI_SKILLS,
+              'Frontend performance optimization',
+            ],
             icon: 'frontend',
           },
           {
-            title: 'Architecture & State Management',
-            skills: [
-              'Microfrontends',
-              'Modular architecture',
-              'Reusable components',
-              'Nx',
-              'RxJS',
-              'Angular Signals',
-              'NgRx',
-            ],
-            icon: 'architecture',
+            title: 'Angular Ecosystem',
+            skills: ANGULAR_SKILLS,
+            icon: 'engineering',
           },
           {
-            title: 'UI Libraries & Styling',
-            skills: UI_SKILLS,
+            title: 'React & Next.js',
+            skills: [
+              'React',
+              'Next.js',
+              'App Router',
+              'Server-side rendering (SSR)',
+              'React Hooks',
+              'Custom hooks',
+              'Context API',
+              'Authentication',
+              'React testing',
+            ],
             icon: 'ui',
+          },
+          {
+            title: 'Frontend Architecture',
+            skills: [
+              'Microfrontends',
+              'Nx',
+              'Modular architecture',
+              'Component-based architecture',
+              'Reusable component libraries',
+            ],
+            icon: 'architecture',
           },
           {
             title: 'Testing & Engineering Quality',
@@ -74,7 +92,9 @@ export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
               'Unit testing',
               'Integration testing',
               'End-to-end testing',
+              'Test-driven development (TDD)',
               'Code reviews',
+              'Refactoring',
             ],
             icon: 'quality',
           },
@@ -94,23 +114,19 @@ export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
               'REST APIs',
               'Auth0',
               'Sanity CMS',
+              'IoT',
+              'Hardware and software integration',
             ],
             icon: 'backend',
           },
           {
-            title: 'Cloud & Developer Tooling',
-            skills: CLOUD_AND_TOOLING_SKILLS,
+            title: 'Development Practices & Tooling',
+            skills: [
+              ...CLOUD_AND_TOOLING_SKILLS,
+              'AI-assisted development',
+              ...AI_ASSISTED_DEVELOPMENT_SKILLS,
+            ],
             icon: 'tooling',
-          },
-          {
-            title: 'IoT and systems integration',
-            skills: ['IoT', 'Hardware and software integration'],
-            icon: 'engineering',
-          },
-          {
-            title: 'AI-assisted development',
-            skills: AI_ASSISTED_DEVELOPMENT_SKILLS,
-            icon: 'ai',
           },
         ],
       },
@@ -125,26 +141,44 @@ export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
         categories: [
           {
             title: 'Desarrollo frontend',
-            skills: FRONTEND_SKILLS,
+            skills: [
+              ...FRONTEND_SKILLS,
+              'Formularios complejos',
+              ...UI_SKILLS,
+              'Optimización del rendimiento frontend',
+            ],
             icon: 'frontend',
           },
           {
-            title: 'Arquitectura y gestión de estado',
-            skills: [
-              'Microfrontends',
-              'Arquitectura modular',
-              'Componentes reutilizables',
-              'Nx',
-              'RxJS',
-              'Angular Signals',
-              'NgRx',
-            ],
-            icon: 'architecture',
+            title: 'Ecosistema Angular',
+            skills: ANGULAR_SKILLS,
+            icon: 'engineering',
           },
           {
-            title: 'Bibliotecas de interfaz y estilos',
-            skills: UI_SKILLS,
+            title: 'React y Next.js',
+            skills: [
+              'React',
+              'Next.js',
+              'App Router',
+              'Renderizado del lado del servidor (SSR)',
+              'React Hooks',
+              'Hooks personalizados',
+              'Context API',
+              'Autenticación',
+              'Pruebas en React',
+            ],
             icon: 'ui',
+          },
+          {
+            title: 'Arquitectura frontend',
+            skills: [
+              'Microfrontends',
+              'Nx',
+              'Arquitectura modular',
+              'Arquitectura basada en componentes',
+              'Bibliotecas de componentes reutilizables',
+            ],
+            icon: 'architecture',
           },
           {
             title: 'Pruebas y calidad de ingeniería',
@@ -154,7 +188,9 @@ export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
               'Pruebas unitarias',
               'Pruebas de integración',
               'Pruebas de extremo a extremo',
+              'Desarrollo guiado por pruebas (TDD)',
               'Revisiones de código',
+              'Refactorización',
             ],
             icon: 'quality',
           },
@@ -174,23 +210,19 @@ export const TECHNICAL_EXPERTISE_TRANSLATIONS = {
               'APIs REST',
               'Auth0',
               'Sanity CMS',
+              'IoT',
+              'Integración de hardware y software',
             ],
             icon: 'backend',
           },
           {
-            title: 'Servicios en la nube y herramientas de desarrollo',
-            skills: CLOUD_AND_TOOLING_SKILLS,
+            title: 'Prácticas y herramientas de desarrollo',
+            skills: [
+              ...CLOUD_AND_TOOLING_SKILLS,
+              'Desarrollo asistido por IA',
+              ...AI_ASSISTED_DEVELOPMENT_SKILLS,
+            ],
             icon: 'tooling',
-          },
-          {
-            title: 'IoT e integración de sistemas',
-            skills: ['IoT', 'Integración de hardware y software'],
-            icon: 'engineering',
-          },
-          {
-            title: 'Desarrollo asistido por IA',
-            skills: AI_ASSISTED_DEVELOPMENT_SKILLS,
-            icon: 'ai',
           },
         ],
       },

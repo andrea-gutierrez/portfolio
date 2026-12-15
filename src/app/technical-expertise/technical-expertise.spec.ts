@@ -11,25 +11,36 @@ const EXPECTED_CONTENT = {
       {
         title: 'Core Frontend Expertise',
         categories: [
-          ['Frontend Development', 'TypeScript|Angular|React|Next.js|JavaScript (ES6+)|HTML5|CSS3'],
           [
-            'Architecture & State Management',
-            'Microfrontends|Modular architecture|Reusable components|Nx|RxJS|Angular Signals|NgRx',
+            'Frontend Development',
+            'TypeScript|JavaScript (ES6+)|HTML5|CSS3|Complex forms|Tailwind CSS|Headless UI|Frontend performance optimization',
           ],
-          ['UI Libraries & Styling', 'Angular Material|PrimeNG|Tailwind CSS|Headless UI'],
+          ['Angular Ecosystem', 'Angular|RxJS|NgRx|Angular Signals|Angular Material|PrimeNG'],
+          [
+            'React & Next.js',
+            'React|Next.js|App Router|Server-side rendering (SSR)|React Hooks|Custom hooks|Context API|Authentication|React testing',
+          ],
+          [
+            'Frontend Architecture',
+            'Microfrontends|Nx|Modular architecture|Component-based architecture|Reusable component libraries',
+          ],
           [
             'Testing & Engineering Quality',
-            'Jest|Cypress|Unit testing|Integration testing|End-to-end testing|Code reviews',
+            'Jest|Cypress|Unit testing|Integration testing|End-to-end testing|Test-driven development (TDD)|Code reviews|Refactoring',
           ],
         ],
       },
       {
         title: 'Complementary Engineering Skills',
         categories: [
-          ['Backend & Integration', 'Node.js|Python|FastAPI|PostgreSQL|REST APIs|Auth0|Sanity CMS'],
-          ['Cloud & Developer Tooling', 'Git|GitHub Actions|Docker|Microsoft Azure|AWS'],
-          ['IoT and systems integration', 'IoT|Hardware and software integration'],
-          ['AI-assisted development', 'GitHub Copilot|Claude Code|Codex'],
+          [
+            'Backend & Integration',
+            'Node.js|Python|FastAPI|PostgreSQL|REST APIs|Auth0|Sanity CMS|IoT|Hardware and software integration',
+          ],
+          [
+            'Development Practices & Tooling',
+            'Git|GitHub Actions|Docker|Microsoft Azure|AWS|AI-assisted development|GitHub Copilot|Claude Code|Codex',
+          ],
         ],
       },
     ],
@@ -40,31 +51,36 @@ const EXPECTED_CONTENT = {
       {
         title: 'Competencias principales en frontend',
         categories: [
-          ['Desarrollo frontend', 'TypeScript|Angular|React|Next.js|JavaScript (ES6+)|HTML5|CSS3'],
           [
-            'Arquitectura y gestión de estado',
-            'Microfrontends|Arquitectura modular|Componentes reutilizables|Nx|RxJS|Angular Signals|NgRx',
+            'Desarrollo frontend',
+            'TypeScript|JavaScript (ES6+)|HTML5|CSS3|Formularios complejos|Tailwind CSS|Headless UI|Optimización del rendimiento frontend',
+          ],
+          ['Ecosistema Angular', 'Angular|RxJS|NgRx|Angular Signals|Angular Material|PrimeNG'],
+          [
+            'React y Next.js',
+            'React|Next.js|App Router|Renderizado del lado del servidor (SSR)|React Hooks|Hooks personalizados|Context API|Autenticación|Pruebas en React',
           ],
           [
-            'Bibliotecas de interfaz y estilos',
-            'Angular Material|PrimeNG|Tailwind CSS|Headless UI',
+            'Arquitectura frontend',
+            'Microfrontends|Nx|Arquitectura modular|Arquitectura basada en componentes|Bibliotecas de componentes reutilizables',
           ],
           [
             'Pruebas y calidad de ingeniería',
-            'Jest|Cypress|Pruebas unitarias|Pruebas de integración|Pruebas de extremo a extremo|Revisiones de código',
+            'Jest|Cypress|Pruebas unitarias|Pruebas de integración|Pruebas de extremo a extremo|Desarrollo guiado por pruebas (TDD)|Revisiones de código|Refactorización',
           ],
         ],
       },
       {
         title: 'Competencias complementarias de ingeniería',
         categories: [
-          ['Backend e integración', 'Node.js|Python|FastAPI|PostgreSQL|APIs REST|Auth0|Sanity CMS'],
           [
-            'Servicios en la nube y herramientas de desarrollo',
-            'Git|GitHub Actions|Docker|Microsoft Azure|AWS',
+            'Backend e integración',
+            'Node.js|Python|FastAPI|PostgreSQL|APIs REST|Auth0|Sanity CMS|IoT|Integración de hardware y software',
           ],
-          ['IoT e integración de sistemas', 'IoT|Integración de hardware y software'],
-          ['Desarrollo asistido por IA', 'GitHub Copilot|Claude Code|Codex'],
+          [
+            'Prácticas y herramientas de desarrollo',
+            'Git|GitHub Actions|Docker|Microsoft Azure|AWS|Desarrollo asistido por IA|GitHub Copilot|Claude Code|Codex',
+          ],
         ],
       },
     ],

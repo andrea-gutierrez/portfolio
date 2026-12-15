@@ -14,7 +14,6 @@ const TECHNICAL_EXPERTISE_CATEGORY_ICONS: Record<TechnicalExpertiseCategoryIcon,
   backend:
     'M4 6c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2z M4 6v12c0 1.1 3.6 2 8 2s8-.9 8-2V6 M4 12c0 1.1 3.6 2 8 2s8-.9 8-2',
   engineering: 'M9 9h6v6H9z M10 3v6 M14 3v6 M10 15v6 M14 15v6 M3 10h6 M3 14h6 M15 10h6 M15 14h6',
-  ai: 'M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z M19 14l.9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14z',
 };
 
 @Component({
