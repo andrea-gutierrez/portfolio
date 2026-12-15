@@ -59,11 +59,12 @@ export class Hero {
     effect(() => {
       const language = this.language();
       this.document.documentElement.lang = language;
-      this.title.setTitle(`${this.name} | ${HERO_TRANSLATIONS[language].role}`);
-      this.meta.updateTag({
-        name: 'description',
-        content: HERO_TRANSLATIONS[language].description,
-      });
+      const { role, description } = this.content();
+      const title = `${this.name} | ${role}`;
+      this.title.setTitle(title);
+      this.meta.updateTag({ name: 'description', content: description });
+      this.meta.updateTag({ property: 'og:title', content: title });
+      this.meta.updateTag({ property: 'og:description', content: description });
 
       const canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       if (canonical) {

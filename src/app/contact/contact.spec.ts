@@ -74,7 +74,7 @@ describe('Contact', () => {
     expect(actions.map((link) => link.getAttribute('href'))).toEqual([
       'mailto:maribel.gutierrez.dev@gmail.com',
       'https://www.linkedin.com/in/maribel-gutierrez/',
-      '/cv/Maribel-Gutierrez-CV-En.pdf',
+      '/cv/Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',
     ]);
     expect(actions[2].getAttribute('download')).toBe(
       'Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',

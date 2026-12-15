@@ -24,7 +24,7 @@ export const HERO_TRANSLATIONS = {
     downloadCv: 'Download CV',
     portraitAlt: 'Portrait of Maribel Andrea Gutierrez',
     description:
-      'Maribel Andrea Gutierrez, Senior Frontend Engineer specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
+      'Maribel Andrea Gutierrez, Senior Frontend Engineer with 6+ years in software engineering. Experienced in Angular, React, Next.js, and TypeScript.',
   },
   es: {
     role: 'Ingeniera frontend sénior',
@@ -41,6 +41,6 @@ export const HERO_TRANSLATIONS = {
     downloadCv: 'Descargar CV (en inglés)',
     portraitAlt: 'Retrato de Maribel Andrea Gutierrez',
     description:
-      'Maribel Andrea Gutierrez, ingeniera frontend sénior especializada en Angular, TypeScript, arquitectura frontend y aplicaciones empresariales.',
+      'Maribel Andrea Gutierrez, ingeniera frontend sénior con más de 6 años en ingeniería de software y experiencia en Angular, React, Next.js y TypeScript.',
   },
 } as const;

@@ -115,7 +115,9 @@ describe('Hero', () => {
     ]);
     const primaryLink = hero.querySelector('.hero__link--primary');
     expect(primaryLink).toBe(hero.querySelector('a'));
-    expect(primaryLink?.getAttribute('href')).toBe('/cv/Maribel-Gutierrez-CV-En.pdf');
+    expect(primaryLink?.getAttribute('href')).toBe(
+      '/cv/Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',
+    );
     expect(primaryLink?.getAttribute('download')).toBe(
       'Maribel-Gutierrez-Senior-Frontend-Engineer-CV-EN.pdf',
     );

@@ -57,7 +57,13 @@ describe('App', () => {
     expect(skillsLink()?.textContent?.trim()).toBe('Habilidades técnicas');
     expect(document.title).toBe('Maribel Andrea Gutierrez | Ingeniera frontend sénior');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-      'Maribel Andrea Gutierrez, ingeniera frontend sénior especializada en Angular, TypeScript, arquitectura frontend y aplicaciones empresariales.',
+      'Maribel Andrea Gutierrez, ingeniera frontend sénior con más de 6 años en ingeniería de software y experiencia en Angular, React, Next.js y TypeScript.',
+    );
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
+      document.title,
+    );
+    expect(document.querySelector('meta[property="og:description"]')?.getAttribute('content')).toBe(
+      document.querySelector('meta[name="description"]')?.getAttribute('content'),
     );
 
     english.click();
@@ -67,7 +73,13 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Maribel Andrea Gutierrez | Senior Frontend Engineer');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-      'Maribel Andrea Gutierrez, Senior Frontend Engineer specializing in Angular, TypeScript, frontend architecture and enterprise applications.',
+      'Maribel Andrea Gutierrez, Senior Frontend Engineer with 6+ years in software engineering. Experienced in Angular, React, Next.js, and TypeScript.',
+    );
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
+      document.title,
+    );
+    expect(document.querySelector('meta[property="og:description"]')?.getAttribute('content')).toBe(
+      document.querySelector('meta[name="description"]')?.getAttribute('content'),
     );
   });
 
